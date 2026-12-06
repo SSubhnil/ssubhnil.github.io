@@ -38,7 +38,7 @@ $$
   <figcaption><strong>Figure 1.</strong> Caption text. Counts and numbers go here, not in the prose.</figcaption>
 </figure>
 
-Figures draw in when they first scroll into view, and open larger on click. SVG figures animate their marks; PNG figures fade in. Export PNGs at 2x width (about 1600 px).
+SVG figures draw their marks in once, when they first scroll into view (lines draw, waveforms wipe in, squares and bars appear in reading order). Any figure opens larger on click or Enter. Motion is off for readers who set reduced motion. Export PNGs at 2x width (about 1600 px).
 
 ## Another section
 

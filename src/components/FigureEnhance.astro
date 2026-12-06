@@ -1,3 +1,585 @@
 ---
-// Placeholder: replaced by the figure-motion component.
+// Motion and a lightbox for the figures of a blog post. Put <FigureEnhance />
+// once inside the post's <article>. It renders no markup: without JS the
+// figures stay plain images.
+//
+// 1. Draw-in. When an SVG figure first scrolls into view, its file is fetched
+//    and drawn inline over the <img> for about 1.3 s: lines draw along their
+//    length, long paths are wiped in from the left, bars grow, small marks fade
+//    in. Text, axes, hairlines and panels stay still. Afterwards the overlay is
+//    removed and the original <img> is back, so nothing changes for good.
+// 2. Lightbox. Click a figure, or Tab to its "Enlarge" button, to open it as
+//    large as the window allows, with its caption. Escape, Close or a click
+//    outside closes it.
+// prefers-reduced-motion: no draw-in, and the lightbox opens without motion.
 ---
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.25, 1, 0.5, 1)'; // ease-out, no overshoot
+
+  const figures = [...document.querySelectorAll('article figure')].filter((f) => f.querySelector('img'));
+
+  // ---------- Draw-in ----------
+
+  const files = new Map(); // figure -> Promise of a prepared <svg>
+  let count = 0;
+
+  // Fetch a viewport ahead, so the file is ready when the figure arrives.
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        near.unobserve(e.target);
+        const img = e.target.querySelector('img');
+        files.set(
+          e.target,
+          fetch(img.currentSrc || img.src)
+            .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+            .then(prepare),
+        );
+        seen.observe(e.target);
+      }
+    },
+    { rootMargin: '0px 0px 100% 0px' },
+  );
+
+  // Draw as soon as the top of the figure comes into view, once.
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        seen.unobserve(e.target);
+        const asked = performance.now();
+        files
+          .get(e.target)
+          .then((svg) => {
+            // If the file came late the reader has seen the figure: leave it.
+            if (performance.now() - asked < 250) draw(e.target, svg);
+          })
+          .catch(() => {});
+      }
+    },
+    { rootMargin: '0px 0px -4% 0px' },
+  );
+
+  // Parse the file and make it safe to put inline.
+  function prepare(text) {
+    const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    const svg = doc.documentElement;
+    if (svg.localName !== 'svg' || doc.querySelector('parsererror')) throw new Error('not an svg');
+    const key = `fe${++count}`;
+    svg.querySelectorAll('script').forEach((s) => s.remove());
+    prefixIds(svg, `${key}-`);
+    // The file's own <style> would otherwise restyle the page (.label, text, ...).
+    svg.setAttribute('data-fe', key);
+    svg.querySelectorAll('style').forEach((s) => (s.textContent = scopeCss(s.textContent, `svg[data-fe="${key}"]`)));
+    if (!svg.getAttribute('viewBox')) {
+      const w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+      if (!(w && h)) throw new Error('no size');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    }
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.removeAttribute('role');
+    svg.setAttribute('aria-hidden', 'true'); // the <img> keeps the alt text
+    svg.classList.add('fe-svg');
+    return document.importNode(svg, true);
+  }
+
+  // Give ids a unique prefix so two figures never share a gradient or clip path.
+  function prefixIds(svg, p) {
+    const ids = new Set();
+    svg.querySelectorAll('[id]').forEach((el) => {
+      ids.add(el.id);
+      el.id = p + el.id;
+    });
+    if (!ids.size) return;
+    const fix = (v) => v.replace(/url\(\s*(['"]?)#([^)'"]+)\1\s*\)/g, (m, q, id) => (ids.has(id) ? `url(#${p}${id})` : m));
+    for (const el of svg.querySelectorAll('*')) {
+      for (const a of el.attributes) {
+        if (a.localName === 'href' && a.value[0] === '#' && ids.has(a.value.slice(1))) a.value = `#${p}${a.value.slice(1)}`;
+        else if (a.value.includes('url(')) a.value = fix(a.value);
+      }
+    }
+    svg.querySelectorAll('style').forEach((s) => (s.textContent = fix(s.textContent)));
+  }
+
+  // Prefix every selector of a stylesheet with `scope`.
+  function scopeCss(css, scope) {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    const rules = (list) =>
+      [...list]
+        .map((r) => {
+          if (r instanceof CSSStyleRule) {
+            const sel = r.selectorText
+              .split(',')
+              .map((s) => s.trim().replace(/^(:root|svg)(?![\w-])/, scope))
+              .map((s) => (s.startsWith(scope) ? s : `${scope} ${s}`));
+            return `${sel.join(', ')} { ${r.style.cssText} }`;
+          }
+          if (r instanceof CSSMediaRule || r instanceof CSSSupportsRule)
+            return `${r.cssText.slice(0, r.cssText.indexOf('{'))}{ ${rules(r.cssRules)} }`;
+          return r.cssText;
+        })
+        .join('\n');
+    return rules(sheet.cssRules);
+  }
+
+  // Colour helpers on computed colours ("rgb(r, g, b)" or "rgba(...)").
+  const rgb = (c) => (c.startsWith('rgb') ? c.match(/[\d.]+/g).map(Number) : null);
+  const painted = (c, op) => c !== 'none' && +op > 0 && rgb(c)?.[3] !== 0;
+  const mean = (c) => { const v = rgb(c); return v ? (v[0] + v[1] + v[2]) / 3 : 0; };
+  const neutral = (c) => { const v = rgb(c); return !!v && Math.max(v[0], v[1], v[2]) - Math.min(v[0], v[1], v[2]) < 32; };
+  const SKIP = new Set(['defs', 'clippath', 'mask', 'marker', 'pattern', 'symbol', 'lineargradient', 'radialgradient', 'filter', 'text']);
+
+  // Decide how one element enters. null means it stays as it is.
+  function classify(el, box) {
+    for (let p = el.parentElement; p && p.localName !== 'svg'; p = p.parentElement)
+      if (SKIP.has(p.localName.toLowerCase())) return null;
+    const tag = el.localName;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return null;
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) return null;
+    const w = r.width / box.width, h = r.height / box.height; // share of the figure
+    const fill = tag !== 'line' && painted(cs.fill, cs.fillOpacity) && mean(cs.fill) < 254;
+    const stroke = painted(cs.stroke, cs.strokeOpacity) && parseFloat(cs.strokeWidth) > 0;
+    const dashed = cs.strokeDasharray !== 'none';
+    const d = el.getAttribute('d') || el.getAttribute('points') || '';
+    const cmds = d.match(/[a-df-z]/gi) || [];
+    const straight =
+      tag === 'line' ||
+      ((tag === 'path' || tag === 'polyline') && cmds.length <= 2 && !/[csqta]/i.test(cmds.join('')) && d.trim().split(/[\s,]+/).length <= 6);
+    const quiet = neutral(cs.stroke) && mean(cs.stroke) > 180; // light grey rule or frame
+    let kind = null;
+
+    if (tag === 'use') {
+      // Glyphs and axis ticks in matplotlib files are <use> inside text_/xtick_ groups.
+      kind = el.closest('[id*="text" i], [id*="tick" i], [id*="label" i], [id*="legend" i]') ? null : 'mark';
+    } else if (tag === 'image') kind = 'fade';
+    else if (!fill && !stroke) kind = null; // white or invisible: background
+    else if (!fill && straight) {
+      const axis = neutral(cs.stroke) && (w > 0.3 || h > 0.3 || quiet || Math.hypot(r.width, r.height) < 24);
+      kind = axis ? null : dashed ? 'fade' : 'draw';
+    } else if (!fill) {
+      if (quiet) kind = null; // empty slots, tracks, legend frames
+      else if (tag === 'rect') kind = w > 0.25 || h > 0.25 ? null : 'mark';
+      else if ((tag === 'circle' || tag === 'ellipse') && w < 0.06 && h < 0.06) kind = 'mark';
+      else kind = dashed || d.length > 2500 || (d.match(/m/gi) || []).length > 1 ? 'wipe' : 'draw';
+    } else if (neutral(cs.fill) && mean(cs.fill) > 225) kind = null; // pale tint behind lanes
+    else if (w * h > 0.2 && (tag !== 'path' || cmds.length <= 6)) kind = null; // panel
+    else if (tag === 'path' && d.length > 600 && w * h > 0.01) kind = 'wipe'; // filled area or waveform
+    else if (r.width > 5 * r.height && w > 0.03) kind = 'growX';
+    else if (r.height > 5 * r.width && h > 0.03) kind = 'growY';
+    else kind = 'mark';
+
+    // Scaling would replace the element's own transform: fade instead.
+    if (kind && /mark|grow/.test(kind) && (cs.transform !== 'none' || el.hasAttribute('transform'))) kind = 'fade';
+    if (!kind) return null;
+    const x = (r.left - box.left) / box.width, y = (r.top - box.top) / box.height;
+    return { el, kind, op: cs.opacity, clip: cs.clipPath !== 'none', x, cx: x + w / 2, cy: y + h / 2 };
+  }
+
+  const DUR = { draw: 0.7, wipe: 0.8, growX: 0.55, growY: 0.55, mark: 0.4, fade: 0.4 };
+
+  function keyframes(it) {
+    const { el, op } = it;
+    switch (it.kind) {
+      case 'draw': {
+        const L = (+el.getAttribute('pathLength') || el.getTotalLength()) + 1;
+        const da = `${L} ${L}`;
+        return [
+          { strokeDasharray: da, strokeDashoffset: `${L}`, opacity: 0 },
+          { opacity: op, offset: 0.12 },
+          { strokeDasharray: da, strokeDashoffset: '0', opacity: op },
+        ];
+      }
+      case 'wipe':
+        return [{ clipPath: 'inset(-5% 100% -5% -5%)' }, { clipPath: 'inset(-5% -5% -5% -5%)' }];
+      case 'growX':
+      case 'growY': {
+        const s = it.kind === 'growX' ? 'scaleX(0)' : 'scaleY(0)';
+        el.style.transformBox = 'fill-box';
+        el.style.transformOrigin = it.kind === 'growX' ? '0 50%' : '50% 100%';
+        return [{ transform: s, opacity: 0 }, { opacity: op, offset: 0.25 }, { transform: 'none', opacity: op }];
+      }
+      case 'mark':
+        el.style.transformBox = 'fill-box';
+        el.style.transformOrigin = '50% 50%';
+        return [{ transform: 'scale(0.6)', opacity: 0 }, { transform: 'none', opacity: op }];
+      default:
+        return [{ opacity: 0 }, { opacity: op }];
+    }
+  }
+
+  // Lay the inline svg exactly over the image's content box, hide the image's
+  // own drawing (its white backing stays), animate, then put everything back.
+  function draw(fig, svg) {
+    const img = fig.querySelector('img');
+    const fr = fig.getBoundingClientRect(), ir = img.getBoundingClientRect(), cs = getComputedStyle(img);
+    if (ir.width < 2) return; // image not laid out yet
+    const px = (p) => parseFloat(cs[p]) || 0;
+    const left = px('borderLeftWidth') + px('paddingLeft'), top = px('borderTopWidth') + px('paddingTop');
+    Object.assign(svg.style, {
+      left: `${ir.left - fr.left - fig.clientLeft + left}px`,
+      top: `${ir.top - fr.top - fig.clientTop + top}px`,
+      width: `${ir.width - left - px('borderRightWidth') - px('paddingRight')}px`,
+      height: `${ir.height - top - px('borderBottomWidth') - px('paddingBottom')}px`,
+    });
+
+    const width = innerWidth;
+    const done = () => {
+      svg.remove();
+      fig.classList.remove('fe-drawing');
+      removeEventListener('resize', onResize);
+    };
+    const onResize = () => innerWidth !== width && done();
+
+    img.after(svg);
+    fig.classList.add('fe-drawing');
+    try {
+      const box = svg.getBoundingClientRect();
+      const items = [...svg.querySelectorAll('path, line, polyline, polygon, rect, circle, ellipse, use, image')]
+        .map((el) => classify(el, box))
+        .filter(Boolean);
+      if (!items.length) return done();
+
+      // Stagger in reading order: left to right, then top to bottom.
+      const ts = items.map((it) => 0.6 * (/draw|wipe|grow/.test(it.kind) ? it.x : it.cx) + 0.4 * it.cy);
+      const lo = Math.min(...ts), span = Math.max(...ts) - lo || 1;
+      const anims = items.map((it, i) => {
+        if (it.kind === 'wipe' && it.clip) {
+          // Animating clip-path would drop the element's own clip: wipe a wrapper.
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          it.el.before(g);
+          g.append(it.el);
+          it.el = g;
+        }
+        return it.el.animate(keyframes(it), {
+          duration: DUR[it.kind] * 1000,
+          delay: (0.1 + (0.45 * (ts[i] - lo)) / span) * 1000,
+          easing: EASE,
+          fill: 'backwards', // hidden only while waiting to start
+        });
+      });
+      Promise.all(anims.map((a) => a.finished)).then(done, done);
+      setTimeout(done, 4000); // safety net: never leave the overlay behind
+      addEventListener('resize', onResize);
+    } catch (err) {
+      done();
+    }
+  }
+
+  // ---------- Lightbox ----------
+
+  const lb = document.createElement('dialog');
+  lb.className = 'fe-lb';
+  lb.tabIndex = -1;
+  lb.setAttribute('aria-label', 'Enlarged figure');
+  lb.innerHTML =
+    '<div class="fe-shade"></div><button class="fe-close" type="button">Close</button>' +
+    '<div class="fe-stage"><img class="fe-img" alt="" /></div><div class="fe-cap"></div>';
+  const [shade, closeBtn, stage, cap] = lb.children;
+  const big = stage.firstElementChild;
+  let source = null, back = null, closing = false, anims = [];
+
+  async function open(fig, byKeyboard) {
+    if (lb.open) return;
+    source = fig.querySelector('img');
+    back = document.activeElement;
+    big.src = source.currentSrc || source.src;
+    big.alt = source.alt;
+    const fc = fig.querySelector('figcaption');
+    cap.innerHTML = fc ? fc.innerHTML : '';
+    cap.hidden = !fc;
+    cap.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    await big.decode().catch(() => {});
+    if (!lb.isConnected) document.body.append(lb);
+    document.documentElement.classList.add('fe-lock');
+    lb.showModal();
+    if (!byKeyboard) lb.focus(); // no focus ring on Close after a click
+    fit();
+    stage.scrollTo(0, 0);
+    await zoom(true);
+  }
+
+  async function close() {
+    if (!lb.open || closing) return;
+    closing = true;
+    await zoom(false);
+    lb.close();
+    anims.forEach((a) => a.cancel());
+    document.documentElement.classList.remove('fe-lock');
+    closing = false;
+    back?.focus?.({ preventScroll: true });
+  }
+
+  // Size the image: as large as the window allows, with the caption below or
+  // beside it, whichever leaves the figure bigger. On phones show it at up to
+  // twice the screen width and let the reader pan (pinch zoom also works).
+  function fit() {
+    const nw = big.naturalWidth || source.naturalWidth || 720;
+    const nh = big.naturalHeight || source.naturalHeight || nw / 1.5;
+    const pad = parseFloat(getComputedStyle(big).paddingLeft) * 2;
+    // Match the visible width even if something on the page overflows sideways.
+    lb.style.width = `${document.documentElement.clientWidth}px`;
+    const room = (side) => {
+      lb.classList.toggle('fe-side', side);
+      const s = getComputedStyle(stage);
+      const aw = stage.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      const ah = stage.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom);
+      return { side, aw, ah, w: Math.min(aw, (ah - pad) * (nw / nh) + pad) };
+    };
+    let r = room(false);
+    if (innerWidth >= 900 && !cap.hidden) {
+      const r2 = room(true);
+      if (r2.w > r.w * 1.05) r = r2;
+      else room(false);
+    }
+    const w = innerWidth < 700 ? Math.max(r.aw, Math.min(nw, 2 * r.aw)) : r.w;
+    big.style.width = `${w}px`;
+    lb.classList.toggle('fe-pan', w > r.aw + 1 || (w - pad) * (nh / nw) + pad > r.ah + 1);
+  }
+
+  // Grow the image out of the figure on the page (or shrink back into it).
+  function zoom(opening) {
+    anims.forEach((a) => a.cancel());
+    anims = [];
+    if (reduce.matches) return Promise.resolve();
+    const a = source.getBoundingClientRect(), b = big.getBoundingClientRect();
+    const onScreen = a.width > 0 && a.bottom > 0 && a.top < innerHeight;
+    const from = onScreen
+      ? { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }
+      : { transform: 'scale(0.96)', opacity: 0 };
+    const o = { duration: opening ? 280 : 200, easing: EASE, fill: 'both', direction: opening ? 'normal' : 'reverse' };
+    anims = [big.animate([from, { transform: 'none', opacity: 1 }], o)];
+    for (const el of [shade, closeBtn, cap]) anims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], o));
+    return Promise.all(anims.map((x) => x.finished))
+      .then(() => opening && anims.forEach((x) => x.cancel()))
+      .catch(() => {});
+  }
+
+  lb.addEventListener('cancel', (e) => {
+    e.preventDefault(); // Escape: close with the animation
+    close();
+  });
+  lb.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t === closeBtn || t === stage || t === shade || t === lb || (t === big && !lb.classList.contains('fe-pan'))) close();
+  });
+  // Keep Tab inside the dialog.
+  lb.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...lb.querySelectorAll('button, a[href]')];
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey ? i <= 0 : i === f.length - 1) {
+      e.preventDefault();
+      f.at(e.shiftKey ? -1 : 0).focus();
+    }
+  });
+  addEventListener('resize', () => lb.open && fit());
+
+  // ---------- Per figure ----------
+
+  // Keep the "Enlarge" hint at the top right corner of the image.
+  const pin = (fig) => {
+    const img = fig.querySelector('img');
+    fig.style.setProperty('--fe-top', `${img.offsetTop}px`);
+    fig.style.setProperty('--fe-right', `${fig.clientWidth - img.offsetLeft - img.offsetWidth}px`);
+  };
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => pin(e.target.closest('figure'))));
+
+  for (const fig of figures) {
+    const img = fig.querySelector('img');
+    if (img.closest('a')) continue; // a linked image keeps its link
+    fig.classList.add('fe');
+    img.classList.add('fe-src');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fe-open';
+    btn.textContent = 'Enlarge';
+    const label = fig.querySelector('figcaption strong')?.textContent.match(/^Fig(ure)?\.?\s*[\w.]+/i)?.[0];
+    btn.setAttribute('aria-label', `Enlarge ${label ? label.replace(/\.$/, '') : 'figure'}`);
+    btn.setAttribute('aria-haspopup', 'dialog');
+    img.after(btn);
+    btn.addEventListener('click', (e) => open(fig, e.detail === 0)); // detail 0: Enter or Space
+    img.addEventListener('click', () => open(fig));
+    ro.observe(img);
+    ro.observe(fig);
+
+    const src = new URL(img.currentSrc || img.src, location.href);
+    const canDraw = !reduce.matches && 'animate' in Element.prototype && 'replaceSync' in CSSStyleSheet.prototype;
+    if (canDraw && src.origin === location.origin && src.pathname.endsWith('.svg')) near.observe(fig);
+  }
+</script>
+
+<style is:global>
+  /* Figure on the page */
+  .fe {
+    position: relative;
+  }
+  .fe-src {
+    cursor: zoom-in;
+  }
+  .fe-src:hover {
+    outline: 1px solid color-mix(in srgb, var(--teal) 60%, transparent);
+    outline-offset: 3px;
+  }
+  .fe:has(.fe-open:focus-visible) .fe-src {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+  /* While drawing: hide the image's own drawing but keep its white backing. */
+  .fe-drawing .fe-src {
+    object-position: -99999px 0;
+  }
+  .fe-svg {
+    position: absolute;
+    display: block;
+    max-width: none;
+    pointer-events: none;
+    /* Undo what the page would pass down, to match the <img> rendering. */
+    font: 16px serif;
+    letter-spacing: normal;
+    word-spacing: normal;
+    color: #000;
+  }
+
+  /* "Enlarge" hint. It sits on the white figure backing in both themes, so it
+     uses the light theme's ink, rule and teal. */
+  .fe-open {
+    position: absolute;
+    top: calc(var(--fe-top, 0px) + 0.5rem);
+    right: calc(var(--fe-right, 0px) + 0.5rem);
+    font: 500 0.72rem/1 var(--font-sans);
+    color: #18202f;
+    background: rgb(255 255 255 / 0.94);
+    border: 1px solid #dbe1ea;
+    border-radius: 999px;
+    padding: 0.35rem 0.65rem;
+    cursor: zoom-in;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+  }
+  .fe-src:hover ~ .fe-open,
+  .fe-open:hover,
+  .fe-open:focus-visible {
+    opacity: 1;
+  }
+  .fe-open:focus-visible {
+    outline: 2px solid #16796e;
+    outline-offset: 2px;
+  }
+
+  /* Lightbox */
+  .fe-lock {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  .fe-lb {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .fe-lb:focus {
+    outline: none;
+  }
+  /* Caption below the figure, or beside it (.fe-side) when that gives the
+     figure more room; fit() picks. */
+  .fe-lb[open] {
+    display: grid;
+    grid-template: 'close' auto 'stage' minmax(0, 1fr) 'cap' auto / minmax(0, 1fr);
+  }
+  .fe-lb.fe-side[open] {
+    grid-template: 'close close' auto 'stage cap' minmax(0, 1fr) / minmax(0, 1fr) min(20rem, 30vw);
+  }
+  .fe-lb::backdrop {
+    background: transparent;
+  }
+  .fe-shade {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(3px);
+  }
+  .fe-close {
+    grid-area: close;
+    justify-self: end;
+    position: relative;
+    margin: 0.8rem 1rem 0;
+    font: 500 0.82rem/1 var(--font-sans);
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+  }
+  .fe-close:hover {
+    border-color: var(--teal);
+  }
+  .fe-stage {
+    grid-area: stage;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.6rem 1.5rem;
+  }
+  .fe-pan .fe-stage {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem;
+  }
+  .fe-img {
+    display: block;
+    margin: auto; /* centres when it fits, starts at the edge when it pans */
+    max-width: none;
+    height: auto;
+    background: #fff;
+    padding: 0.6rem;
+    border-radius: 6px;
+    transform-origin: 0 0;
+    cursor: zoom-out;
+  }
+  .fe-pan .fe-img {
+    cursor: auto;
+  }
+  .fe-cap {
+    grid-area: cap;
+    justify-self: center;
+    position: relative;
+    width: min(46rem, 100%);
+    max-height: 28vh;
+    overflow: auto;
+    padding: 0.3rem 1.5rem 1.2rem;
+    font: 0.82rem/1.5 var(--font-sans);
+    color: var(--muted);
+  }
+  .fe-side .fe-cap {
+    align-self: center;
+    width: 100%;
+    max-height: 100%;
+    padding: 0.6rem 1.5rem 0.6rem 0;
+  }
+  .fe-cap strong {
+    color: var(--text);
+  }
+
+  @media print {
+    .fe-open {
+      display: none;
+    }
+  }
+</style>

@@ -105,7 +105,7 @@ Every post renders through `src/layouts/Post.astro`, so a change there changes a
 - **Header.** "Blog / date", the title, then a block of facts between hairlines: author or authors, date, reading time (main text only, up to "## References" or "## Appendix"), topics (the tags) and resources (the `links` front matter, each with an icon).
 - **Navigator.** On screens 1100 px and wider, a sticky contents rail sits left of the text. Sections are drawn as a trace: one node per `##` heading, nodes behind the reader fill teal, the current one is ringed, and the current section's `###` subsections open beneath it. Below 1100 px the same list sits in a sticky "Contents" bar at the top of the text, showing the current section. Markup and styles are in `src/components/Toc.astro`; the script that tracks the reader is at the end of `Post.astro`. Long headings can get shorter navigator labels with `tocLabels`.
 - **Width.** Post pages use a 68rem page so the rail fits; the text column is 42rem.
-- **Figures.** `src/components/FigureEnhance.astro` draws figures in on first view and opens them larger on click or Enter.
+- **Figures.** `src/components/FigureEnhance.astro` draws SVG figures in once on first view: it fetches the SVG, lays it over the image, animates its marks (lines draw, long paths wipe in, bars grow, small marks fade in; text and axes stay still), then removes the overlay so the original image is back. Any figure opens in a zoom view on click or Enter, with its caption; Escape closes it. No-JS readers see plain images.
 - **Google Scholar.** The layout writes `citation_title`, `citation_author` and `citation_publication_date` tags. Scholar may still choose not to index a blog post; an arXiv version is the reliable route.
 
 ## Pages
