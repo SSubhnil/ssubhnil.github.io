@@ -324,6 +324,15 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
   .post-body :global(h3) {
     scroll-margin-top: 1.6rem;
   }
+  /* The line under a section title that states its takeaway. */
+  .post-body :global(.takeaway) {
+    font-style: italic;
+    font-size: 1.22rem;
+    line-height: 1.42;
+    color: var(--text);
+    margin: 0.3em 0 1.5em;
+    text-wrap: pretty;
+  }
   .post-body :global(li) {
     margin-bottom: 0.35em;
   }

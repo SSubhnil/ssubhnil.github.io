@@ -25,9 +25,11 @@ draft: true
 
 Opening paragraph: the problem and the main result in plain words.
 
-## A section title that states what the section shows
+## Short section title
 
-Body text. Inline maths $x^2$ and display maths:
+<p class="takeaway">The section's takeaway, stated as one sentence.</p>
+
+The short title goes in the navigator; the takeaway line sits under it in larger italic. Body text. Inline maths $x^2$ and display maths:
 
 $$
 y = f(x)

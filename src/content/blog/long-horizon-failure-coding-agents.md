@@ -30,7 +30,9 @@ One run of the agent is a *trial*, and it takes under three hours. A trial *pass
 
 The results come from one model in one harness with one budget, on one example task, with three to six trials per arm. Six other models, unaided, failed on simpler files.
 
-## Tasks with cheap exact checks and early evidence that fits several answers suit a study of the weaknesses
+## Tasks that suit the study
+
+<p class="takeaway">Tasks with cheap exact checks and early evidence that fits several answers suit a study of the weaknesses.</p>
 
 Tasks in which a guess is cheap to check exactly, and early evidence fits several answers, suit a study of the three weaknesses. In such a task a known program, the *generator*, is run, and one of its outputs is observed. The job is to find the parameters that make the program produce that output exactly. This class, *reverse engineering with the generator given*, is what the inverse-problems literature calls an inverse problem with a known forward model [Tarantola, 2005].
 
@@ -45,7 +47,9 @@ The examples share four properties.
 
 Guesses are cheap, so the outcome is decided by which guesses the agent tests and when the agent commits to one. Early evidence fits several answers, so the agent must keep candidates, and use the evidence it has, until later evidence separates the candidates. The check is exact, so the agent can always find out whether the work is finished, and stopping with budget left is easy to see.
 
-## Giving the agent the generator leaves one thing to fail, the recovery of parameters
+## The small task
+
+<p class="takeaway">Giving the agent the generator leaves one thing to fail, the recovery of parameters.</p>
 
 The small task is rebuilt from FrontierSWE's task Kolmogorov Audio Compression [FrontierSWE, 2026], a long-horizon version of the idea behind the KoLMogorov Test [Yoran et al., 2025] (Method notes N1). There the agent receives audio files from a hidden generator, and its score is the size of an archive that regenerates every file, measured against the audio compressor flac. Claude Sonnet 5.5, the model studied here, scores 0.09 out of 1 after about 19 hours and ranks fourth of the 28 models listed. The top model scores 0.81.
 
@@ -71,7 +75,9 @@ The agent's output is an archive, a small program plus data, that must write eve
 
 The agent is Claude Sonnet 5.5 in the mini-swe-agent harness [Yang et al., 2024] (Method notes N4). Each trial has a budget of 175 minutes and 300 steps, where one step is one model call.
 
-## A coding agent recovers parameters it observes alone and fails where many overlap
+## Where the unaided agent fails
+
+<p class="takeaway">A coding agent recovers parameters it observes alone and fails where many overlap.</p>
 
 In the *unaided arm* the agent receives the audio, the synthesiser source and the instruction. On the solos, where each note sounds alone, the agent fitted notes with the synthesiser, wrote a search, and reproduced nearly every solo (Figure 3). No full mix became exact in any unaided trial, so no trial passed. The failure appears where many parameters overlap in the output.
 
@@ -86,7 +92,9 @@ The separated duets differ in more than their onsets. They come from new seeds, 
 
 Same-sample onsets do not account for the full mixes. A separated full mix has none, and the separated full mixes hold fewer notes in total than the plain ones, yet the unaided agent failed on them as well.
 
-## Handing over a few shared parameters helped far more than advice on how to find them
+## What helped on the full mixes
+
+<p class="takeaway">Handing over a few shared parameters helped far more than advice on how to find them.</p>
 
 The kind of help that changes an agent's result shows where its failure lies. For the full mixes, a first indication came from a replay. Every file is drawn from a random seed, so every file's true parameters are known. The code an agent wrote can therefore be executed again offline with some of the true parameters handed in. With each file's true presets, the code of one unaided trial made some separated full mixes exact that the agent had failed (Method notes N6).
 
@@ -101,7 +109,9 @@ With the presets given, the agent had only the notes left to recover, and two of
 
 The presets arm changes two things at once. The agent knows the preset values, and the agent also knows what each part sounds like, which shortens that joint search. From the replay I had predicted that the presets would help only on the separated half. In the presets arm most plain full mixes became exact as well.
 
-## Early evidence fits several answers, and the evidence that separates them arrives mixed
+## Two obstacles to reading presets
+
+<p class="takeaway">Early evidence fits several answers, and the evidence that separates them arrives mixed.</p>
 
 The files show part of the reason that the agents' own search missed the presets. They contain two obstacles to reading a preset from the audio, and the trials do not show either to be the sole cause of the failure. The first obstacle is an ambiguity in the envelope. After a note's attack, the decay falls in a straight line from full loudness down to the sustain level. The slope of that line is set by the decay length and the sustain level together, so a longer decay to a lower sustain can give the same slope. Until the shorter decay ends, two such presets render identical samples, and the audio heard so far fits both (Figure 5). In a solo the note continues alone past that point, so the samples that separate the two presets arrive unmixed. In a full mix another note usually starts before that point, and the separating samples arrive summed with a note whose own preset is also unknown.
 
@@ -114,7 +124,9 @@ The same-slope ambiguity is a concrete case of early evidence that fits several 
 
 The plain full mixes add a second obstacle. Each plain full mix begins with a same-sample onset of several notes, so no note is heard alone and no preset can be read off a single note.
 
-## Agents commit to one candidate and revise, and rarely keep alternatives even when advised to
+## Early commitment
+
+<p class="takeaway">Agents commit to one candidate and revise, and rarely keep alternatives even when advised to.</p>
 
 Where early evidence fits several answers, a search can keep every candidate until later audio separates them, or commit to one and revise it when later audio disagrees. Claude sub-agents, as readers, recorded which of these the code of each trial did (Table 1).
 
@@ -131,7 +143,9 @@ Committing at the onset resembles the early commitment reported for coding agent
 
 The hint said that a file's presets may hold values absent from the solos and duets, described the same-slope ambiguity, and advised keeping every matching candidate until later audio separates them. Every hint-arm agent acted on the description of the ambiguity. Each added a repair that, after a mismatch, swapped in a preset with the same slope. No hint-arm agent's final code followed the advice to keep candidates from one note to the next. The hint reached the code as a repair applied after a failure. One hint-arm agent described its own code in its closing message: "My greedy decoder had no way to keep several candidates alive and choose later."
 
-## Given knowledge the agents lacked, a search that keeps candidates recovered presets where notes start one at a time
+## A search that keeps candidates
+
+<p class="takeaway">Given knowledge the agents lacked, a search that keeps candidates recovered presets where notes start one at a time.</p>
 
 A separate Claude session, outside any trial's budget and knowing the two obstacles, wrote the *reference solver* in about three hours (Method notes N9). The solver received the audio, the synthesiser source, the value lists and which full mixes are separated, and it reproduced every separated full mix and no plain one. Its search handles only notes that start one at a time, and every plain full mix begins with several notes that start together. The value-list agents received the same audio and value lists, and no agent knew which full mixes are separated.
 
@@ -155,7 +169,9 @@ Given the same value lists, the agents used them as the grid of their preset sea
 
 The solver was never run with candidate-keeping removed, and its fixes came from failures on the same files it was scored on. Whether candidate-keeping is the necessary part is therefore not shown, and whether an agent could design and finish such a search inside its budget is not known. The solver still shows that keeping candidates, with bounds written for these files, suffices on the separated full mixes.
 
-## Agents left evidence in the task mostly unused until it was named, and naming it added no trial with an exact full mix
+## Unused evidence
+
+<p class="takeaway">Agents left evidence in the task mostly unused until it was named, and naming it added no trial with an exact full mix.</p>
 
 Agents can leave evidence unused when nothing points to it, even evidence that gives every shared parameter. A clean note is heard alone, as in a solo, so the single-note fit that the agents had already written for the solos recovers its preset directly. An agent that fits every clean note therefore starts the music with every preset known, which is what the presets arm gives.
 
@@ -167,7 +183,9 @@ Timing, the file build and the trial records limit the comparison. The told tria
 
 Unused evidence has been reported before. Agents in one study found a complete solution planted in the environment in most runs and used it in a substantial minority [Engländer et al., 2026]. The clean notes differ from that setting in being partial evidence that belongs to the task.
 
-## Agents ran the check late and stopped with budget left, as an all-or-nothing reward allows
+## Stopping with budget left
+
+<p class="takeaway">Agents ran the check late and stopped with budget left, as an all-or-nothing reward allows.</p>
 
 An exact check let every agent find out at any time whether its work was finished. The agents ran `check.py` late, and every failing trial ended with time and steps left (Figure 7). Before the first run of `check.py`, the agents tested parameters with their own renders and byte comparisons, which do not test the packed archive that `check.py` grades.
 
@@ -184,7 +202,9 @@ The harness showed the steps used and the minutes left after every command and d
 
 No arm varied the reward or the harness, so the model, the reward and the harness all remain candidate causes of the stopping. In another study, most failed trials of command-line coding agents keep executing after the failure is settled [Zhao et al., 2026].
 
-## Unaided, six other models failed on simpler files, and no larger Claude model ran on the current version
+## Other models
+
+<p class="takeaway">Unaided, six other models failed on simpler files, and no larger Claude model ran on the current version.</p>
 
 Every result so far comes from Claude Sonnet 5.5, so the failure could be specific to that model. Six other models ran on the unaided arm and the presets arm, in the same harness with the same budget. Unaided, the six failed already on the duets, where parts first overlap (Figure 8).
 
@@ -197,7 +217,9 @@ Given the presets, one of the six gained on separated full mixes and on no plain
 
 No larger Claude model ran on the current version of the task. Claude Opus 5.5 ran only on the first version, which had no separated half, and there it made no full mix exact and passed no trial (Method notes N11). A larger model run on the current version would show whether larger models also fail on the full mixes.
 
-## Hypotheses on where coding agents fail long tasks, and how to test them
+## Hypotheses for other tasks
+
+<p class="takeaway">Hypotheses on where coding agents fail long tasks, and how to test them.</p>
 
 Each point is a hypothesis for other tasks of the class.
 
@@ -222,7 +244,9 @@ Each point is a hypothesis for other tasks of the class.
 - Clipping, where loud passages reach the largest sample value, may be a further obstacle. Clipping rises with the number of notes sounding at once, and the two were not separated (Method notes N12).
 - The stratified duet test was fixed before the unaided trials, and the other two duet tests were added afterwards. Several later readout rules were written down close to the launch of their trials, and some log entries were committed after their trials had started (Method notes N13).
 
-## A model's internal state during a trial could show why evidence went unused and the search stayed unchanged
+## Next: the model's internal state
+
+<p class="takeaway">A model's internal state during a trial could show why evidence went unused and the search stayed unchanged.</p>
 
 Access to a model's internal state during a trial could show whether an agent that left the clean notes unused had noticed them, and why the hint left the structure of the search unchanged. That access is the subject of the work this study leads up to.
 
