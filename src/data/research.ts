@@ -38,6 +38,19 @@ export const sections: Section[] = [
         featured: true,
       },
       {
+        id: 'kolmo-audio-small',
+        title: 'A long-horizon failure of coding agents, made small enough to study',
+        meta: 'Blog post and open-source release, December 2026',
+        summary:
+          "Finding why a coding agent fails a long task needs the same task repeated with one thing changed. I rebuilt one failure from FrontierSWE's 20-hour audio compression task as a task of under three hours. The agent gets a synthesiser's source code and its audio files, and must recover each file's parameters exactly. Unaided, Claude Sonnet 5.5 reproduced nearly every file in which each note sounds alone and no full mix, where many parts play together. Given each file's few presets, the settings shared by every note of one part, it reproduced most full mixes. Advice on how to search changed almost nothing.",
+        links: [
+          { label: 'Blog post', url: '/blog/long-horizon-failure-coding-agents/' },
+          { label: 'Code', url: 'https://github.com/SSubhnil/kolmo-audio-small' },
+          { label: 'Dataset', url: 'https://huggingface.co/datasets/ssubhnil/kolmo-audio-small' },
+        ],
+        featured: true,
+      },
+      {
         id: 'dataset',
         title: 'Reasoning-failures dataset and evaluation pipeline',
         meta: 'Open source',
