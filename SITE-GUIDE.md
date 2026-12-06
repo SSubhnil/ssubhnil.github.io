@@ -17,6 +17,8 @@ npm run build      # production build into dist/ (drafts excluded)
 npm run drafts     # build including drafts, to check a draft post
 ```
 
+After changing a Markdown plugin (such as `src/lib/rehype-citations.mjs`), delete `.astro/` and `node_modules/.astro/` before building locally, or Astro reuses posts rendered with the old plugin.
+
 ## Files you will edit most
 
 | What | Where |
@@ -105,6 +107,7 @@ Every post renders through `src/layouts/Post.astro`, so a change there changes a
 - **Header.** "Blog / date", the title, then a block of facts between hairlines: author or authors, date, reading time (main text only, up to "## References" or "## Appendix"), topics (the tags) and resources (the `links` front matter, each with an icon).
 - **Navigator.** On screens 1100 px and wider, a sticky contents rail sits left of the text. Sections are drawn as a trace: one node per `##` heading, nodes behind the reader fill teal, the current one is ringed, and the current section's `###` subsections open beneath it. Below 1100 px the same list sits in a sticky "Contents" bar at the top of the text, showing the current section. Markup and styles are in `src/components/Toc.astro`; the script that tracks the reader is at the end of `Post.astro`. Long headings can get shorter navigator labels with `tocLabels`.
 - **Section titles.** Keep `##` titles short so the navigator stays easy to scan. State each section's takeaway as one sentence directly under its title with `<p class="takeaway">…</p>`; it renders in larger italic and stays out of the navigator.
+- **Citations.** Write author-year citations in square brackets, `[Kwa et al., 2025; Xu et al., 2026]`, and list the references under a `## References` heading as `- Authors, 2025. Title. Venue or link.` A build step (`src/lib/rehype-citations.mjs`) styles citations smaller, in the sans face and muted, and links each entry to its reference by first author and year (use 2026a, 2026b to tell same-year papers apart). `src/components/Citations.astro` shows the full reference in a small card on hover, focus or tap, with the reference's own links, a Google Scholar search and a jump to the list. Citations inside links and code are left alone.
 - **Width.** Post pages use a 68rem page so the rail fits; the text column is 42rem.
 - **Figures.** `src/components/FigureEnhance.astro` draws SVG figures in once on first view: it fetches the SVG, lays it over the image, animates its marks (lines draw, long paths wipe in, bars grow, small marks fade in; text and axes stay still), then removes the overlay so the original image is back. Any figure opens in a zoom view on click or Enter, with its caption; Escape closes it. No-JS readers see plain images.
 - **Google Scholar.** The layout writes `citation_title`, `citation_author` and `citation_publication_date` tags. Scholar may still choose not to index a blog post; an arXiv version is the reliable route.

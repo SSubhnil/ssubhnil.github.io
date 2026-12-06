@@ -8,6 +8,7 @@ import Base from './Base.astro';
 import Toc from '../components/Toc.astro';
 import Icon from '../components/Icon.astro';
 import FigureEnhance from '../components/FigureEnhance.astro';
+import Citations from '../components/Citations.astro';
 import { SITE } from '../config';
 import { formatDate, type Post } from '../lib/posts';
 import { linkIcon } from '../lib/links';
@@ -106,6 +107,7 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
         <slot />
       </div>
       <FigureEnhance />
+      <Citations />
       <footer class="post-foot">
         <a href="/blog/">All posts</a>
         <a href="#" data-top>Back to top</a>

@@ -184,6 +184,29 @@ pre {
   padding: 0.3rem 0;
 }
 
+/* Author-year citations, wrapped by src/lib/rehype-citations.mjs. */
+.cite {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  color: var(--muted);
+  letter-spacing: 0.005em;
+}
+.cite-ref {
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a.cite-ref:hover,
+a.cite-ref[aria-expanded] {
+  color: var(--teal);
+  text-decoration-style: solid;
+}
+span.cite-ref {
+  text-decoration: none;
+}
+
 /* Figures */
 figure {
   margin: 2rem 0;

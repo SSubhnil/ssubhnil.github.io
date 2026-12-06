@@ -1,0 +1,179 @@
+---
+// Citation cards for blog posts. Put <Citations /> once inside the post's
+// <article>. Each citation entry (a.cite-ref, made by src/lib/rehype-citations.mjs)
+// shows its full reference in a small card: on hover or keyboard focus with a
+// mouse, on tap with touch. The card offers the reference's own links, a
+// Google Scholar search and a jump to the reference list. Without JavaScript
+// the entries are plain links to the reference list.
+---
+
+<script>
+  const refs = document.querySelectorAll<HTMLAnchorElement>('article a.cite-ref[href^="#ref-"]');
+  if (refs.length) {
+    const touch = matchMedia('(hover: none)').matches;
+    const card = document.createElement('div');
+    card.className = 'cite-card';
+    card.id = 'cite-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', 'Reference');
+    card.hidden = true;
+    document.body.append(card);
+
+    let current: HTMLAnchorElement | null = null;
+    let hideTimer = 0;
+
+    // The title is the sentence after "Authors, YEAR. ".
+    const titleOf = (text: string) => text.replace(/^.+?, \d{4}[a-z]?\.\s*/u, '').split(/(?<=[.?!])\s/)[0];
+
+    function fill(a: HTMLAnchorElement) {
+      const li = document.getElementById(a.hash.slice(1));
+      if (!li) return false;
+      const ref = document.createElement('p');
+      ref.className = 'cite-card-ref';
+      ref.innerHTML = li.innerHTML;
+      ref.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      const q = encodeURIComponent(titleOf(li.textContent || ''));
+      const links = document.createElement('p');
+      links.className = 'cite-card-links';
+      links.innerHTML =
+        `<a href="https://scholar.google.com/scholar?q=${q}" target="_blank" rel="noopener">Google Scholar</a>` +
+        `<a href="${a.hash}" data-jump>Go to reference</a>`;
+      card.replaceChildren(ref, links);
+      return true;
+    }
+
+    function place(a: HTMLAnchorElement) {
+      const r = a.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const w = Math.min(400, vw - 24);
+      card.style.width = `${w}px`;
+      const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
+      const below = innerHeight - r.bottom > card.offsetHeight + 16 || r.top < card.offsetHeight + 16;
+      const top = below ? r.bottom + 8 : r.top - card.offsetHeight - 8;
+      card.style.left = `${left + scrollX}px`;
+      card.style.top = `${top + scrollY}px`;
+      card.dataset.side = below ? 'below' : 'above';
+    }
+
+    function show(a: HTMLAnchorElement) {
+      clearTimeout(hideTimer);
+      if (current === a && !card.hidden) return;
+      if (!fill(a)) return;
+      current?.removeAttribute('aria-expanded');
+      current = a;
+      a.setAttribute('aria-expanded', 'true');
+      a.setAttribute('aria-controls', 'cite-card');
+      card.hidden = false;
+      place(a);
+      card.classList.remove('in');
+      requestAnimationFrame(() => card.classList.add('in'));
+    }
+
+    function hide() {
+      card.hidden = true;
+      card.classList.remove('in');
+      current?.removeAttribute('aria-expanded');
+      current = null;
+    }
+    const hideSoon = () => {
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(hide, 180);
+    };
+
+    refs.forEach((a) => {
+      a.setAttribute('aria-haspopup', 'dialog');
+      if (touch) {
+        // First tap opens the card; the card's "Go to reference" link navigates.
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          current === a && !card.hidden ? hide() : show(a);
+        });
+      } else {
+        a.addEventListener('mouseenter', () => show(a));
+        a.addEventListener('mouseleave', hideSoon);
+        a.addEventListener('focus', () => show(a));
+        a.addEventListener('blur', (e) => {
+          if (!card.contains(e.relatedTarget as Node)) hideSoon();
+        });
+      }
+    });
+
+    card.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    card.addEventListener('mouseleave', hideSoon);
+    card.addEventListener('focusout', (e) => {
+      if (!card.contains(e.relatedTarget as Node) && e.relatedTarget !== current) hideSoon();
+    });
+    card.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-jump]')) hide();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !card.hidden) {
+        const a = current;
+        hide();
+        a?.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (!card.hidden && !card.contains(t) && !(t instanceof Element && t.closest('a.cite-ref'))) hide();
+    });
+    addEventListener('resize', () => current && !card.hidden && place(current));
+  }
+</script>
+
+<style is:global>
+  .cite-card {
+    position: absolute;
+    z-index: 30;
+    padding: 0.85rem 1rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text);
+    opacity: 0;
+    transform: translateY(3px);
+    transition:
+      opacity 0.12s ease-out,
+      transform 0.12s ease-out;
+  }
+  .cite-card[data-side='above'] {
+    transform: translateY(-3px);
+  }
+  .cite-card.in {
+    opacity: 1;
+    transform: none;
+  }
+  .cite-card p {
+    margin: 0;
+  }
+  .cite-card-ref {
+    overflow-wrap: anywhere;
+  }
+  .cite-card-links {
+    display: flex;
+    gap: 1.1rem;
+    margin-top: 0.6rem !important;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+    font-weight: 550;
+  }
+  /* Flash the reference when the reader jumps to it. */
+  .ref-item:target {
+    background: color-mix(in srgb, var(--teal) 14%, transparent);
+    border-radius: 4px;
+    transition: background-color 1.5s ease-out;
+  }
+  .ref-item {
+    scroll-margin-top: 5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cite-card,
+    .ref-item:target {
+      transition: none;
+    }
+  }
+</style>

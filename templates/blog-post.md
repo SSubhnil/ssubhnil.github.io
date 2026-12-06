@@ -29,7 +29,7 @@ Opening paragraph: the problem and the main result in plain words.
 
 <p class="takeaway">The section's takeaway, stated as one sentence.</p>
 
-The short title goes in the navigator; the takeaway line sits under it in larger italic. Body text. Inline maths $x^2$ and display maths:
+The short title goes in the navigator; the takeaway line sits under it in larger italic. Body text with a citation [Author et al., 2026; Other and Name, 2025], which renders smaller and muted and opens a card with the full reference on hover or tap. Each entry needs a matching item under "## References". Inline maths $x^2$ and display maths:
 
 $$
 y = f(x)
@@ -49,6 +49,9 @@ SVG figures draw their marks in once, when they first scroll into view (lines dr
 Subsections appear in the navigator under their section while the reader is in it.
 
 ## References
+
+- Author, Other and Name, 2026. Paper title. Venue. [arXiv 0000.00000](https://arxiv.org/abs/0000.00000).
+- Other and Name, 2025. Paper title. Venue.
 
 Reading time counts the text above "## References" or "## Appendix".
 
