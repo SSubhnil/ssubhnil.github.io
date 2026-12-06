@@ -30,7 +30,7 @@ One run of the agent is a *trial*, and it takes under three hours. A trial *pass
 
 The results come from one model in one harness with one budget, on one example task, with three to six trials per arm. Six other models, unaided, failed on simpler files.
 
-## Tasks that suit the study
+## Choosing a task that exposes agent weaknesses
 
 <p class="takeaway">Tasks with cheap exact checks and early evidence that fits several answers suit a study of the weaknesses.</p>
 
@@ -47,7 +47,7 @@ The examples share four properties.
 
 Guesses are cheap, so the outcome is decided by which guesses the agent tests and when the agent commits to one. Early evidence fits several answers, so the agent must keep candidates, and use the evidence it has, until later evidence separates the candidates. The check is exact, so the agent can always find out whether the work is finished, and stopping with budget left is easy to see.
 
-## The small task
+## Isolating the step that fails
 
 <p class="takeaway">Giving the agent the generator leaves one thing to fail, the recovery of parameters.</p>
 
@@ -75,7 +75,7 @@ The agent's output is an archive, a small program plus data, that must write eve
 
 The agent is Claude Sonnet 5.5 in the mini-swe-agent harness [Yang et al., 2024] (Method notes N4). Each trial has a budget of 175 minutes and 300 steps, where one step is one model call.
 
-## Where the unaided agent fails
+## The agent fails where many unknowns overlap
 
 <p class="takeaway">A coding agent recovers parameters it observes alone and fails where many overlap.</p>
 
@@ -92,7 +92,7 @@ The separated duets differ in more than their onsets. They come from new seeds, 
 
 Same-sample onsets do not account for the full mixes. A separated full mix has none, and the separated full mixes hold fewer notes in total than the plain ones, yet the unaided agent failed on them as well.
 
-## What helped on the full mixes
+## Supplying shared parameters helped more than advice
 
 <p class="takeaway">Handing over a few shared parameters helped far more than advice on how to find them.</p>
 
@@ -109,7 +109,7 @@ With the presets given, the agent had only the notes left to recover, and two of
 
 The presets arm changes two things at once. The agent knows the preset values, and the agent also knows what each part sounds like, which shortens that joint search. From the replay I had predicted that the presets would help only on the separated half. In the presets arm most plain full mixes became exact as well.
 
-## Two obstacles to reading presets
+## Ambiguous early evidence, mixed later evidence
 
 <p class="takeaway">Early evidence fits several answers, and the evidence that separates them arrives mixed.</p>
 
@@ -143,7 +143,7 @@ Committing at the onset resembles the early commitment reported for coding agent
 
 The hint said that a file's presets may hold values absent from the solos and duets, described the same-slope ambiguity, and advised keeping every matching candidate until later audio separates them. Every hint-arm agent acted on the description of the ambiguity. Each added a repair that, after a mismatch, swapped in a preset with the same slope. No hint-arm agent's final code followed the advice to keep candidates from one note to the next. The hint reached the code as a repair applied after a failure. One hint-arm agent described its own code in its closing message: "My greedy decoder had no way to keep several candidates alive and choose later."
 
-## A search that keeps candidates
+## What a candidate-keeping search can recover
 
 <p class="takeaway">Given knowledge the agents lacked, a search that keeps candidates recovered presets where notes start one at a time.</p>
 
@@ -202,7 +202,7 @@ The harness showed the steps used and the minutes left after every command and d
 
 No arm varied the reward or the harness, so the model, the reward and the harness all remain candidate causes of the stopping. In another study, most failed trials of command-line coding agents keep executing after the failure is settled [Zhao et al., 2026].
 
-## Other models
+## Other models failed on easier cases
 
 <p class="takeaway">Unaided, six other models failed on simpler files, and no larger Claude model ran on the current version.</p>
 
@@ -217,7 +217,7 @@ Given the presets, one of the six gained on separated full mixes and on no plain
 
 No larger Claude model ran on the current version of the task. Claude Opus 5.5 ran only on the first version, which had no separated half, and there it made no full mix exact and passed no trial (Method notes N11). A larger model run on the current version would show whether larger models also fail on the full mixes.
 
-## Hypotheses for other tasks
+## Hypotheses for evaluating coding agents
 
 <p class="takeaway">Hypotheses on where coding agents fail long tasks, and how to test them.</p>
 
