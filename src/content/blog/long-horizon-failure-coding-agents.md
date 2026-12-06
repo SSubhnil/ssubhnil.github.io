@@ -3,6 +3,7 @@ title: "A long-horizon failure of coding agents, made small enough to study"
 description: "I rebuilt a failure from a 20-hour coding-agent task as a task of under three hours, in which the agent recovers the parameters of a known program. The agent failed where many parameters overlap in the output, and given the few parameters that many notes share, it reproduced most of those files."
 date: 2026-12-06
 tags: [coding agents, long-horizon tasks, reverse engineering, evaluation]
+image: /images/blog/long-horizon-failure-coding-agents/card.png
 ---
 
 I rebuilt a failure from a 20-hour coding-agent task as a task of under three hours, in which the agent recovers the parameters of a known program. The agent failed where many parameters overlap in the output, and given the few parameters that many notes share, it reproduced most of those files.

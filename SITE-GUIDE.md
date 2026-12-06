@@ -43,9 +43,12 @@ A link in `src/config.ts` with an empty `url` is hidden everywhere.
    description: "One or two sentences shown in the post list and in search results."
    date: 2026-12-01
    tags: [world models, RL]
+   image: /images/blog/my-post-slug/card.png  # optional link-preview image, 1200x627 PNG
    draft: true
    ---
    ```
+
+   `image` sets the picture LinkedIn and other sites show when the post's link is shared. Without it, link cards have no picture.
 
 3. Keep `draft: true` while writing. Drafts never appear on the site, not even in `npm run dev`. To check one, run `npm run drafts` then `npx astro preview`.
 4. Figures:

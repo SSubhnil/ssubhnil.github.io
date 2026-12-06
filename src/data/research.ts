@@ -78,7 +78,7 @@ export const sections: Section[] = [
         id: 'ongoing-llm',
         title: 'In progress',
         summary:
-          'I lead two newer projects with the team: an interpretability research direction for LLM agents, and a benchmark for AI agents that work with audio. More here when they are out.',
+          'I lead a newer interpretability research direction for LLM agents with the team. It starts from why coding agents fail on long tasks, the question behind the study above. More here when it is out.',
       },
     ],
   },
@@ -154,6 +154,5 @@ export const featured = sections.flatMap((s) => s.items.filter((i) => i.featured
 // "Currently working on" lines on the home page. Aim only for unpublished work.
 export const now: string[] = [
   'Finishing my PhD thesis on world models that adapt at deployment time (submitting December 2026).',
-  'Leading a new interpretability research direction for LLM agents with IBM Research.',
-  'Building a benchmark for AI agents that work with audio.',
+  'Leading a new interpretability research direction for LLM agents with IBM Research, starting from why coding agents fail on long tasks.',
 ];

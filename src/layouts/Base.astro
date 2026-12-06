@@ -12,9 +12,11 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  image?: string; // path under public/ for the link-preview image
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, image } = Astro.props;
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -34,6 +36,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:width" content="1200" />}
+    {imageUrl && <meta property="og:image:height" content="627" />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
     <meta name="theme-color" content="#0f1626" />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
