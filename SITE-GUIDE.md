@@ -87,7 +87,7 @@ Teal and amber carry meaning from the rollout plots in the probes paper. Keep am
 - JetBrains Mono only inside code.
 - Body is 18 px with line height 1.7. Text columns are capped at 40rem (about 70 characters).
 
-**Layout.** Single column, left aligned, generous white space. The page container is 60rem; text inside it stays at 40rem. Items are separated by hairlines, not cards or shadows.
+**Layout.** Left aligned, generous white space. The page container is 60rem; running text inside it stays at 40rem. Items are separated by hairlines, not cards or shadows. The two research lines (LLM reasoning and interpretability; world models) sit side by side in two columns, in "Selected work" on the home page and at the top of the research page, so neither is buried below the other. The `.threads` and `.thread` classes in `global.css` do this; subgrid lines up the first item of each column. Below 860 px the columns stack, and the research page shows "Jump to" links. Which sections form the columns is set by `threadIds` in `src/data/research.ts`.
 
 **The one bold element** is the rollout-tree illustration on the home page (`src/components/RolloutTree.astro`): a reasoning trace with continuations sampled from each step, drawn once on page load. Everything else stays quiet. It is generated at build time from a fixed seed, so it is identical on every build. To change its shape, edit `STEPS`, `PIT` and `K` at the top of the component.
 

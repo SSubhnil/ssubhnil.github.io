@@ -151,6 +151,14 @@ export const sections: Section[] = [
 
 export const featured = sections.flatMap((s) => s.items.filter((i) => i.featured));
 
+// The two research lines shown side by side (home "Selected work" and the research page).
+export const threadIds = ['llm', 'world-models'];
+export const threads = sections.filter((s) => threadIds.includes(s.id));
+export const otherSections = sections.filter((s) => !threadIds.includes(s.id));
+export const featuredThreads = threads
+  .map((s) => ({ ...s, items: s.items.filter((i) => i.featured) }))
+  .filter((s) => s.items.length > 0);
+
 // "Currently working on" lines on the home page. Aim only for unpublished work.
 export const now: string[] = [
   'Finishing my PhD thesis on world models that adapt at deployment time (submitting December 2026).',

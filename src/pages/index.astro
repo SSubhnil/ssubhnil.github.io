@@ -6,7 +6,7 @@ import Links from '../components/Links.astro';
 import ResearchItem from '../components/ResearchItem.astro';
 import PostList from '../components/PostList.astro';
 import { SITE } from '../config';
-import { featured, now } from '../data/research';
+import { featuredThreads, now } from '../data/research';
 import { getPosts } from '../lib/posts';
 
 // Drop a portrait photo (4:5) at public/images/profile.jpg and it appears here.
@@ -41,9 +41,24 @@ const posts = (await getPosts()).slice(0, 3);
     </ul>
   </section>
 
-  <section class="measure">
+  <section class="work">
     <h2>Selected work</h2>
-    {featured.map((item) => <ResearchItem item={item} />)}
+    <div class="threads">
+      {
+        featuredThreads.map((s) => (
+          <div class="thread">
+            <h3 class="thread-title">
+              <a href={`/research/#${s.id}`}>{s.title}</a>
+            </h3>
+            <div>
+              {s.items.map((item) => (
+                <ResearchItem item={item} heading="h4" />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
     <p class="more"><a href="/research/">All research and projects</a></p>
   </section>
 
@@ -92,6 +107,19 @@ const posts = (await getPosts()).slice(0, 3);
   }
   .now li::marker {
     color: var(--teal);
+  }
+  .thread-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 0.9rem;
+  }
+  .thread-title a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .thread-title a:hover {
+    color: var(--text);
+    text-decoration: underline;
   }
   .more {
     font-family: var(--font-sans);

@@ -246,6 +246,43 @@ td {
   }
 }
 
+/* Parallel research lines, side by side on wide screens. Each .thread holds a
+   heading, an optional intro and its items; subgrid lines up the first item of
+   every column even when the intros differ in length. */
+.threads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  column-gap: 3.5rem;
+}
+.thread {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+.thread > :first-child {
+  margin-top: 0;
+}
+.thread-intro {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+@media (max-width: 860px) {
+  .threads {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .thread {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .thread + .thread {
+    margin-top: 2.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
