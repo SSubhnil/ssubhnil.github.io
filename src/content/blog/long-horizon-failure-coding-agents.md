@@ -4,11 +4,12 @@ description: "I rebuilt a failure from a 20-hour coding-agent task as a task of 
 date: 2026-12-06
 tags: [coding agents, long-horizon tasks, reverse engineering, evaluation]
 image: /images/blog/long-horizon-failure-coding-agents/card.png
+links:
+  - { label: Code, url: 'https://github.com/SSubhnil/kolmo-audio-small', kind: code }
+  - { label: Data, url: 'https://huggingface.co/datasets/ssubhnil/kolmo-audio-small', kind: data }
 ---
 
 I rebuilt a failure from a 20-hour coding-agent task as a task of under three hours, in which the agent recovers the parameters of a known program. The agent failed where many parameters overlap in the output, and given the few parameters that many notes share, it reproduced most of those files.
-
-*[Code](https://github.com/SSubhnil/kolmo-audio-small) · [Data](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small)*
 
 Coding agents now work alone for hours. The length of the tasks agents can finish keeps growing [Kwa et al., 2025; Kinniment et al., 2026], and FrontierSWE gives an agent 20 hours for one task [FrontierSWE, 2026]. In reverse engineering, agents solve many small puzzles [David and Gervais, 2026; Nishizaka et al., 2026]. At the scale of a real program, the best agents fully solve a minority of tasks on one benchmark [Spence et al., 2026] and none on another [Yang et al., 2026].
 

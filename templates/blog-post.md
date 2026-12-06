@@ -1,0 +1,55 @@
+---
+# Copy this file to src/content/blog/_drafts/my-post-slug.md (or .mdx) to start a post.
+# The file name becomes the URL: /blog/my-post-slug/. See SITE-GUIDE.md, "Writing a post".
+title: "Post title that states the main point"
+description: "One or two sentences for the post list, search results and link previews."
+date: 2026-12-31
+# updated: 2027-01-15
+tags: [topic one, topic two]
+# Link-preview picture for LinkedIn and other sites: 1200x627 PNG under public/.
+image: /images/blog/my-post-slug/card.png
+# Authors in the header and in the Google Scholar tags. Defaults to the site owner.
+# authors: [Shubham Subhnil, Co Author]
+# Resource links in the header, each with an icon. kind: code | data | paper | post | demo | link
+links:
+  - { label: Code, url: 'https://github.com/SSubhnil/repo', kind: code }
+  - { label: Data, url: 'https://huggingface.co/datasets/ssubhnil/name', kind: data }
+  # - { label: Paper, url: 'https://arxiv.org/abs/0000.00000', kind: paper }
+# The contents navigator appears when the post has at least three ## or ### headings.
+# toc: false
+# Shorter navigator labels, keyed by heading id (the part after # in the heading's URL):
+# tocLabels:
+#   a-long-section-title-that-states-the-point: Short label
+draft: true
+---
+
+Opening paragraph: the problem and the main result in plain words.
+
+## A section title that states what the section shows
+
+Body text. Inline maths $x^2$ and display maths:
+
+$$
+y = f(x)
+$$
+
+<figure>
+  <img src="/images/blog/my-post-slug/fig-overview.svg" alt="What the figure shows, for screen readers" />
+  <figcaption><strong>Figure 1.</strong> Caption text. Counts and numbers go here, not in the prose.</figcaption>
+</figure>
+
+Figures draw in when they first scroll into view, and open larger on click. SVG figures animate their marks; PNG figures fade in. Export PNGs at 2x width (about 1600 px).
+
+## Another section
+
+### A subsection
+
+Subsections appear in the navigator under their section while the reader is in it.
+
+## References
+
+Reading time counts the text above "## References" or "## Appendix".
+
+## Appendix: Method notes
+
+### N1 A method note

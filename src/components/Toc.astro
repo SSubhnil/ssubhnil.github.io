@@ -1,0 +1,247 @@
+---
+// Contents navigator for a post. "rail" is the sticky column on wide screens;
+// "bar" is the sticky disclosure bar on narrow screens. Both list the same
+// sections; the script in layouts/Post.astro marks where the reader is.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  labels?: Record<string, string>;
+  variant: 'rail' | 'bar';
+}
+const { headings, labels = {}, variant } = Astro.props;
+
+type Group = { slug: string; text: string; subs: { slug: string; text: string }[] };
+const groups: Group[] = [];
+for (const h of headings) {
+  const text = labels[h.slug] ?? h.text;
+  if (h.depth === 2) groups.push({ slug: h.slug, text, subs: [] });
+  else if (h.depth === 3 && groups.length > 0) groups[groups.length - 1].subs.push({ slug: h.slug, text });
+}
+---
+
+{
+  variant === 'rail' ? (
+    <nav class="toc toc-rail" aria-label="Contents" data-toc>
+      <p class="toc-title">Contents</p>
+      <div class="toc-track">
+      <span class="toc-progress" aria-hidden="true" data-toc-progress />
+      <ol class="toc-list">
+        {groups.map((g) => (
+          <li class="toc-item" data-slug={g.slug}>
+            <a href={`#${g.slug}`}>{g.text}</a>
+            {g.subs.length > 0 && (
+              <ol class="toc-sub">
+                {g.subs.map((s) => (
+                  <li data-slug={s.slug}>
+                    <a href={`#${s.slug}`}>{s.text}</a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+      </div>
+    </nav>
+  ) : (
+    <details class="toc toc-bar" data-toc-bar>
+      <summary>
+        <span class="toc-bar-label">Contents</span>
+        <span class="toc-bar-current" data-toc-current />
+        <svg class="toc-bar-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <nav aria-label="Contents">
+        <ol class="toc-list">
+          {groups.map((g) => (
+            <li class="toc-item" data-slug={g.slug}>
+              <a href={`#${g.slug}`}>{g.text}</a>
+              {g.subs.length > 0 && (
+                <ol class="toc-sub">
+                  {g.subs.map((s) => (
+                    <li data-slug={s.slug}>
+                      <a href={`#${s.slug}`}>{s.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  )
+}
+
+<style>
+  .toc {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    line-height: 1.38;
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    display: block;
+  }
+  .toc a:hover {
+    color: var(--text);
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Rail: the sections drawn as a trace, one node per section. Nodes behind
+     the reader fill teal; the current one is ringed. */
+  .toc-title {
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 0.9rem;
+    font-size: 0.82rem;
+  }
+  .toc-track {
+    position: relative;
+  }
+  .toc-rail .toc-list {
+    padding-left: 1.15rem;
+  }
+  .toc-track::before,
+  .toc-progress {
+    content: '';
+    position: absolute;
+    left: 3.5px;
+    top: 0.45rem;
+    width: 1px;
+  }
+  .toc-track::before {
+    bottom: 0.45rem;
+    background: var(--rule);
+  }
+  .toc-progress {
+    height: var(--progress, 0px);
+    background: var(--teal);
+    transition: height 0.3s ease-out;
+  }
+  .toc-rail .toc-item {
+    position: relative;
+    padding: 0.28rem 0;
+  }
+  .toc-rail .toc-item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.15rem);
+    top: 0.62rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .toc-rail .toc-item.done::before {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .toc-rail .toc-item.active::before {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 28%, transparent);
+  }
+  .toc-item.active > a,
+  .toc a[aria-current] {
+    color: var(--text);
+  }
+  .toc-item.active > a {
+    font-weight: 600;
+  }
+
+  /* Subsections show only under the section the reader is in. */
+  .toc-sub {
+    display: none;
+    padding: 0.3rem 0 0.1rem 0.75rem !important;
+    border-left: 1px solid var(--rule);
+    margin-top: 0.25rem !important;
+  }
+  .toc-item.open > .toc-sub {
+    display: block;
+  }
+  .toc-sub li {
+    padding: 0.15rem 0;
+  }
+  .toc-sub a[aria-current] {
+    color: var(--teal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-progress,
+    .toc-rail .toc-item::before {
+      transition: none;
+    }
+  }
+
+  /* Bar: sticky on narrow screens, opens to the full list. */
+  .toc-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    margin: 0 -1.5rem 2rem;
+    padding: 0 1.5rem;
+  }
+  .toc-bar summary {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+  .toc-bar summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-bar-label {
+    font-weight: 600;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .toc-bar-current {
+    color: var(--muted);
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toc-bar-chevron {
+    color: var(--muted);
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .toc-bar[open] .toc-bar-chevron {
+    transform: rotate(180deg);
+  }
+  .toc-bar nav {
+    max-height: 62vh;
+    overflow-y: auto;
+    padding: 0.2rem 0 1rem;
+  }
+  .toc-bar .toc-item {
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .toc-bar .toc-item:first-child {
+    border-top: 0;
+  }
+  .toc-bar a {
+    font-size: 0.85rem;
+  }
+</style>

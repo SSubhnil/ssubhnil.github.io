@@ -34,7 +34,7 @@ A link in `src/config.ts` with an empty `url` is hidden everywhere.
 
 ## Writing a post
 
-1. Write drafts in `src/content/blog/_drafts/` (git-ignored, so drafts never reach the public repo). To publish, move the file up to `src/content/blog/my-post-slug.mdx`; the file name becomes the URL `/blog/my-post-slug/`.
+1. Start from `templates/blog-post.md`: copy it into `src/content/blog/_drafts/` and fill it in. It lists every front matter field with a comment. Write drafts in `src/content/blog/_drafts/` (git-ignored, so drafts never reach the public repo). To publish, move the file up to `src/content/blog/my-post-slug.mdx`; the file name becomes the URL `/blog/my-post-slug/`.
 2. Front matter:
 
    ```yaml
@@ -92,11 +92,21 @@ Teal and amber carry meaning from the rollout plots in the probes paper. Keep am
 **The one bold element** is the rollout-tree illustration on the home page (`src/components/RolloutTree.astro`): a reasoning trace with continuations sampled from each step, drawn once on page load. Everything else stays quiet. It is generated at build time from a fixed seed, so it is identical on every build. To change its shape, edit `STEPS`, `PIT` and `K` at the top of the component.
 
 **Rules that keep it neat.**
-- No all-caps labels, no icon rows, no badges, no stat cards, no gradients.
-- No animation other than the hero drawing in (and it is off for people who set reduced motion).
+- No all-caps labels, no badges, no stat cards, no gradients. Icons appear only beside resource links (code, data, paper, post, demo), from `src/components/Icon.astro`.
+- Motion is limited to the hero drawing in, post figures drawing in once and the figure zoom. All of it is off for people who set reduced motion.
 - Links are plain text with an underline.
 - No em dashes in copy.
 - Every page must work at 375 px wide and in both themes. Check before pushing.
+
+## Post template
+
+Every post renders through `src/layouts/Post.astro`, so a change there changes all posts.
+
+- **Header.** "Blog / date", the title, then a block of facts between hairlines: author or authors, date, reading time (main text only, up to "## References" or "## Appendix"), topics (the tags) and resources (the `links` front matter, each with an icon).
+- **Navigator.** On screens 1100 px and wider, a sticky contents rail sits left of the text. Sections are drawn as a trace: one node per `##` heading, nodes behind the reader fill teal, the current one is ringed, and the current section's `###` subsections open beneath it. Below 1100 px the same list sits in a sticky "Contents" bar at the top of the text, showing the current section. Markup and styles are in `src/components/Toc.astro`; the script that tracks the reader is at the end of `Post.astro`. Long headings can get shorter navigator labels with `tocLabels`.
+- **Width.** Post pages use a 68rem page so the rail fits; the text column is 42rem.
+- **Figures.** `src/components/FigureEnhance.astro` draws figures in on first view and opens them larger on click or Enter.
+- **Google Scholar.** The layout writes `citation_title`, `citation_author` and `citation_publication_date` tags. Scholar may still choose not to index a blog post; an arXiv version is the reliable route.
 
 ## Pages
 

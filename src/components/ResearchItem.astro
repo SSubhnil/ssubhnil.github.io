@@ -1,6 +1,8 @@
 ---
 import type { Item } from '../data/research';
 import { SITE } from '../config';
+import Icon from './Icon.astro';
+import { linkIcon } from '../lib/links';
 
 interface Props {
   item: Item;
@@ -24,7 +26,10 @@ const authors = item.authors
       <ul class="item-links">
         {item.links.map((l) => (
           <li>
-            <a href={l.url}>{l.label}</a>
+            <a href={l.url}>
+              <Icon name={linkIcon(l.label, l.url, l.kind)} size={15} />
+              <span>{l.label}</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -66,5 +71,19 @@ const authors = item.authors
     gap: 0.3rem 1.1rem;
     font-family: var(--font-sans);
     font-size: 0.88rem;
+  }
+  .item-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+  }
+  .item-links a span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .item-links a:hover span {
+    text-decoration-thickness: 2px;
   }
 </style>

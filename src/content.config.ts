@@ -12,6 +12,22 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     // Preview image for link cards (LinkedIn, social sites): a path under public/, 1200x627 PNG.
     image: z.string().optional(),
+    // Authors shown in the post header; defaults to the site owner.
+    authors: z.array(z.string()).optional(),
+    // Resource links shown with icons in the post header, e.g. code and data.
+    links: z
+      .array(
+        z.object({
+          label: z.string(),
+          url: z.string(),
+          kind: z.enum(['code', 'data', 'paper', 'post', 'demo', 'link']).optional(),
+        }),
+      )
+      .default([]),
+    // The contents navigator; set false for a very short post.
+    toc: z.boolean().default(true),
+    // Optional shorter navigator labels, keyed by heading id (the URL fragment).
+    tocLabels: z.record(z.string(), z.string()).default({}),
     // Drafts are built only with `npm run drafts` and never appear on the live site.
     draft: z.boolean().default(false),
   }),

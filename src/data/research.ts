@@ -1,6 +1,6 @@
 // Research content shown on the home and research pages.
 
-export type Link = { label: string; url: string };
+export type Link = { label: string; url: string; kind?: 'code' | 'data' | 'paper' | 'post' | 'demo' | 'link' };
 
 export type Item = {
   id: string;
