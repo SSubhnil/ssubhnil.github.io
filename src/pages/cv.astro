@@ -16,6 +16,9 @@ type Role = {
   bullets?: string[];
 };
 
+const summary =
+  'I build LLM tools that other engineers use, and evaluations that show where AI agents fail. At IBM Research I proposed and lead two projects: one tests AI agents, the other looks inside LLMs to find why coding agents fail. My PhD at Trinity College Dublin is on world models that adapt when conditions change.';
+
 const experience: Role[] = [
   {
     org: 'IBM Research, Dublin',
@@ -23,11 +26,14 @@ const experience: Role[] = [
     dates: 'Oct 2025 – present',
     before: { title: 'Research Scientist Intern', dates: 'Jun 2025 – Sep 2025' },
     bullets: [
-      "Built a pipeline that turns an open LLM's wrong answers into new training data and fine-tunes the model on it, with teacher LLMs, LLM judges and models served on self-hosted vLLM.",
-      "Wrote a first-author NeurIPS 2026 workshop paper testing whether an LLM's internal activations show where its reasoning goes wrong. A classifier on the activations flags wrong answers without extra LLM calls (AUROC 0.81 vs 0.78 for text only), but the probes we tested couldn't locate the failing step better than a trace-length rule.",
-      'Open-sourced the evaluation pipeline and a 288k-trace reasoning dataset on Hugging Face (1,000+ downloads).',
-      'Wrote the structured-output tool my team uses for LLM calls. The tool checks every response against a JSON schema and retries failures.',
-      'Leading a new interpretability research direction for LLM agents and a new benchmark for AI agents.',
+      'Replaced a fragile LangChain generator with a structured-output tool that my IBM Research team now uses for LLM calls. The tool checks every response against a schema and retries failures.',
+      "Proposed an AI agent evaluation project. Its first study reproduces an agent failure from FrontierSWE's 20-hour coding task in a task of under three hours, with public code and data.",
+      'Proposed a method that finds which parts inside an open LLM cause a behaviour, even over 32k+ tokens of reasoning. I am building it to explain why coding agents fail long tasks.',
+      'Released an open dataset of 288k LLM reasoning traces (1,000+ downloads in its first month) and a public MCP server that AI agents can use to search it.',
+      "Built a pipeline that turns an open LLM's wrong answers into training data: larger LLMs write corrections, several LLM judges vote on which to keep, and Qwen3 models are fine-tuned on them.",
+      "Moved my project's data generation from a slow internal API (over two minutes per answer) to 30 self-hosted vLLM copies of the model, then doubled output per GPU by running one copy per GPU.",
+      'Used text embeddings to find similar LLM outputs, sort failures by type and remove near-identical training questions.',
+      "Published a first-author NeurIPS 2026 workshop paper on detecting an LLM's wrong answers from its internal states. The results started my team's project on coding-agent failures.",
     ],
   },
   {
@@ -35,9 +41,11 @@ const experience: Role[] = [
     title: 'Machine Learning Research Scientist (PhD)',
     dates: 'Sep 2022 – present',
     bullets: [
-      'Developed a world model, trained on simulation video, that adapts when conditions change at deployment time. The model beats leading methods on standard benchmarks and on the evaluation suite I built for unseen conditions.',
-      'Nearly halved GPU time per training run with CUDA graphs, and made each prediction step about 4x faster with recurrent decoding on a Mamba-3 backbone.',
-      'Run my experiments in parallel with an LLM agent setup I built and steer, which files the results for my review.',
+      'Built a world model, trained on video, that is the state of the art among visual world models. Also built my own benchmark, which tests models on conditions they never saw in training.',
+      'Made RL training 1.8x faster with CUDA graphs, and made each prediction step about 4x faster by running my Mamba-3 world model in recurrent mode.',
+      'Wrote Triton GPU kernels with AI coding assistants and reworked them myself; one merges three layers and runs 3.9x faster than separate cuDNN calls.',
+      'Designed a Claude Code research workflow that I steer: agents run my experiments in parallel, separate agents try to disprove each result, and my feedback improves them.',
+      'Wrote over 15 Claude Code skills for routine research tasks, such as launching Kubernetes jobs, and a hook that blocks coding agents from reading credentials.',
       'Tutored Mathematics, Applied Probability and Artificial Intelligence modules as a teaching assistant (Sep 2022 – May 2025).',
     ],
   },
@@ -45,12 +53,17 @@ const experience: Role[] = [
     org: 'National College of Ireland',
     title: 'Associate Faculty',
     dates: 'Sep 2023 – present',
-    bullets: ['Teach statistics and have mentored over 30 MSc machine learning projects, from RAG and LLM systems to classic ML.'],
+    bullets: ['Teach statistics to MSc students and have supervised over 30 MSc machine learning projects, including RAG and LLM systems.'],
   },
 ];
 
 const earlier: Role[] = [
-  { org: 'SRM University', title: 'Research Engineer Assistant', dates: 'Jan 2022 – Jul 2022' },
+  {
+    org: 'SRM University',
+    title: 'Research Engineer Assistant',
+    dates: 'Jan 2022 – Jul 2022',
+    note: 'Simulated the electric motor of Abhinava Rizel, an EV start-up incubated at SRM.',
+  },
   {
     org: 'University of Manchester',
     title: 'Research Assistant',
@@ -61,7 +74,7 @@ const earlier: Role[] = [
     org: '4ZE Racing (Formula Student)',
     title: 'Chief Mechanical Officer',
     dates: '2018 – 2019',
-    note: 'Led the mechanical side of an electric race car team; placed 3rd and 5th overall in two national championships.',
+    note: 'Led the mechanical side of an electric race car team and mentored about 30 students; placed 3rd and 5th overall in two national championships.',
   },
 ];
 
@@ -87,9 +100,10 @@ const education = [
 ];
 
 const skills = [
-  { group: 'Machine learning', items: 'PyTorch, Hugging Face, vLLM, fine-tuning (LoRA, DPO, GRPO), LLM evaluation, interpretability, state space models (Mamba), transformers, reinforcement learning, computer vision' },
-  { group: 'Engineering', items: 'Python, CUDA, Triton, distributed training (FSDP), Docker, Kubernetes, FastAPI, Linux, Git, Weights & Biases' },
-  { group: 'Data and statistics', items: 'NumPy, pandas, scikit-learn, SciPy, experimental design, statistical analysis' },
+  { group: 'Machine learning', items: 'PyTorch, Hugging Face, vLLM, fine-tuning (LoRA, DPO, GRPO, FSDP), LLM judges, LLM and agent evaluation, interpretability, text embeddings, state space models (Mamba), transformers, reinforcement learning, computer vision (DINOv3, SAM)' },
+  { group: 'AI agents', items: 'Claude Code (skills, subagents, hooks), MCP servers, structured outputs (Instructor), OpenRouter' },
+  { group: 'Engineering', items: 'Python (since 2019), Triton, CUDA graphs, Docker, Kubernetes, GitHub Actions, FastAPI, DuckDB, Linux, Git, Weights & Biases, Grafana' },
+  { group: 'Data and statistics', items: 'NumPy, pandas, scikit-learn, SciPy, benchmark design, experimental design, power analysis, bootstrap confidence intervals' },
 ];
 ---
 
@@ -98,6 +112,7 @@ const skills = [
     <header>
       <h1>Curriculum vitae</h1>
       <p class="muted sans">Machine Learning Research Scientist, {SITE.location}</p>
+      <p class="summary">{summary}</p>
       <Links />
       <p class="actions no-print">
         {hasPdf && <a href="/cv.pdf">Download PDF</a>}
@@ -178,6 +193,11 @@ const skills = [
         <a href="https://www.ijcai.org/proceedings/2026/949">Context-Adaptive World Models for Visual Out-of-Distribution Generalization</a>.
         IJCAI 2026 Doctoral Consortium, Proceedings of IJCAI 2026, pp. 8341–8342.
       </p>
+      <p>
+        A. J. D. Nanthakumar, <strong>Shubham Subhnil</strong>, S. Pranav.{' '}
+        <a href="https://doi.org/10.1016/j.matpr.2020.12.668">Transient response analysis and synthesis of an FSAE vehicle using cornering compliance</a>.
+        Materials Today: Proceedings, 2021.
+      </p>
     </section>
 
     <section>
@@ -206,6 +226,9 @@ const skills = [
 <style>
   .cv {
     padding-top: 3rem;
+  }
+  .summary {
+    margin: 1rem 0 0;
   }
   header :global(.links) {
     margin-top: 0.8rem;

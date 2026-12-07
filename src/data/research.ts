@@ -113,7 +113,7 @@ export const sections: Section[] = [
         id: 'efficiency',
         title: 'Cheaper training and faster prediction',
         summary:
-          'CUDA graphs nearly halved GPU time per training run with training curves unchanged, so the same compute budget runs almost twice the experiments. Recurrent decoding on a Mamba-3 backbone made each prediction step about 4x faster.',
+          'CUDA graphs made RL training 1.8x faster with training curves unchanged, so the same compute budget runs 1.8 times as many experiments. Running my Mamba-3 world model in recurrent mode made each prediction step about 4x faster.',
         featured: false,
       },
     ],
