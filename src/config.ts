@@ -9,6 +9,8 @@ export const SITE = {
   url: 'https://ssubhnil.github.io',
   // This site's GitHub repository; its issues host discussion of posts without a repository of their own.
   repo: 'SSubhnil/ssubhnil.github.io',
+  // Whether this site's repository has GitHub Discussions turned on.
+  repoDiscussions: false,
   location: 'Dublin, Ireland',
   openTo: 'Open to ML research scientist, ML engineer and data scientist roles.',
 };

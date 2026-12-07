@@ -15,7 +15,9 @@ links:
   - { label: Code, url: 'https://github.com/SSubhnil/repo', kind: code }
   - { label: Data, url: 'https://huggingface.co/datasets/ssubhnil/name', kind: data }
   # - { label: Paper, url: 'https://arxiv.org/abs/0000.00000', kind: paper }
-# Discussion: every post links to GitHub issues in its header ("Discuss") and at its end.
+# Discussion: every post links to GitHub in its header ("Discuss") and at its end. Questions and ideas go to
+# Discussions (turn them on in the repository's settings), corrections and problems to issues.
+# discussions: false   # for a repository without Discussions
 # The issues are those of the first link in `links` to one of your own GitHub repositories, else this site's repository.
 # Name another repository, or set false to hide the links:
 # discuss: SSubhnil/repo

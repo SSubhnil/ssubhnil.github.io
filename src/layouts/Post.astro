@@ -18,12 +18,16 @@ interface Props {
   headings: MarkdownHeading[];
 }
 const { post, headings } = Astro.props;
-const { title, description, date, updated, tags, draft, image, authors, links, toc, tocLabels, discuss } = post.data;
-// Discussion happens in GitHub issues. Readers open issues from the header and from the end of the post.
+const { title, description, date, updated, tags, draft, image, authors, links, toc, tocLabels, discuss, discussions } = post.data;
+// Readers reach the discussion from the header and from the end of the post. Questions and ideas
+// go to GitHub Discussions where the repository has them; corrections and problems go to issues.
 const repo = discussRepo(discuss, links);
+const isSiteRepo = !!repo && repo.toLowerCase() === SITE.repo.toLowerCase();
+const hasDiscussions = !!repo && (discussions ?? (isSiteRepo ? SITE.repoDiscussions : true));
+const discussionsUrl = hasDiscussions ? `https://github.com/${repo}/discussions` : null;
 const issuesUrl = repo ? `https://github.com/${repo}/issues` : null;
 const newIssueUrl = repo
-  ? repo.toLowerCase() === SITE.repo.toLowerCase()
+  ? isSiteRepo
     ? `${issuesUrl}/new?template=blog-post.yml&title=${encodeURIComponent(`[${title}] `)}&post=${encodeURIComponent(new URL(Astro.url.pathname, SITE.url).href)}`
     : `${issuesUrl}/new/choose`
   : null;
@@ -95,7 +99,7 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
                   ))}
                   {issuesUrl && (
                     <li>
-                      <a href={issuesUrl}>
+                      <a href={discussionsUrl ?? issuesUrl}>
                         <Icon name="discuss" size={17} />
                         <span>Discuss</span>
                       </a>
@@ -128,10 +132,19 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
         issuesUrl && (
           <section class="discuss" aria-labelledby="discuss-title">
             <h2 id="discuss-title">Discussion</h2>
-            <p>
-              Questions, corrections and ideas can be posted as GitHub issues. The issues are public; posting one needs
-              a GitHub account. <a href={newIssueUrl}>Open an issue</a> or <a href={issuesUrl}>read the existing ones</a>.
-            </p>
+            {discussionsUrl ? (
+              <p>
+                Questions and ideas go to GitHub Discussions, and corrections and problems go to issues. Both are public;
+                posting needs a GitHub account. <a href={`${discussionsUrl}/new/choose`}>Start a discussion</a>,{' '}
+                <a href={discussionsUrl}>read the discussions</a> or <a href={newIssueUrl}>open an issue</a>.
+              </p>
+            ) : (
+              <p>
+                Questions, corrections and ideas can be posted as GitHub issues. The issues are public; posting one
+                needs a GitHub account. <a href={newIssueUrl}>Open an issue</a> or{' '}
+                <a href={issuesUrl}>read the existing ones</a>.
+              </p>
+            )}
           </section>
         )
       }
