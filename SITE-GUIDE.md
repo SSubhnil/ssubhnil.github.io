@@ -81,7 +81,7 @@ The look is dark by default with a light theme on a switch in the header. The ch
 | `--text` | `#e3e7ef` | `#18202f` | Body text |
 | `--muted` | `#98a3b7` | `#586378` | Dates, venues, captions |
 | `--teal` | `#6fd0c3` | `#16796e` | Links; continuations that reach the answer |
-| `--amber` | `#f0a257` | `#b25f17` | The failing step only; used very sparingly |
+| `--amber` | `#f0a257` | `#a85612` | The failing step only; used very sparingly |
 
 Teal and amber carry meaning from the rollout plots in the probes paper. Keep amber for "this is where it fails" and draft markers; don't use it as decoration.
 

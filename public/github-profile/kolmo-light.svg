@@ -1,32 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 222" width="490" height="222" role="img" aria-label="A long-horizon failure of coding agents, made small. Blog post and open release · December 2026. A 20-hour agent task rebuilt as one of under three hours. The agent fails where many parameters overlap; given the shared presets, it recovers most full mixes.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 328" width="490" height="328" role="img" aria-label="A coding-agent failure made small enough to study. Blog post with code and data · December 2026. I rebuilt one failure of a 20-hour coding-agent task as a task of under three hours. The agent failed where many parameters overlap in the output. Given the few parameters that many notes share, it reproduced most of those files.">
 <style>
-  .ok path{stroke:#16796e;stroke-opacity:.6} .ok circle{fill:#16796e}
-  .no path{stroke:#586378;stroke-opacity:.32} .no circle{fill:#586378;fill-opacity:.5}
-  .trace{fill:none;stroke-linecap:round;stroke-linejoin:round} .bad{stroke:#a85612} .good{stroke:#18202f}
-  .node{fill:#f5f7fa;stroke:#18202f} .node.after{stroke:#a85612}
-  .ring{fill:none;stroke:#a85612;stroke-width:1.5}
-  .lab{font:12px 'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#586378}
-  .t{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#18202f} .m{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#586378} .s{font-family:'Literata',Georgia,'Times New Roman',serif;fill:#18202f}
+  text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}
+  .ok path{fill:none;stroke:#16796e;stroke-opacity:.6;stroke-width:1} .ok circle{fill:#16796e}
+  .no path{fill:none;stroke:#586378;stroke-opacity:.3;stroke-width:1} .no circle{fill:#586378;fill-opacity:.5}
+  .t{fill:#18202f} .m{fill:#586378} .tl{fill:#16796e}
   
-  .ok path,.no path{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
-  .ok circle,.no circle{opacity:0;animation:fade .3s ease-out forwards}
-  .trace,.ring,.lab{opacity:0;animation:fade .6s ease-out 1.4s forwards}
-  .node{opacity:0;animation:fade .4s ease-out 1.2s forwards}
-  @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 </style>
-<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#586378"/></marker></defs>
-<rect x=".5" y=".5" width="489" height="209" rx="12" fill="#ffffff" stroke="#dbe1ea"/>
-<text class="t" x="24" y="40" font-size="17" font-weight="650">A long-horizon failure of coding</text><text class="t" x="24" y="62" font-size="17" font-weight="650">agents, made small</text><text class="m" x="24" y="86" font-size="12">Blog post and open release · December 2026</text><text class="s" x="24" y="112" font-size="13" fill-opacity=".9">A 20-hour agent task rebuilt as one of under</text><text class="s" x="24" y="131" font-size="13" fill-opacity=".9">three hours. The agent fails where many</text><text class="s" x="24" y="150" font-size="13" fill-opacity=".9">parameters overlap; given the shared presets,</text><text class="s" x="24" y="169" font-size="13" fill-opacity=".9">it recovers most full mixes.</text>
-<path d="M340.0 92.0 L344.3 56.0 L353.3 72.2 L365.2 72.2 L376.0 92.0" fill="#16796e" fill-opacity=".14" stroke="#16796e" stroke-width="1.3"/>
-<path d="M382.0 92.0 L386.3 56.0 L395.3 72.2 L407.2 72.2 L418.0 92.0" fill="#16796e" fill-opacity=".14" stroke="#16796e" stroke-width="1.3"/>
-<path d="M424.0 92.0 L428.3 56.0 L437.3 72.2 L449.2 72.2 L460.0 92.0" fill="#16796e" fill-opacity=".14" stroke="#16796e" stroke-width="1.3"/>
-<path d="M380.5 154.0 L388.7 110.0 L405.6 129.8 L427.8 129.8 L448.1 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<path d="M385.4 154.0 L392.8 110.0 L403.7 132.7 L415.7 132.7 L428.8 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<path d="M350.0 154.0 L363.6 110.0 L382.7 127.8 L403.4 127.8 L426.3 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<path d="M340.7 154.0 L350.5 110.0 L367.1 135.5 L387.2 135.5 L407.2 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<path d="M352.7 154.0 L366.0 110.0 L385.0 128.1 L405.8 128.1 L428.6 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<path d="M341.3 154.0 L350.3 110.0 L362.9 137.1 L376.4 137.1 L391.5 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<path d="M348.5 154.0 L356.0 110.0 L368.7 123.3 L384.2 123.3 L399.4 154.0" fill="#a85612" fill-opacity=".08" stroke="#a85612" stroke-opacity=".75" stroke-width="1.1"/>
-<text class="m" x="340" y="50" font-size="10">alone</text><text class="m" x="340" y="106" font-size="10">full mix</text>
+<rect x="0.5" y=".5" width="483.0" height="315" rx="10" fill="none" stroke="#d4dbe5"/>
+<g transform="translate(22,20)"><text class="m" x="0" y="12" font-size="13">solo</text>
+<path d="M0 29 H136" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M0 43 H136" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M0 57 H136" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M0 71 H136" stroke="#d4dbe5" stroke-width="1"/>
+<text class="m" x="152" y="12" font-size="13">full mix</text>
+<path d="M152 29 H288" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M152 43 H288" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M152 57 H288" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M152 71 H288" stroke="#d4dbe5" stroke-width="1"/>
+<text class="m" x="304" y="12" font-size="13">full mix, presets given</text>
+<path d="M304 29 H440" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M304 43 H440" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M304 57 H440" stroke="#d4dbe5" stroke-width="1"/>
+<path d="M304 71 H440" stroke="#d4dbe5" stroke-width="1"/>
+<rect x="6" y="40" width="22" height="6" rx="2" fill="#16796e"/>
+<rect x="39" y="68" width="22" height="6" rx="2" fill="#16796e"/>
+<rect x="72" y="26" width="22" height="6" rx="2" fill="#16796e"/>
+<rect x="105" y="54" width="22" height="6" rx="2" fill="#16796e"/>
+<rect x="171.9" y="26" width="47.5" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="234.2" y="54" width="43.7" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="178.3" y="26" width="49.6" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="215.2" y="54" width="42.9" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="180.3" y="40" width="50.1" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="225.0" y="40" width="41.3" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="205.6" y="68" width="48.9" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="197.5" y="26" width="48.2" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="219.7" y="26" width="32.0" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="239.6" y="54" width="28.1" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="201.4" y="68" width="24.2" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="222.4" y="26" width="27.9" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="323.9" y="26" width="47.5" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="386.2" y="54" width="43.7" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="330.3" y="26" width="49.6" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="367.2" y="54" width="42.9" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="332.3" y="40" width="50.1" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="377.0" y="40" width="41.3" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="357.6" y="68" width="48.9" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="349.5" y="26" width="48.2" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="371.7" y="26" width="32.0" height="6" rx="2" fill="#586378" fill-opacity="0.5"/>
+<rect x="391.6" y="54" width="28.1" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="353.4" y="68" width="24.2" height="6" rx="2" fill="#16796e" fill-opacity="1"/>
+<rect x="374.4" y="26" width="27.9" height="6" rx="2" fill="#16796e" fill-opacity="1"/></g>
+<text class="t" x="22" y="132" font-size="18" font-weight="650">A coding-agent failure made</text><text class="t" x="22" y="155" font-size="18" font-weight="650">small enough to study</text><text class="m" x="22" y="178" font-size="13">Blog post with code and data · December 2026</text><text class="t" x="22" y="205" font-size="15">I rebuilt one failure of a 20-hour coding-agent task</text><text class="t" x="22" y="226" font-size="15">as a task of under three hours. The agent failed where</text><text class="t" x="22" y="247" font-size="15">many parameters overlap in the output. Given the few</text><text class="t" x="22" y="268" font-size="15">parameters that many notes share, it reproduced most</text><text class="t" x="22" y="289" font-size="15">of those files.</text>
 </svg>

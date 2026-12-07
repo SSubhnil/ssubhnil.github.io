@@ -1,139 +1,268 @@
-import math, textwrap, sys
+# Draws the GitHub profile's hero and work cards, in a dark and a light version,
+# in the site's colours. Usage: python3 github-profile/make_svgs.py public/github-profile
+# Teal marks what reaches the answer or is recovered, muted grey what does not,
+# and amber only the failing step (SITE-GUIDE.md, "Design").
+import math, os, sys, textwrap
+
 OUT = sys.argv[1]
 THEMES = {
- 'dark':  dict(bg='#0f1626', surface='#151e31', rule='#253149', text='#e3e7ef', muted='#98a3b7', teal='#6fd0c3', amber='#f0a257'),
- 'light': dict(bg='#f5f7fa', surface='#ffffff', rule='#dbe1ea', text='#18202f', muted='#586378', teal='#16796e', amber='#a85612'),
+    'dark': dict(bg='#0d1117', gap=.5, rule='#30394d', text='#e3e7ef', muted='#98a3b7', teal='#6fd0c3', amber='#f0a257'),
+    'light': dict(bg='#ffffff', gap=.3, rule='#d4dbe5', text='#18202f', muted='#586378', teal='#16796e', amber='#a85612'),
 }
-SANS = "'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif"
-SERIF = "'Literata',Georgia,'Times New Roman',serif"
-def esc(s): return s.replace('&','&amp;').replace('<','&lt;')
+# GitHub's own stack: web fonts never load inside an <img>.
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;')
+
 
 def mulberry32(seed):
-    s=[seed]
+    s = [seed]
+
     def r():
-        s[0]=(s[0]+0x6d2b79f5)&0xffffffff; t=s[0]
-        t=((t^(t>>15))*(1|t))&0xffffffff
-        t=(t+(((t^(t>>7))*(61|t))&0xffffffff))&0xffffffff ^ t
-        return ((t^(t>>14))&0xffffffff)/4294967296
+        s[0] = (s[0] + 0x6D2B79F5) & 0xFFFFFFFF
+        t = s[0]
+        t = ((t ^ (t >> 15)) * (1 | t)) & 0xFFFFFFFF
+        t = (t + (((t ^ (t >> 7)) * (61 | t)) & 0xFFFFFFFF)) & 0xFFFFFFFF ^ t
+        return ((t ^ (t >> 14)) & 0xFFFFFFFF) / 4294967296
+
     return r
 
-def rollout(x0, y0, W, H, steps=14, pit=9, K=5, seed=20261114, t0=0.3, scale=1.0, labels=True):
-    rand=mulberry32(seed); dx=(W-150*scale)/(steps-1)
-    pts=[(x0+i*dx, y0+H/2+math.sin(i*0.7)*9*scale+(rand()-0.5)*6*scale) for i in range(steps)]
-    out=[]
-    for i,(sx,sy) in enumerate(pts[:-1]):
-        p=0.88-0.07*i if i<pit else 0
-        for k in range(K):
-            spread=(k-(K-1)/2)/((K-1)/2); ln=(70+rand()*70)*scale
-            off=(spread*(34+rand()*46)+(rand()-0.5)*14)*scale*H/250
-            ex=min(sx+ln, x0+W-70*scale); ey=max(y0+8,min(y0+H-8, sy+off))
-            ok=rand()<p; d=t0+i*0.09+k*0.02
-            cls='ok' if ok else 'no'
-            out.append(f'<g class="{cls}" style="animation-delay:{d:.2f}s"><path pathLength="1" style="animation-delay:{d:.2f}s" d="M{sx:.1f} {sy:.1f} C{sx+ln*0.35:.1f} {sy+off*0.1:.1f} {sx+ln*0.7:.1f} {ey:.1f} {ex:.1f} {ey:.1f}"/><circle style="animation-delay:{d+0.55:.2f}s" cx="{ex:.1f}" cy="{ey:.1f}" r="{2.3*scale:.1f}"/></g>')
-    trace=' '.join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i,(x,y) in enumerate(pts))
-    good=' '.join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i,(x,y) in enumerate(pts[:pit+1]))
-    out.append(f'<path class="trace bad" d="{trace}" stroke-width="{2.2*scale:.1f}"/><path class="trace good" d="{good}" stroke-width="{2.2*scale:.1f}"/>')
-    for i,(x,y) in enumerate(pts): out.append(f'<circle class="node{" after" if i>=pit else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{3.2*scale:.1f}" stroke-width="{1.6*scale:.1f}"/>')
-    px,py=pts[pit]; ex_,ey_=pts[-1]
-    out.append(f'<circle class="ring" cx="{px:.1f}" cy="{py:.1f}" r="{9*scale:.1f}"/>')
-    if labels:
-        out.append(f'<text class="lab" x="{px:.1f}" y="{py+30:.1f}" text-anchor="middle">fails here</text><text class="lab" x="{ex_+14:.1f}" y="{ey_+4.5:.1f}">wrong answer</text>')
-    return '\n'.join(out)
 
-def style(c, anim=True):
-    a = f"""
-  .ok path,.no path{{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}}
-  .ok circle,.no circle{{opacity:0;animation:fade .3s ease-out forwards}}
-  .trace,.ring,.lab{{opacity:0;animation:fade .6s ease-out 1.4s forwards}}
-  .node{{opacity:0;animation:fade .4s ease-out 1.2s forwards}}
-  @keyframes draw{{to{{stroke-dashoffset:0}}}} @keyframes fade{{to{{opacity:1}}}}
-  @media (prefers-reduced-motion:reduce){{*{{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}}}"""
+def css(c, anim):
+    motion = """
+  .ok path,.no path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+  .ok circle,.no circle{opacity:0;animation:fade .3s ease-out forwards}
+  .late{opacity:0;animation:fade .6s ease-out 1.4s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}"""
     return f"""<style>
-  .ok path{{stroke:{c['teal']};stroke-opacity:.6}} .ok circle{{fill:{c['teal']}}}
-  .no path{{stroke:{c['muted']};stroke-opacity:.32}} .no circle{{fill:{c['muted']};fill-opacity:.5}}
-  .trace{{fill:none;stroke-linecap:round;stroke-linejoin:round}} .bad{{stroke:{c['amber']}}} .good{{stroke:{c['text']}}}
-  .node{{fill:{c['bg']};stroke:{c['text']}}} .node.after{{stroke:{c['amber']}}}
-  .ring{{fill:none;stroke:{c['amber']};stroke-width:1.5}}
-  .lab{{font:12px {SANS};fill:{c['muted']}}}
-  .t{{font-family:{SANS};fill:{c['text']}}} .m{{font-family:{SANS};fill:{c['muted']}}} .s{{font-family:{SERIF};fill:{c['text']}}}
-  {a if anim else ''}
+  text{{font-family:{SANS}}}
+  .ok path{{fill:none;stroke:{c['teal']};stroke-opacity:.6;stroke-width:1}} .ok circle{{fill:{c['teal']}}}
+  .no path{{fill:none;stroke:{c['muted']};stroke-opacity:.3;stroke-width:1}} .no circle{{fill:{c['muted']};fill-opacity:.5}}
+  .t{{fill:{c['text']}}} .m{{fill:{c['muted']}}} .tl{{fill:{c['teal']}}}
+  {motion if anim else ''}
 </style>"""
 
+
+# ---------- hero: one reasoning trace and continuations sampled from each step ----------
 def hero(c):
-    W,H=1000,300
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Shubham Subhnil, machine learning research scientist. A reasoning trace with continuations sampled from each step; from the marked step on, none reach the answer.">
-{style(c)}
-<rect width="{W}" height="{H}" rx="14" fill="{c['bg']}"/>
-<text class="t" x="40" y="66" font-size="38" font-weight="650">Shubham Subhnil</text>
-<text class="m" x="40" y="98" font-size="17">Machine learning research scientist, Dublin. LLM reasoning, interpretability and world models.</text>
-<line x1="40" x2="{W-40}" y1="122" y2="122" stroke="{c['rule']}"/>
-<g>{rollout(40, 128, 920, 145, scale=0.85)}</g>
-<text class="m" x="40" y="{H-14}" font-size="12">A reasoning trace and continuations sampled from each step. Teal ones still reach the answer; from the amber step on, none do.</text>
+    W, H = 1000, 330
+    x0, y0, w, h = 40, 138, 880, 165
+    steps, pit, K = 14, 9, 5
+    rand = mulberry32(20261114)
+    dx = (w - 120) / (steps - 1)
+    pts = [(x0 + i * dx, y0 + h / 2 + math.sin(i * 0.7) * 8 + (rand() - 0.5) * 5) for i in range(steps)]
+    out = []
+    for i, (sx, sy) in enumerate(pts[:-1]):
+        p = 0.88 - 0.07 * i if i < pit else 0
+        for k in range(K):
+            spread = (k - (K - 1) / 2) / ((K - 1) / 2)
+            ln = 62 + rand() * 62
+            off = (spread * (34 + rand() * 40) + (rand() - 0.5) * 12) * h / 230
+            ex = min(sx + ln, x0 + w - 10)
+            ey = max(y0 + 6, min(y0 + h - 6, sy + off))
+            ok = rand() < p
+            endx, endy = pts[-1]
+            if ex > endx - 10 and abs(ey - endy) < 16:
+                # keep the label right of the trace's end clear
+                ey = endy + (16 if ey >= endy else -16)
+            d = 0.3 + i * 0.09 + k * 0.02
+            out.append(
+                f'<g class="{"ok" if ok else "no"}"><path pathLength="1" style="animation-delay:{d:.2f}s" '
+                f'd="M{sx:.1f} {sy:.1f} C{sx + ln * .35:.1f} {sy + off * .1:.1f} {sx + ln * .7:.1f} {ey:.1f} {ex:.1f} {ey:.1f}"/>'
+                f'<circle style="animation-delay:{d + .55:.2f}s" cx="{ex:.1f}" cy="{ey:.1f}" r="2.3"/></g>'
+            )
+    good = ' '.join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i, (x, y) in enumerate(pts[: pit + 1]))
+    bad = ' '.join(f"{'L' if i else 'M'}{x:.1f} {y:.1f}" for i, (x, y) in enumerate(pts[pit:]))
+    late = [
+        f'<path d="{bad}" fill="none" stroke="{c["muted"]}" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>',
+        f'<path d="{good}" fill="none" stroke="{c["text"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    ]
+    for i, (x, y) in enumerate(pts):
+        col = c['text'] if i < pit else c['muted']
+        late.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.3" fill="none" stroke="{col}" stroke-width="1.6"/>')
+    px, py = pts[pit]
+    ex_, ey_ = pts[-1]
+    late += [
+        f'<circle cx="{px:.1f}" cy="{py:.1f}" r="9" fill="none" stroke="{c["amber"]}" stroke-width="1.8"/>',
+        f'<path d="M{px:.1f} {py - 12:.1f} V{y0 - 2:.1f}" stroke="{c["amber"]}" stroke-width="1"/>',
+        f'<text x="{px:.1f}" y="{y0 - 8:.1f}" text-anchor="middle" font-size="14" fill="{c["amber"]}">failing step</text>',
+        f'<text class="m" x="{ex_ + 12:.1f}" y="{ey_ + 5:.1f}" font-size="14">wrong answer</text>',
+        f'<text class="tl" x="{x0 + 150:.1f}" y="{y0 - 8:.1f}" font-size="14">still reach the answer</text>',
+    ]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Shubham Subhnil, machine learning research scientist. Continuations sampled from each step of one reasoning trace; after the marked step, none reach the answer.">
+{css(c, True)}
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="none" stroke="{c['rule']}"/>
+<text class="t" x="40" y="64" font-size="36" font-weight="650">Shubham Subhnil</text>
+<text class="m" x="40" y="94" font-size="17">Machine learning research scientist in Dublin, working on reasoning in language models and on world models.</text>
+<g>{''.join(out)}</g>
+<g class="late">{''.join(late)}</g>
+<text class="m" x="40" y="{H - 16}" font-size="14">Continuations sampled from each step of one reasoning trace. After the amber step, none reach the answer.</text>
 </svg>"""
 
-# glyphs for cards (drawn in a 120x120 box at x,y)
-def g_probe(c,x,y): return f'<g transform="translate({x},{y})">{rollout(-6,0,190,130,steps=7,pit=4,K=3,seed=7,scale=0.62,labels=False)}</g>'
-def g_data(c,x,y):
-    r=mulberry32(11); out=[]
-    for i in range(26):
-        y0=y+10+r()*100; pts=[]; yy=y0
-        for j in range(12):
-            yy+= (r()-0.5)*10; pts.append(f"{'L' if j else 'M'}{x+j*12:.1f} {max(y+4,min(y+116,yy)):.1f}")
-        col=c['amber'] if i%7==3 else c['teal']; op=.8 if i%7==3 else .35
-        out.append(f'<path d="{" ".join(pts)}" fill="none" stroke="{col}" stroke-opacity="{op}" stroke-width="1"/>')
+
+# ---------- glyphs, drawn in a 442 x 86 strip ----------
+def g_probes(c):
+    out = []
+    n, fail = 9, 5
+    xs = [12 + i * 43 for i in range(n)]
+    y = 30
+    rand = mulberry32(31)
+    out.append(f'<path d="M{xs[0]} {y} H{xs[fail]}" stroke="{c["text"]}" stroke-width="1.8"/>')
+    out.append(f'<path d="M{xs[fail]} {y} H{xs[-1]}" stroke="{c["muted"]}" stroke-opacity=".7" stroke-width="1.8"/>')
+    for i, x in enumerate(xs):
+        col = c['text'] if i <= fail else c['muted']
+        out.append(f'<circle cx="{x}" cy="{y}" r="4" fill="none" stroke="{col}" stroke-width="1.6"/>')
+        for k in range(5):
+            op = 0.15 + rand() * 0.55
+            out.append(f'<rect x="{x - 3}" y="{y + 12 + k * 9}" width="7" height="7" rx="1" fill="{c["teal"]}" fill-opacity="{op:.2f}"/>')
+    xf = xs[fail]
+    out.append(f'<circle cx="{xf}" cy="{y}" r="9" fill="none" stroke="{c["amber"]}" stroke-width="1.6"/>')
+    out.append(f'<text x="{xf}" y="{y - 15}" text-anchor="middle" font-size="13" fill="{c["amber"]}">failing step</text>')
+    out.append(f'<text class="m" x="{xs[-1] + 12}" y="{y + 4}" font-size="13">wrong answer</text>')
+    out.append(f'<text class="m" x="{xs[0] - 4}" y="{y - 15}" font-size="13">steps</text>')
+    out.append(f'<text class="tl" x="{xs[-1] + 12}" y="{y + 36}" font-size="13">activations</text>')
     return '\n'.join(out)
-def env(x,y,w,h,a=.12,d=.25,s=.55,r=.3):
-    xa=x+w*a; xd=xa+w*d; xr=x+w*(1-r)
-    return f"M{x:.1f} {y+h:.1f} L{xa:.1f} {y:.1f} L{xd:.1f} {y+h*(1-s):.1f} L{xr:.1f} {y+h*(1-s):.1f} L{x+w:.1f} {y+h:.1f}"
-def g_audio(c,x,y):
-    out=[]
-    for i in range(3):  # separated notes: clean
-        out.append(f'<path d="{env(x+i*42,y+12,36,36)}" fill="{c["teal"]}" fill-opacity=".14" stroke="{c["teal"]}" stroke-width="1.3"/>')
-    r=mulberry32(5)
-    for i in range(7):  # full mix: overlapping
-        w=40+r()*40; xx=x+r()*(120-w)
-        out.append(f'<path d="{env(xx,y+66,w,44,a=.1+r()*.1,s=.3+r()*.4)}" fill="{c["amber"]}" fill-opacity=".08" stroke="{c["amber"]}" stroke-opacity=".75" stroke-width="1.1"/>')
-    out.append(f'<text class="m" x="{x}" y="{y+6}" font-size="10">alone</text><text class="m" x="{x}" y="{y+62}" font-size="10">full mix</text>')
+
+
+def g_dataset(c):
+    out = []
+    rand = mulberry32(17)
+    labelled = {1: ('fail', 6), 6: ('fail', 9), 8: ('ok', None)}
+    for r in range(10):
+        y = 8 + r * 7.8
+        n = 8 + int(rand() * 15)
+        for j in range(n):
+            x = 78 + j * 16
+            col, op = c['muted'], 0.45
+            if r in labelled:
+                kind, at = labelled[r]
+                if kind == 'ok' or j < at:
+                    col, op = c['teal'], 0.9
+                elif j == at:
+                    col, op = c['amber'], 1
+            out.append(f'<circle cx="{x}" cy="{y:.1f}" r="2.1" fill="{col}" fill-opacity="{op}"/>')
+    out.append(f'<text x="{78 + 9 * 16 + 8}" y="{8 + 6 * 7.8 + 4.5:.1f}" font-size="13" fill="{c["amber"]}" paint-order="stroke" stroke="{c["bg"]}" stroke-width="5">failing step</text>')
+    out.append(f'<text class="m" x="0" y="{8 + 2 * 7.8 + 4:.1f}" font-size="13">Qwen3-4B</text>')
+    out.append(f'<text class="m" x="0" y="{8 + 7 * 7.8 + 4:.1f}" font-size="13">Qwen3-8B</text>')
     return '\n'.join(out)
-def g_wm(c,x,y):
-    out=[]
-    for i in range(4):  # frames
-        out.append(f'<rect x="{x+i*7}" y="{y+18+i*7}" width="44" height="34" rx="3" fill="{c["bg"]}" stroke="{c["muted"]}" stroke-opacity=".7"/>')
-    out.append(f'<path d="M{x+72} {y+42} L{x+86} {y+42}" stroke="{c["muted"]}" stroke-width="1.2" marker-end="url(#ar)"/>')
-    hs=[.5,.85,.3]
-    for i,hh in enumerate(hs):  # context vector
-        out.append(f'<rect x="{x+92+i*9}" y="{y+52-34*hh:.1f}" width="6" height="{34*hh:.1f}" fill="{c["teal"]}"/>')
-        out.append(f'<path d="M{x+95+i*9} {y+56} C{x+95+i*9} {y+72} {x+20+i*40} {y+70} {x+20+i*40} {y+86}" fill="none" stroke="{c["teal"]}" stroke-opacity=".6"/>')
-    for i in range(3):  # slices of network
-        out.append(f'<rect x="{x+4+i*40}" y="{y+86}" width="32" height="26" rx="2" fill="{c["teal"]}" fill-opacity="{.15+.25*hs[i]:.2f}" stroke="{c["teal"]}" stroke-opacity=".7"/>')
+
+
+def g_kolmo(c):
+    out = []
+    lanes = lambda k: 26 + k * 14
+    panels = [(0, 'solo'), (152, 'full mix'), (304, 'full mix, presets given')]
+    rand = mulberry32(9)
+    mix = [(rand() * 100, 22 + rand() * 30, int(rand() * 4)) for _ in range(12)]
+    for x0, lab in panels:
+        out.append(f'<text class="m" x="{x0}" y="12" font-size="13">{lab}</text>')
+        for k in range(4):
+            out.append(f'<path d="M{x0} {lanes(k) + 3} H{x0 + 136}" stroke="{c["rule"]}" stroke-width="1"/>')
+    for i, k in enumerate([1, 3, 0, 2]):  # solo: one note at a time
+        out.append(f'<rect x="{6 + i * 33}" y="{lanes(k)}" width="22" height="6" rx="2" fill="{c["teal"]}"/>')
+    for x0, give in [(152, False), (304, True)]:
+        for i, (st, ln, k) in enumerate(mix):
+            ok = give and i not in (3, 8)
+            col, op = (c['teal'], 1) if ok else (c['muted'], 0.5)
+            out.append(f'<rect x="{x0 + st:.1f}" y="{lanes(k)}" width="{min(ln, 136 - st):.1f}" height="6" rx="2" fill="{col}" fill-opacity="{op}"/>')
     return '\n'.join(out)
+
+
+def g_worldmodel(c):
+    xs = [i * 2 for i in range(222)]
+    old = lambda x: 30 + 12 * math.sin(2 * math.pi * x / 100)
+    phi = math.asin(max(-1, min(1, (old(200) - 44) / 18)))
+    new = lambda x: 44 + 18 * math.sin(2 * math.pi * (x - 200) / 52 + math.pi - phi)
+    true = lambda x: old(x) if x < 200 else new(x)
+
+    def pred(x):
+        if x < 200:
+            return old(x)
+        if x > 280:
+            return new(x)
+        w = (x - 200) / 80
+        return (1 - w) * old(x) + w * new(x)
+
+    path = lambda f: ' '.join(f"{'L' if i else 'M'}{x} {f(x):.1f}" for i, x in enumerate(xs))
+    gx = [x for x in xs if 200 <= x <= 280]
+    gap = ' '.join(f'{x} {true(x):.1f}' for x in gx) + ' ' + ' '.join(f'{x} {pred(x):.1f}' for x in reversed(gx))
+    return '\n'.join([
+        f'<path d="M0 66 H442" stroke="{c["rule"]}"/>',
+        f'<path d="M200 4 V66" stroke="{c["muted"]}" stroke-dasharray="3 3"/>',
+        f'<text class="m" x="206" y="13" font-size="13">dynamics change</text>',
+        f'<polygon points="{gap}" fill="{c["amber"]}" fill-opacity="{c["gap"]}"/>',
+        f'<path d="{path(true)}" fill="none" stroke="{c["text"]}" stroke-opacity=".85" stroke-width="1.4"/>',
+        f'<path d="{path(pred)}" fill="none" stroke="{c["teal"]}" stroke-width="2.2" stroke-dasharray="5 4"/>',
+        f'<path d="M200 72 V76 H280 V72" fill="none" stroke="{c["muted"]}"/>',
+        f'<text class="m" x="286" y="80" font-size="13">short window</text>',
+        f'<text class="t" x="4" y="13" font-size="13">true</text>',
+        f'<text class="tl" x="34" y="13" font-size="13">predicted</text>',
+    ])
+
 
 CARDS = {
- 'probes': ('Where does a reasoning model go wrong?', 'NeurIPS 2026 workshop · paper, code',
-    "A probe on the model's activations flags wrong answers (AUROC 0.81). No probe located the failing step better than a rule based on trace length.", g_probe),
- 'dataset': ('Reasoning-Failures dataset', 'Hugging Face · over 1,000 downloads',
-    '288k reasoning traces from Qwen3-4B and Qwen3-8B, with step-level rollout labels, probe scores and hidden-state features.', g_data),
- 'kolmo': ('A long-horizon failure of coding agents, made small', 'Blog post and open release · December 2026',
-    'A 20-hour agent task rebuilt as one of under three hours. The agent fails where many parameters overlap; given the shared presets, it recovers most full mixes.', g_audio),
- 'worldmodel': ('World models that adapt at deployment time', 'PhD thesis · IJCAI 2026 Doctoral Consortium',
-    'A Mamba world model infers a few context vectors from short windows of pixels, and each vector steers its own slice of the network.', g_wm),
+    'probes': ('Hidden-state probes for reasoning failures', 'NeurIPS 2026 workshop · paper and code',
+               'A classifier on the model\'s activations flags wrong answers (AUROC 0.81, against 0.78 from the text alone). '
+               'None of the probes we tested located the failing step better than a rule based on trace length.', g_probes),
+    'worldmodel': ('A world model that adapts mid-episode', 'PhD thesis · IJCAI 2026 Doctoral Consortium',
+                   'When the dynamics change partway through an episode, a world model can keep predicting the old dynamics. '
+                   'Mine infers a few context vectors from short windows of pixels, so its predictions follow the change.', g_worldmodel),
+    'kolmo': ('A coding-agent failure made small enough to study', 'Blog post with code and data · December 2026',
+              'I rebuilt one failure of a 20-hour coding-agent task as a task of under three hours. The agent failed where '
+              'many parameters overlap in the output. Given the few parameters that many notes share, it reproduced most of those files.', g_kolmo),
+    'dataset': ('Reasoning-Failures dataset and pipeline', 'Hugging Face and GitHub',
+                '288k reasoning traces from Qwen3-4B and Qwen3-8B, with hidden-state features. A subset has step-level '
+                'labels from rollouts. The vLLM pipeline that produced the traces is on GitHub.', g_dataset),
 }
-def card(c, key):
-    title, meta, body, glyph = CARDS[key]; W,H,G=490,222,12
-    tl = textwrap.wrap(title, 34); bl = textwrap.wrap(body, 46)
-    y=40; parts=[]
-    for t in tl: parts.append(f'<text class="t" x="24" y="{y}" font-size="17" font-weight="650">{esc(t)}</text>'); y+=22
-    parts.append(f'<text class="m" x="24" y="{y+2}" font-size="12">{esc(meta)}</text>'); y+=28
-    for t in bl: parts.append(f'<text class="s" x="24" y="{y}" font-size="13" fill-opacity=".9">{esc(t)}</text>'); y+=19
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(title)}. {esc(meta)}. {esc(body)}">
-{style(c)}
-<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="{c['muted']}"/></marker></defs>
-<rect x=".5" y=".5" width="{W-1}" height="{H-1-G}" rx="12" fill="{c['surface']}" stroke="{c['rule']}"/>
+ROWS = [('probes', 'worldmodel'), ('kolmo', 'dataset')]
+W, GAP = 490, 12
+
+
+def layout(key):
+    title, meta, body, _ = CARDS[key]
+    tl = textwrap.wrap(title, 42)
+    if len(tl) > 1:
+        tl = textwrap.wrap(title, math.ceil(len(title) / 2) + 4)
+    return tl, meta, textwrap.wrap(body, 54)
+
+
+def card(c, key, side, H):
+    tl, meta, bl, = layout(key)
+    glyph = CARDS[key][3]
+    x0 = 0 if side == 'left' else GAP / 2
+    x1 = W - GAP / 2 if side == 'left' else W
+    ix = x0 + 22
+    y = 132
+    parts = []
+    for t in tl:
+        parts.append(f'<text class="t" x="{ix}" y="{y}" font-size="18" font-weight="650">{esc(t)}</text>')
+        y += 23
+    parts.append(f'<text class="m" x="{ix}" y="{y}" font-size="13">{esc(meta)}</text>')
+    y += 27
+    for t in bl:
+        parts.append(f'<text class="t" x="{ix}" y="{y}" font-size="15">{esc(t)}</text>')
+        y += 21
+    title, meta_, body, _ = CARDS[key]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H + GAP}" width="{W}" height="{H + GAP}" role="img" aria-label="{esc(title)}. {esc(meta_)}. {esc(body)}">
+{css(c, False)}
+<rect x="{x0 + .5}" y=".5" width="{x1 - x0 - 1}" height="{H - 1}" rx="10" fill="none" stroke="{c['rule']}"/>
+<g transform="translate({ix},20)">{glyph(c)}</g>
 {''.join(parts)}
-{glyph(c, 340, 44)}
 </svg>"""
 
-for th,c in THEMES.items():
-    open(f'{OUT}/hero-{th}.svg','w').write(hero(c))
-    for k in CARDS: open(f'{OUT}/{k}-{th}.svg','w').write(card(c,k))
+
+def height(key):
+    tl, _, bl = layout(key)
+    return 132 + 23 * len(tl) + 27 + 21 * len(bl) + 6
+
+
+os.makedirs(OUT, exist_ok=True)
+for th, c in THEMES.items():
+    open(f'{OUT}/hero-{th}.svg', 'w').write(hero(c))
+    for row in ROWS:
+        H = max(height(k) for k in row)
+        for side, key in zip(('left', 'right'), row):
+            open(f'{OUT}/{key}-{th}.svg', 'w').write(card(c, key, side, H))
 print('ok')
