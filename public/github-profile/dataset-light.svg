@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 222" width="490" height="222" role="img" aria-label="Reasoning-Failures dataset. Hugging Face · over 1,000 downloads. 288k reasoning traces from Qwen3-4B and Qwen3-8B, with step-level rollout labels, probe scores and hidden-state features.">
+<style>
+  .ok path{stroke:#16796e;stroke-opacity:.6} .ok circle{fill:#16796e}
+  .no path{stroke:#586378;stroke-opacity:.32} .no circle{fill:#586378;fill-opacity:.5}
+  .trace{fill:none;stroke-linecap:round;stroke-linejoin:round} .bad{stroke:#a85612} .good{stroke:#18202f}
+  .node{fill:#f5f7fa;stroke:#18202f} .node.after{stroke:#a85612}
+  .ring{fill:none;stroke:#a85612;stroke-width:1.5}
+  .lab{font:12px 'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#586378}
+  .t{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#18202f} .m{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#586378} .s{font-family:'Literata',Georgia,'Times New Roman',serif;fill:#18202f}
+  
+  .ok path,.no path{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+  .ok circle,.no circle{opacity:0;animation:fade .3s ease-out forwards}
+  .trace,.ring,.lab{opacity:0;animation:fade .6s ease-out 1.4s forwards}
+  .node{opacity:0;animation:fade .4s ease-out 1.2s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#586378"/></marker></defs>
+<rect x=".5" y=".5" width="489" height="209" rx="12" fill="#ffffff" stroke="#dbe1ea"/>
+<text class="t" x="24" y="40" font-size="17" font-weight="650">Reasoning-Failures dataset</text><text class="m" x="24" y="64" font-size="12">Hugging Face · over 1,000 downloads</text><text class="s" x="24" y="90" font-size="13" fill-opacity=".9">288k reasoning traces from Qwen3-4B and</text><text class="s" x="24" y="109" font-size="13" fill-opacity=".9">Qwen3-8B, with step-level rollout labels,</text><text class="s" x="24" y="128" font-size="13" fill-opacity=".9">probe scores and hidden-state features.</text>
+<path d="M340.0 105.5 L352.0 106.5 L364.0 107.4 L376.0 110.9 L388.0 111.3 L400.0 107.1 L412.0 107.4 L424.0 108.5 L436.0 108.0 L448.0 107.8 L460.0 111.3 L472.0 110.5" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 122.8 L352.0 119.4 L364.0 116.2 L376.0 114.0 L388.0 112.9 L400.0 111.7 L412.0 112.5 L424.0 108.8 L436.0 109.8 L448.0 110.6 L460.0 109.7 L472.0 113.2" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 137.2 L352.0 135.4 L364.0 136.6 L376.0 134.2 L388.0 129.7 L400.0 132.1 L412.0 136.9 L424.0 134.9 L436.0 131.3 L448.0 133.8 L460.0 132.2 L472.0 132.8" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 115.1 L352.0 111.6 L364.0 115.1 L376.0 118.3 L388.0 117.1 L400.0 112.4 L412.0 108.1 L424.0 111.5 L436.0 111.5 L448.0 111.8 L460.0 109.5 L472.0 109.5" fill="none" stroke="#a85612" stroke-opacity="0.8" stroke-width="1"/>
+<path d="M340.0 123.3 L352.0 124.8 L364.0 120.2 L376.0 119.6 L388.0 121.0 L400.0 125.8 L412.0 125.1 L424.0 124.8 L436.0 123.3 L448.0 118.8 L460.0 121.1 L472.0 120.3" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 127.9 L352.0 128.5 L364.0 127.0 L376.0 130.4 L388.0 127.0 L400.0 123.2 L412.0 124.5 L424.0 125.7 L436.0 122.0 L448.0 120.7 L460.0 119.4 L472.0 123.8" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 140.6 L352.0 139.7 L364.0 143.9 L376.0 144.8 L388.0 144.1 L400.0 142.2 L412.0 142.3 L424.0 137.4 L436.0 141.2 L448.0 139.2 L460.0 138.3 L472.0 134.6" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 64.4 L352.0 64.9 L364.0 65.0 L376.0 61.0 L388.0 61.6 L400.0 62.9 L412.0 66.7 L424.0 71.3 L436.0 72.3 L448.0 73.3 L460.0 74.1 L472.0 73.9" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 65.0 L352.0 66.5 L364.0 71.4 L376.0 73.5 L388.0 69.9 L400.0 66.3 L412.0 67.7 L424.0 72.4 L436.0 70.9 L448.0 75.1 L460.0 73.9 L472.0 76.5" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 115.1 L352.0 113.0 L364.0 114.6 L376.0 114.5 L388.0 115.8 L400.0 113.1 L412.0 115.2 L424.0 113.4 L436.0 109.3 L448.0 109.8 L460.0 108.7 L472.0 105.5" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 140.0 L352.0 142.5 L364.0 137.6 L376.0 136.9 L388.0 140.4 L400.0 141.1 L412.0 143.1 L424.0 144.4 L436.0 139.4 L448.0 139.4 L460.0 139.3 L472.0 135.9" fill="none" stroke="#a85612" stroke-opacity="0.8" stroke-width="1"/>
+<path d="M340.0 130.4 L352.0 126.2 L364.0 131.2 L376.0 132.3 L388.0 134.4 L400.0 137.7 L412.0 141.9 L424.0 146.7 L436.0 142.2 L448.0 138.9 L460.0 139.9 L472.0 138.8" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 96.1 L352.0 91.6 L364.0 87.2 L376.0 86.8 L388.0 84.5 L400.0 83.7 L412.0 85.9 L424.0 85.1 L436.0 83.5 L448.0 84.3 L460.0 83.1 L472.0 87.8" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 83.1 L352.0 80.6 L364.0 82.4 L376.0 80.6 L388.0 81.2 L400.0 82.7 L412.0 77.7 L424.0 74.0 L436.0 70.6 L448.0 73.9 L460.0 70.2 L472.0 73.4" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 74.7 L352.0 77.9 L364.0 80.3 L376.0 83.4 L388.0 79.4 L400.0 75.3 L412.0 77.8 L424.0 74.9 L436.0 71.0 L448.0 69.5 L460.0 65.4 L472.0 69.3" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 120.1 L352.0 120.9 L364.0 123.4 L376.0 125.5 L388.0 124.4 L400.0 127.0 L412.0 124.3 L424.0 121.3 L436.0 117.7 L448.0 118.9 L460.0 114.0 L472.0 114.7" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 154.3 L352.0 154.4 L364.0 158.2 L376.0 153.8 L388.0 154.0 L400.0 156.7 L412.0 154.3 L424.0 159.1 L436.0 155.5 L448.0 159.2 L460.0 159.0 L472.0 160.0" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 151.9 L352.0 151.6 L364.0 150.9 L376.0 146.9 L388.0 143.8 L400.0 139.7 L412.0 135.6 L424.0 140.0 L436.0 140.5 L448.0 141.2 L460.0 138.5 L472.0 142.9" fill="none" stroke="#a85612" stroke-opacity="0.8" stroke-width="1"/>
+<path d="M340.0 65.1 L352.0 62.8 L364.0 58.4 L376.0 57.9 L388.0 56.7 L400.0 53.1 L412.0 51.8 L424.0 48.1 L436.0 52.1 L448.0 52.9 L460.0 52.5 L472.0 57.4" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 89.5 L352.0 89.9 L364.0 87.5 L376.0 87.6 L388.0 92.0 L400.0 90.0 L412.0 89.8 L424.0 88.9 L436.0 85.1 L448.0 82.5 L460.0 83.8 L472.0 79.0" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 65.6 L352.0 62.2 L364.0 59.4 L376.0 58.7 L388.0 61.5 L400.0 62.5 L412.0 63.6 L424.0 65.3 L436.0 64.1 L448.0 66.7 L460.0 70.9 L472.0 69.2" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 120.9 L352.0 117.2 L364.0 117.4 L376.0 119.3 L388.0 115.3 L400.0 119.5 L412.0 123.6 L424.0 119.9 L436.0 123.9 L448.0 122.7 L460.0 124.8 L472.0 125.5" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 137.0 L352.0 136.5 L364.0 133.7 L376.0 131.9 L388.0 134.1 L400.0 136.1 L412.0 131.6 L424.0 133.8 L436.0 130.0 L448.0 129.3 L460.0 131.9 L472.0 131.2" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 151.3 L352.0 147.6 L364.0 143.5 L376.0 140.2 L388.0 135.4 L400.0 139.8 L412.0 137.3 L424.0 138.8 L436.0 136.7 L448.0 135.0 L460.0 137.1 L472.0 139.7" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M340.0 119.8 L352.0 120.3 L364.0 123.4 L376.0 123.9 L388.0 122.8 L400.0 120.7 L412.0 124.7 L424.0 120.6 L436.0 121.1 L448.0 120.5 L460.0 122.2 L472.0 122.5" fill="none" stroke="#a85612" stroke-opacity="0.8" stroke-width="1"/>
+<path d="M340.0 74.7 L352.0 72.5 L364.0 70.5 L376.0 66.5 L388.0 70.4 L400.0 69.4 L412.0 65.3 L424.0 66.0 L436.0 65.5 L448.0 62.5 L460.0 58.2 L472.0 53.8" fill="none" stroke="#16796e" stroke-opacity="0.35" stroke-width="1"/>
+</svg>

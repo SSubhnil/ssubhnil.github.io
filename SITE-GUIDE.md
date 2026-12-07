@@ -127,7 +127,7 @@ Every post renders through `src/layouts/Post.astro`, so a change there changes a
 
 ## GitHub profile README
 
-`github-profile/README.md` is a draft for the profile page at github.com/SSubhnil. To use it, create a public repository named exactly `SSubhnil` and put this file in it as `README.md`. It isn't part of the website build.
+`github-profile/` holds the source of the profile page at github.com/SSubhnil. GitHub shows a profile README only from a public repository named exactly `SSubhnil`, so `github-profile/README.md` and `github-profile/.github/workflows/blog-posts.yml` are copied there; the workflow refreshes the "From the blog" list from `/rss.xml` once a day. The hero and the four work cards are SVGs in `public/github-profile/`, served by this site in a dark and a light version, so the profile and the site share one design. `github-profile/make_svgs.py` draws them (`python3 github-profile/make_svgs.py public/github-profile`); edit the `CARDS` text there and run it again.
 
 ## One-time GitHub settings
 

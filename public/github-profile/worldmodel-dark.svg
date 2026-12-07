@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 222" width="490" height="222" role="img" aria-label="World models that adapt at deployment time. PhD thesis · IJCAI 2026 Doctoral Consortium. A Mamba world model infers a few context vectors from short windows of pixels, and each vector steers its own slice of the network.">
+<style>
+  .ok path{stroke:#6fd0c3;stroke-opacity:.6} .ok circle{fill:#6fd0c3}
+  .no path{stroke:#98a3b7;stroke-opacity:.32} .no circle{fill:#98a3b7;fill-opacity:.5}
+  .trace{fill:none;stroke-linecap:round;stroke-linejoin:round} .bad{stroke:#f0a257} .good{stroke:#e3e7ef}
+  .node{fill:#0f1626;stroke:#e3e7ef} .node.after{stroke:#f0a257}
+  .ring{fill:none;stroke:#f0a257;stroke-width:1.5}
+  .lab{font:12px 'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#98a3b7}
+  .t{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#e3e7ef} .m{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#98a3b7} .s{font-family:'Literata',Georgia,'Times New Roman',serif;fill:#e3e7ef}
+  
+  .ok path,.no path{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+  .ok circle,.no circle{opacity:0;animation:fade .3s ease-out forwards}
+  .trace,.ring,.lab{opacity:0;animation:fade .6s ease-out 1.4s forwards}
+  .node{opacity:0;animation:fade .4s ease-out 1.2s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#98a3b7"/></marker></defs>
+<rect x=".5" y=".5" width="489" height="209" rx="12" fill="#151e31" stroke="#253149"/>
+<text class="t" x="24" y="40" font-size="17" font-weight="650">World models that adapt at</text><text class="t" x="24" y="62" font-size="17" font-weight="650">deployment time</text><text class="m" x="24" y="86" font-size="12">PhD thesis · IJCAI 2026 Doctoral Consortium</text><text class="s" x="24" y="112" font-size="13" fill-opacity=".9">A Mamba world model infers a few context</text><text class="s" x="24" y="131" font-size="13" fill-opacity=".9">vectors from short windows of pixels, and each</text><text class="s" x="24" y="150" font-size="13" fill-opacity=".9">vector steers its own slice of the network.</text>
+<rect x="340" y="62" width="44" height="34" rx="3" fill="#0f1626" stroke="#98a3b7" stroke-opacity=".7"/>
+<rect x="347" y="69" width="44" height="34" rx="3" fill="#0f1626" stroke="#98a3b7" stroke-opacity=".7"/>
+<rect x="354" y="76" width="44" height="34" rx="3" fill="#0f1626" stroke="#98a3b7" stroke-opacity=".7"/>
+<rect x="361" y="83" width="44" height="34" rx="3" fill="#0f1626" stroke="#98a3b7" stroke-opacity=".7"/>
+<path d="M412 86 L426 86" stroke="#98a3b7" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="432" y="79.0" width="6" height="17.0" fill="#6fd0c3"/>
+<path d="M435 100 C435 116 360 114 360 130" fill="none" stroke="#6fd0c3" stroke-opacity=".6"/>
+<rect x="441" y="67.1" width="6" height="28.9" fill="#6fd0c3"/>
+<path d="M444 100 C444 116 400 114 400 130" fill="none" stroke="#6fd0c3" stroke-opacity=".6"/>
+<rect x="450" y="85.8" width="6" height="10.2" fill="#6fd0c3"/>
+<path d="M453 100 C453 116 440 114 440 130" fill="none" stroke="#6fd0c3" stroke-opacity=".6"/>
+<rect x="344" y="130" width="32" height="26" rx="2" fill="#6fd0c3" fill-opacity="0.28" stroke="#6fd0c3" stroke-opacity=".7"/>
+<rect x="384" y="130" width="32" height="26" rx="2" fill="#6fd0c3" fill-opacity="0.36" stroke="#6fd0c3" stroke-opacity=".7"/>
+<rect x="424" y="130" width="32" height="26" rx="2" fill="#6fd0c3" fill-opacity="0.22" stroke="#6fd0c3" stroke-opacity=".7"/>
+</svg>

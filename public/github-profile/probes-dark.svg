@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 222" width="490" height="222" role="img" aria-label="Where does a reasoning model go wrong?. NeurIPS 2026 workshop · paper, code. A probe on the model's activations flags wrong answers (AUROC 0.81). No probe located the failing step better than a rule based on trace length.">
+<style>
+  .ok path{stroke:#6fd0c3;stroke-opacity:.6} .ok circle{fill:#6fd0c3}
+  .no path{stroke:#98a3b7;stroke-opacity:.32} .no circle{fill:#98a3b7;fill-opacity:.5}
+  .trace{fill:none;stroke-linecap:round;stroke-linejoin:round} .bad{stroke:#f0a257} .good{stroke:#e3e7ef}
+  .node{fill:#0f1626;stroke:#e3e7ef} .node.after{stroke:#f0a257}
+  .ring{fill:none;stroke:#f0a257;stroke-width:1.5}
+  .lab{font:12px 'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#98a3b7}
+  .t{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#e3e7ef} .m{font-family:'Schibsted Grotesk','Inter','Segoe UI',Helvetica,Arial,sans-serif;fill:#98a3b7} .s{font-family:'Literata',Georgia,'Times New Roman',serif;fill:#e3e7ef}
+  
+  .ok path,.no path{fill:none;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out forwards}
+  .ok circle,.no circle{opacity:0;animation:fade .3s ease-out forwards}
+  .trace,.ring,.lab{opacity:0;animation:fade .6s ease-out 1.4s forwards}
+  .node{opacity:0;animation:fade .4s ease-out 1.2s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}} @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#98a3b7"/></marker></defs>
+<rect x=".5" y=".5" width="489" height="209" rx="12" fill="#151e31" stroke="#253149"/>
+<text class="t" x="24" y="40" font-size="17" font-weight="650">Where does a reasoning model go</text><text class="t" x="24" y="62" font-size="17" font-weight="650">wrong?</text><text class="m" x="24" y="86" font-size="12">NeurIPS 2026 workshop · paper, code</text><text class="s" x="24" y="112" font-size="13" fill-opacity=".9">A probe on the model's activations flags wrong</text><text class="s" x="24" y="131" font-size="13" fill-opacity=".9">answers (AUROC 0.81). No probe located the</text><text class="s" x="24" y="150" font-size="13" fill-opacity=".9">failing step better than a rule based on trace</text><text class="s" x="24" y="169" font-size="13" fill-opacity=".9">length.</text>
+<g transform="translate(340,44)"><g class="ok" style="animation-delay:0.30s"><path pathLength="1" style="animation-delay:0.30s" d="M-6.0 63.2 C12.8 61.4 31.7 45.1 47.8 45.1"/><circle style="animation-delay:0.85s" cx="47.8" cy="45.1" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.32s"><path pathLength="1" style="animation-delay:0.32s" d="M-6.0 63.2 C11.6 63.2 29.1 63.3 44.2 63.3"/><circle style="animation-delay:0.87s" cx="44.2" cy="63.3" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.34s"><path pathLength="1" style="animation-delay:0.34s" d="M-6.0 63.2 C14.8 64.7 35.6 78.7 53.4 78.7"/><circle style="animation-delay:0.89s" cx="53.4" cy="78.7" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.39s"><path pathLength="1" style="animation-delay:0.39s" d="M10.2 67.0 C40.2 65.7 70.3 54.0 96.0 54.0"/><circle style="animation-delay:0.94s" cx="96.0" cy="54.0" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.41s"><path pathLength="1" style="animation-delay:0.41s" d="M10.2 67.0 C27.5 66.9 44.9 66.0 59.8 66.0"/><circle style="animation-delay:0.96s" cx="59.8" cy="66.0" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.43s"><path pathLength="1" style="animation-delay:0.43s" d="M10.2 67.0 C36.9 68.4 63.7 80.9 86.6 80.9"/><circle style="animation-delay:0.98s" cx="86.6" cy="80.9" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.48s"><path pathLength="1" style="animation-delay:0.48s" d="M26.3 72.3 C51.0 70.4 75.6 53.3 96.7 53.3"/><circle style="animation-delay:1.03s" cx="96.7" cy="53.3" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.50s"><path pathLength="1" style="animation-delay:0.50s" d="M26.3 72.3 C55.5 72.1 84.7 70.2 109.7 70.2"/><circle style="animation-delay:1.05s" cx="109.7" cy="70.2" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.52s"><path pathLength="1" style="animation-delay:0.52s" d="M26.3 72.3 C46.9 73.8 67.6 87.4 85.2 87.4"/><circle style="animation-delay:1.07s" cx="85.2" cy="87.4" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.57s"><path pathLength="1" style="animation-delay:0.57s" d="M42.5 70.6 C69.4 68.9 96.2 53.8 119.2 53.8"/><circle style="animation-delay:1.12s" cx="119.2" cy="53.8" r="1.4"/></g>
+<g class="ok" style="animation-delay:0.59s"><path pathLength="1" style="animation-delay:0.59s" d="M42.5 70.6 C72.1 70.6 101.6 71.4 127.0 71.4"/><circle style="animation-delay:1.14s" cx="127.0" cy="71.4" r="1.4"/></g>
+<g class="no" style="animation-delay:0.61s"><path pathLength="1" style="animation-delay:0.61s" d="M42.5 70.6 C63.1 71.7 83.7 81.9 101.4 81.9"/><circle style="animation-delay:1.16s" cx="101.4" cy="81.9" r="1.4"/></g>
+<g class="no" style="animation-delay:0.66s"><path pathLength="1" style="animation-delay:0.66s" d="M58.7 66.9 C78.8 65.6 98.8 53.8 116.1 53.8"/><circle style="animation-delay:1.21s" cx="116.1" cy="53.8" r="1.4"/></g>
+<g class="no" style="animation-delay:0.68s"><path pathLength="1" style="animation-delay:0.68s" d="M58.7 66.9 C74.5 67.1 90.4 68.9 104.0 68.9"/><circle style="animation-delay:1.23s" cx="104.0" cy="68.9" r="1.4"/></g>
+<g class="no" style="animation-delay:0.70s"><path pathLength="1" style="animation-delay:0.70s" d="M58.7 66.9 C86.4 69.2 114.2 89.5 137.9 89.5"/><circle style="animation-delay:1.25s" cx="137.9" cy="89.5" r="1.4"/></g>
+<g class="no" style="animation-delay:0.75s"><path pathLength="1" style="animation-delay:0.75s" d="M74.8 62.7 C98.1 60.8 121.3 43.9 140.6 43.9"/><circle style="animation-delay:1.30s" cx="140.6" cy="43.9" r="1.4"/></g>
+<g class="no" style="animation-delay:0.77s"><path pathLength="1" style="animation-delay:0.77s" d="M74.8 62.7 C102.8 62.9 130.7 64.8 140.6 64.8"/><circle style="animation-delay:1.32s" cx="140.6" cy="64.8" r="1.4"/></g>
+<g class="no" style="animation-delay:0.79s"><path pathLength="1" style="animation-delay:0.79s" d="M74.8 62.7 C98.4 64.8 121.9 83.6 140.6 83.6"/><circle style="animation-delay:1.34s" cx="140.6" cy="83.6" r="1.4"/></g>
+<path class="trace bad" d="M-6.0 63.2 L10.2 67.0 L26.3 72.3 L42.5 70.6 L58.7 66.9 L74.8 62.7 L91.0 60.0" stroke-width="1.4"/><path class="trace good" d="M-6.0 63.2 L10.2 67.0 L26.3 72.3 L42.5 70.6 L58.7 66.9" stroke-width="1.4"/>
+<circle class="node" cx="-6.0" cy="63.2" r="2.0" stroke-width="1.0"/>
+<circle class="node" cx="10.2" cy="67.0" r="2.0" stroke-width="1.0"/>
+<circle class="node" cx="26.3" cy="72.3" r="2.0" stroke-width="1.0"/>
+<circle class="node" cx="42.5" cy="70.6" r="2.0" stroke-width="1.0"/>
+<circle class="node after" cx="58.7" cy="66.9" r="2.0" stroke-width="1.0"/>
+<circle class="node after" cx="74.8" cy="62.7" r="2.0" stroke-width="1.0"/>
+<circle class="node after" cx="91.0" cy="60.0" r="2.0" stroke-width="1.0"/>
+<circle class="ring" cx="58.7" cy="66.9" r="5.6"/></g>
+</svg>
