@@ -1,0 +1,23 @@
+name: Comment on a blog post
+description: A question, correction or idea about a post on ssubhnil.github.io.
+labels: [question]
+body:
+  - type: input
+    id: post
+    attributes:
+      label: Post
+      description: The post's title or link.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Section or figure
+      description: Where in the post your comment applies, if somewhere specific.
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comment
+      description: Your question, correction or idea. For a correction, say what the post states and what you think is right.
+    validations:
+      required: true

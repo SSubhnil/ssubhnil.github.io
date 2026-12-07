@@ -24,6 +24,10 @@ const blog = defineCollection({
         }),
       )
       .default([]),
+    // GitHub repository ("owner/name") whose issues host the post's discussion.
+    // Omitted: the repository of the first GitHub link in `links`, else this site's
+    // repository. Set false to hide the discussion links.
+    discuss: z.union([z.string().regex(/^[\w.-]+\/[\w.-]+$/), z.literal(false)]).optional(),
     // The contents navigator; set false for a very short post.
     toc: z.boolean().default(true),
     // Optional shorter navigator labels, keyed by heading id (the URL fragment).

@@ -52,6 +52,8 @@ A link in `src/config.ts` with an empty `url` is hidden everywhere.
 
    `image` sets the picture LinkedIn and other sites show when the post's link is shared. Without it, link cards have no picture.
 
+   Every post invites discussion through GitHub issues: a "Discuss" link among the header's resources and a short "Discussion" note at the end of the post. The issues are those of the first link in `links` to one of your own GitHub repositories, else this site's repository (`SITE.repo` in `src/config.ts`), where the form `.github/ISSUE_TEMPLATE/blog-post.yml` asks which post a comment is about. For this site's repository, the end note opens that form with the post's title and link filled in. Set `discuss: owner/repo` to use another repository, or `discuss: false` to hide both links. A post's own repository should carry issue forms in `.github/ISSUE_TEMPLATE/`; for such a repository the end note links to its form chooser.
+
 3. Keep `draft: true` while writing. Drafts never appear on the site, not even in `npm run dev`. To check one, run `npm run drafts` then `npx astro preview`.
 4. Figures:
 
@@ -94,7 +96,7 @@ Teal and amber carry meaning from the rollout plots in the probes paper. Keep am
 **The one bold element** is the rollout-tree illustration on the home page (`src/components/RolloutTree.astro`): a reasoning trace with continuations sampled from each step, drawn once on page load. Everything else stays quiet. It is generated at build time from a fixed seed, so it is identical on every build. To change its shape, edit `STEPS`, `PIT` and `K` at the top of the component.
 
 **Rules that keep it neat.**
-- No all-caps labels, no badges, no stat cards, no gradients. Icons appear only beside resource links (code, data, paper, post, demo), from `src/components/Icon.astro`.
+- No all-caps labels, no badges, no stat cards, no gradients. Icons appear only beside resource links (code, data, paper, post, demo, discuss), from `src/components/Icon.astro`.
 - Motion is limited to the hero drawing in, post figures drawing in once and the figure zoom. All of it is off for people who set reduced motion.
 - Links are plain text with an underline.
 - No em dashes in copy.
@@ -104,7 +106,8 @@ Teal and amber carry meaning from the rollout plots in the probes paper. Keep am
 
 Every post renders through `src/layouts/Post.astro`, so a change there changes all posts.
 
-- **Header.** "Blog / date", the title, then a block of facts between hairlines: author or authors, date, reading time (main text only, up to "## References" or "## Appendix"), topics (the tags) and resources (the `links` front matter, each with an icon).
+- **Header.** "Blog / date", the title, then a block of facts between hairlines: author or authors, date, reading time (main text only, up to "## References" or "## Appendix"), topics (the tags) and resources (the `links` front matter, each with an icon, then "Discuss").
+- **Discussion.** After the text and before the footer, a short note invites questions, corrections and ideas as GitHub issues (see "Writing a post", step 2).
 - **Navigator.** On screens 1100 px and wider, a sticky contents rail sits left of the text. Sections are drawn as a trace: one node per `##` heading, nodes behind the reader fill teal, the current one is ringed, and the current section's `###` subsections open beneath it. Below 1100 px the same list sits in a sticky "Contents" bar at the top of the text, showing the current section. Markup and styles are in `src/components/Toc.astro`; the script that tracks the reader is at the end of `Post.astro`. Long headings can get shorter navigator labels with `tocLabels`.
 - **Section titles.** Keep `##` titles short so the navigator stays easy to scan. State each section's takeaway as one sentence directly under its title with `<p class="takeaway">…</p>`; it renders in larger italic and stays out of the navigator.
 - **Citations.** Write author-year citations in square brackets, `[Kwa et al., 2025; Xu et al., 2026]`, and list the references under a `## References` heading as `- Authors, 2025. Title. Venue or link.` A build step (`src/lib/rehype-citations.mjs`) styles citations smaller, in the sans face and muted, and links each entry to its reference by first author and year (use 2026a, 2026b to tell same-year papers apart). `src/components/Citations.astro` shows the full reference in a small card on hover, focus or tap, with the reference's own links, a Google Scholar search and a jump to the list. Citations inside links and code are left alone.

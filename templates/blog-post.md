@@ -15,6 +15,10 @@ links:
   - { label: Code, url: 'https://github.com/SSubhnil/repo', kind: code }
   - { label: Data, url: 'https://huggingface.co/datasets/ssubhnil/name', kind: data }
   # - { label: Paper, url: 'https://arxiv.org/abs/0000.00000', kind: paper }
+# Discussion: every post links to GitHub issues in its header ("Discuss") and at its end.
+# The issues are those of the first link in `links` to one of your own GitHub repositories, else this site's repository.
+# Name another repository, or set false to hide the links:
+# discuss: SSubhnil/repo
 # The contents navigator appears when the post has at least three ## or ### headings.
 # toc: false
 # Shorter navigator labels, keyed by heading id (the part after # in the heading's URL):

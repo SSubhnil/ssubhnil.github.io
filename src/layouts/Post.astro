@@ -11,14 +11,22 @@ import FigureEnhance from '../components/FigureEnhance.astro';
 import Citations from '../components/Citations.astro';
 import { SITE } from '../config';
 import { formatDate, type Post } from '../lib/posts';
-import { linkIcon } from '../lib/links';
+import { linkIcon, discussRepo } from '../lib/links';
 
 interface Props {
   post: Post;
   headings: MarkdownHeading[];
 }
 const { post, headings } = Astro.props;
-const { title, description, date, updated, tags, draft, image, authors, links, toc, tocLabels } = post.data;
+const { title, description, date, updated, tags, draft, image, authors, links, toc, tocLabels, discuss } = post.data;
+// Discussion happens in GitHub issues. Readers open issues from the header and from the end of the post.
+const repo = discussRepo(discuss, links);
+const issuesUrl = repo ? `https://github.com/${repo}/issues` : null;
+const newIssueUrl = repo
+  ? repo.toLowerCase() === SITE.repo.toLowerCase()
+    ? `${issuesUrl}/new?template=blog-post.yml&title=${encodeURIComponent(`[${title}] `)}&post=${encodeURIComponent(new URL(Astro.url.pathname, SITE.url).href)}`
+    : `${issuesUrl}/new/choose`
+  : null;
 
 const authorList = authors && authors.length > 0 ? authors : [SITE.name];
 // Reading time counts the main text only: references and appendices are left out.
@@ -72,7 +80,7 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
           )
         }
         {
-          links.length > 0 && (
+          (links.length > 0 || issuesUrl) && (
             <div class="span">
               <dt>Resources</dt>
               <dd>
@@ -85,6 +93,14 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
                       </a>
                     </li>
                   ))}
+                  {issuesUrl && (
+                    <li>
+                      <a href={issuesUrl}>
+                        <Icon name="discuss" size={17} />
+                        <span>Discuss</span>
+                      </a>
+                    </li>
+                  )}
                 </ul>
               </dd>
             </div>
@@ -108,6 +124,17 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
       </div>
       <FigureEnhance />
       <Citations />
+      {
+        issuesUrl && (
+          <section class="discuss" aria-labelledby="discuss-title">
+            <h2 id="discuss-title">Discussion</h2>
+            <p>
+              Questions, corrections and ideas can be posted as GitHub issues. The issues are public; posting one needs
+              a GitHub account. <a href={newIssueUrl}>Open an issue</a> or <a href={issuesUrl}>read the existing ones</a>.
+            </p>
+          </section>
+        )
+      }
       <footer class="post-foot">
         <a href="/blog/">All posts</a>
         <a href="#" data-top>Back to top</a>
@@ -337,6 +364,24 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
   }
   .post-body :global(li) {
     margin-bottom: 0.35em;
+  }
+  .discuss {
+    margin-top: 3.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-sans);
+  }
+  .discuss h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+  }
+  .discuss p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .discuss + .post-foot {
+    margin-top: 2rem;
   }
   .post-foot {
     margin-top: 3.5rem;
