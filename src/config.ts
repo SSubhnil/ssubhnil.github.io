@@ -21,6 +21,7 @@ export const LINKS: SocialLink[] = [
   { label: 'GitHub', url: 'https://github.com/SSubhnil' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/shubham-subhnil' },
   { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=cAYhxjoAAAAJ' },
+  { label: 'ORCID', url: 'https://orcid.org/0000-0002-5611-3907' },
   { label: 'Hugging Face', url: 'https://huggingface.co/ssubhnil' },
   { label: 'Email', url: 'mailto:shubhamsubhnil12@gmail.com' },
 ];

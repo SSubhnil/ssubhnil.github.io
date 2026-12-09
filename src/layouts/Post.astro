@@ -42,7 +42,7 @@ const showToc = toc && tocHeadings.length >= 3;
 const ymd = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '/');
 ---
 
-<Base title={title} description={description} image={image} noindex={draft} wide={showToc ? '68rem' : undefined}>
+<Base title={title} description={description} image={image} noindex={draft} type="article" wide={showToc ? '68rem' : undefined}>
   <Fragment slot="head">
     {/* Google Scholar reads these (title, each author, date). */}
     <meta name="citation_title" content={title} />
