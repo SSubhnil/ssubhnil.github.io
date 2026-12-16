@@ -1,0 +1,1351 @@
+bench,method,seed,group,mean_return
+Q2F,"cRSSM-D (oracle, given the context)",1,schedules inside the training range,646.25
+Q2F,"cRSSM-D (oracle, given the context)",1,schedules out to hard values and back,327.97
+Q2F,"cRSSM-D (oracle, given the context)",1,ramps between two training values,564.10
+Q2F,"cRSSM-D (oracle, given the context)",1,one factor mild,552.03
+Q2F,"cRSSM-D (oracle, given the context)",1,one factor hard,369.34
+Q2F,"cRSSM-D (oracle, given the context)",1,every factor hard,214.18
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,660.00
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,660.72
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012 to 0.1,660.82
+Q2F,"cRSSM-D (oracle, given the context)",2,schedules inside the training range,716.74
+Q2F,"cRSSM-D (oracle, given the context)",2,schedules out to hard values and back,523.14
+Q2F,"cRSSM-D (oracle, given the context)",2,ramps between two training values,599.10
+Q2F,"cRSSM-D (oracle, given the context)",2,one factor mild,581.36
+Q2F,"cRSSM-D (oracle, given the context)",2,one factor hard,412.57
+Q2F,"cRSSM-D (oracle, given the context)",2,every factor hard,272.97
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,677.66
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,696.42
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012 to 0.1,684.79
+Q2F,"cRSSM-D (oracle, given the context)",3,schedules inside the training range,678.58
+Q2F,"cRSSM-D (oracle, given the context)",3,schedules out to hard values and back,439.05
+Q2F,"cRSSM-D (oracle, given the context)",3,ramps between two training values,675.91
+Q2F,"cRSSM-D (oracle, given the context)",3,one factor mild,630.44
+Q2F,"cRSSM-D (oracle, given the context)",3,one factor hard,455.29
+Q2F,"cRSSM-D (oracle, given the context)",3,every factor hard,294.60
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,666.40
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,674.64
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012 to 0.1,662.31
+Q2F,"cRSSM-D (oracle, given the context)",4,schedules inside the training range,729.54
+Q2F,"cRSSM-D (oracle, given the context)",4,schedules out to hard values and back,437.38
+Q2F,"cRSSM-D (oracle, given the context)",4,ramps between two training values,622.75
+Q2F,"cRSSM-D (oracle, given the context)",4,one factor mild,640.98
+Q2F,"cRSSM-D (oracle, given the context)",4,one factor hard,512.11
+Q2F,"cRSSM-D (oracle, given the context)",4,every factor hard,342.66
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,717.88
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,715.00
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012 to 0.1,711.59
+Q2F,"cRSSM-D (oracle, given the context)",5,schedules inside the training range,702.62
+Q2F,"cRSSM-D (oracle, given the context)",5,schedules out to hard values and back,504.66
+Q2F,"cRSSM-D (oracle, given the context)",5,ramps between two training values,697.55
+Q2F,"cRSSM-D (oracle, given the context)",5,one factor mild,651.71
+Q2F,"cRSSM-D (oracle, given the context)",5,one factor hard,507.31
+Q2F,"cRSSM-D (oracle, given the context)",5,every factor hard,355.22
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,694.54
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,706.78
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012 to 0.1,705.77
+Q2F,DALI-D-χ,1,schedules inside the training range,765.60
+Q2F,DALI-D-χ,1,schedules out to hard values and back,606.05
+Q2F,DALI-D-χ,1,ramps between two training values,732.21
+Q2F,DALI-D-χ,1,one factor mild,665.84
+Q2F,DALI-D-χ,1,one factor hard,576.44
+Q2F,DALI-D-χ,1,every factor hard,464.89
+Q2F,DALI-D-χ,1,redraw probability 0.001,767.82
+Q2F,DALI-D-χ,1,redraw probability 0.005,762.08
+Q2F,DALI-D-χ,1,redraw probability 0.012 to 0.1,762.96
+Q2F,DALI-D-χ,2,schedules inside the training range,734.45
+Q2F,DALI-D-χ,2,schedules out to hard values and back,559.19
+Q2F,DALI-D-χ,2,ramps between two training values,691.06
+Q2F,DALI-D-χ,2,one factor mild,605.46
+Q2F,DALI-D-χ,2,one factor hard,452.25
+Q2F,DALI-D-χ,2,every factor hard,335.06
+Q2F,DALI-D-χ,2,redraw probability 0.001,716.78
+Q2F,DALI-D-χ,2,redraw probability 0.005,719.78
+Q2F,DALI-D-χ,2,redraw probability 0.012 to 0.1,713.20
+Q2F,DALI-D-χ,3,schedules inside the training range,697.61
+Q2F,DALI-D-χ,3,schedules out to hard values and back,484.58
+Q2F,DALI-D-χ,3,ramps between two training values,622.53
+Q2F,DALI-D-χ,3,one factor mild,566.72
+Q2F,DALI-D-χ,3,one factor hard,458.96
+Q2F,DALI-D-χ,3,every factor hard,337.24
+Q2F,DALI-D-χ,3,redraw probability 0.001,685.70
+Q2F,DALI-D-χ,3,redraw probability 0.005,700.96
+Q2F,DALI-D-χ,3,redraw probability 0.012 to 0.1,685.84
+Q2F,DALI-D-χ,4,schedules inside the training range,598.63
+Q2F,DALI-D-χ,4,schedules out to hard values and back,362.47
+Q2F,DALI-D-χ,4,ramps between two training values,544.97
+Q2F,DALI-D-χ,4,one factor mild,437.49
+Q2F,DALI-D-χ,4,one factor hard,373.07
+Q2F,DALI-D-χ,4,every factor hard,321.16
+Q2F,DALI-D-χ,4,redraw probability 0.001,606.99
+Q2F,DALI-D-χ,4,redraw probability 0.005,605.16
+Q2F,DALI-D-χ,4,redraw probability 0.012 to 0.1,598.62
+Q2F,DALI-D-χ,5,schedules inside the training range,740.35
+Q2F,DALI-D-χ,5,schedules out to hard values and back,543.18
+Q2F,DALI-D-χ,5,ramps between two training values,678.55
+Q2F,DALI-D-χ,5,one factor mild,566.16
+Q2F,DALI-D-χ,5,one factor hard,461.35
+Q2F,DALI-D-χ,5,every factor hard,353.28
+Q2F,DALI-D-χ,5,redraw probability 0.001,743.43
+Q2F,DALI-D-χ,5,redraw probability 0.005,714.28
+Q2F,DALI-D-χ,5,redraw probability 0.012 to 0.1,716.58
+Q2F,DALI-S,1,schedules inside the training range,652.13
+Q2F,DALI-S,1,schedules out to hard values and back,521.39
+Q2F,DALI-S,1,ramps between two training values,675.57
+Q2F,DALI-S,1,one factor mild,539.07
+Q2F,DALI-S,1,one factor hard,454.01
+Q2F,DALI-S,1,every factor hard,384.33
+Q2F,DALI-S,1,redraw probability 0.001,633.17
+Q2F,DALI-S,1,redraw probability 0.005,633.62
+Q2F,DALI-S,1,redraw probability 0.012 to 0.1,625.91
+Q2F,DALI-S,2,schedules inside the training range,729.42
+Q2F,DALI-S,2,schedules out to hard values and back,639.89
+Q2F,DALI-S,2,ramps between two training values,722.45
+Q2F,DALI-S,2,one factor mild,643.37
+Q2F,DALI-S,2,one factor hard,488.93
+Q2F,DALI-S,2,every factor hard,375.22
+Q2F,DALI-S,2,redraw probability 0.001,734.34
+Q2F,DALI-S,2,redraw probability 0.005,717.67
+Q2F,DALI-S,2,redraw probability 0.012 to 0.1,726.73
+Q2F,DALI-S,3,schedules inside the training range,595.09
+Q2F,DALI-S,3,schedules out to hard values and back,355.73
+Q2F,DALI-S,3,ramps between two training values,515.66
+Q2F,DALI-S,3,one factor mild,427.59
+Q2F,DALI-S,3,one factor hard,337.13
+Q2F,DALI-S,3,every factor hard,305.18
+Q2F,DALI-S,3,redraw probability 0.001,590.53
+Q2F,DALI-S,3,redraw probability 0.005,590.07
+Q2F,DALI-S,3,redraw probability 0.012 to 0.1,593.33
+Q2F,DALI-S,4,schedules inside the training range,777.82
+Q2F,DALI-S,4,schedules out to hard values and back,657.01
+Q2F,DALI-S,4,ramps between two training values,766.32
+Q2F,DALI-S,4,one factor mild,644.84
+Q2F,DALI-S,4,one factor hard,491.45
+Q2F,DALI-S,4,every factor hard,445.32
+Q2F,DALI-S,4,redraw probability 0.001,765.69
+Q2F,DALI-S,4,redraw probability 0.005,761.09
+Q2F,DALI-S,4,redraw probability 0.012 to 0.1,765.46
+Q2F,DALI-S,5,schedules inside the training range,782.27
+Q2F,DALI-S,5,schedules out to hard values and back,551.38
+Q2F,DALI-S,5,ramps between two training values,721.11
+Q2F,DALI-S,5,one factor mild,618.86
+Q2F,DALI-S,5,one factor hard,495.23
+Q2F,DALI-S,5,every factor hard,330.81
+Q2F,DALI-S,5,redraw probability 0.001,770.20
+Q2F,DALI-S,5,redraw probability 0.005,765.26
+Q2F,DALI-S,5,redraw probability 0.012 to 0.1,758.64
+Q2F,DRAMA,1,schedules inside the training range,212.14
+Q2F,DRAMA,1,schedules out to hard values and back,122.28
+Q2F,DRAMA,1,ramps between two training values,166.24
+Q2F,DRAMA,1,one factor mild,217.60
+Q2F,DRAMA,1,one factor hard,219.69
+Q2F,DRAMA,1,every factor hard,201.08
+Q2F,DRAMA,1,redraw probability 0.001,231.98
+Q2F,DRAMA,1,redraw probability 0.005,246.28
+Q2F,DRAMA,1,redraw probability 0.012 to 0.1,265.87
+Q2F,DRAMA,2,schedules inside the training range,249.48
+Q2F,DRAMA,2,schedules out to hard values and back,153.17
+Q2F,DRAMA,2,ramps between two training values,163.04
+Q2F,DRAMA,2,one factor mild,240.59
+Q2F,DRAMA,2,one factor hard,233.76
+Q2F,DRAMA,2,every factor hard,201.19
+Q2F,DRAMA,2,redraw probability 0.001,242.53
+Q2F,DRAMA,2,redraw probability 0.005,239.40
+Q2F,DRAMA,2,redraw probability 0.012 to 0.1,249.79
+Q2F,DRAMA,3,schedules inside the training range,148.79
+Q2F,DRAMA,3,schedules out to hard values and back,153.46
+Q2F,DRAMA,3,ramps between two training values,150.70
+Q2F,DRAMA,3,one factor mild,156.71
+Q2F,DRAMA,3,one factor hard,160.73
+Q2F,DRAMA,3,every factor hard,161.45
+Q2F,DRAMA,3,redraw probability 0.001,144.92
+Q2F,DRAMA,3,redraw probability 0.005,149.13
+Q2F,DRAMA,3,redraw probability 0.012 to 0.1,146.94
+Q2F,DRAMA,4,schedules inside the training range,383.92
+Q2F,DRAMA,4,schedules out to hard values and back,216.74
+Q2F,DRAMA,4,ramps between two training values,349.02
+Q2F,DRAMA,4,one factor mild,368.49
+Q2F,DRAMA,4,one factor hard,358.01
+Q2F,DRAMA,4,every factor hard,280.97
+Q2F,DRAMA,4,redraw probability 0.001,388.72
+Q2F,DRAMA,4,redraw probability 0.005,442.88
+Q2F,DRAMA,4,redraw probability 0.012 to 0.1,447.71
+Q2F,DRAMA,5,schedules inside the training range,187.01
+Q2F,DRAMA,5,schedules out to hard values and back,146.91
+Q2F,DRAMA,5,ramps between two training values,135.36
+Q2F,DRAMA,5,one factor mild,227.88
+Q2F,DRAMA,5,one factor hard,209.42
+Q2F,DRAMA,5,every factor hard,233.28
+Q2F,DRAMA,5,redraw probability 0.001,183.95
+Q2F,DRAMA,5,redraw probability 0.005,184.48
+Q2F,DRAMA,5,redraw probability 0.012 to 0.1,220.57
+Q2F,DRAMA-HC,1,schedules inside the training range,715.57
+Q2F,DRAMA-HC,1,schedules out to hard values and back,298.01
+Q2F,DRAMA-HC,1,ramps between two training values,538.41
+Q2F,DRAMA-HC,1,one factor mild,496.98
+Q2F,DRAMA-HC,1,one factor hard,431.71
+Q2F,DRAMA-HC,1,every factor hard,254.05
+Q2F,DRAMA-HC,1,redraw probability 0.001,673.07
+Q2F,DRAMA-HC,1,redraw probability 0.005,698.24
+Q2F,DRAMA-HC,1,redraw probability 0.012 to 0.1,722.66
+Q2F,DRAMA-HC,2,schedules inside the training range,586.49
+Q2F,DRAMA-HC,2,schedules out to hard values and back,278.04
+Q2F,DRAMA-HC,2,ramps between two training values,523.90
+Q2F,DRAMA-HC,2,one factor mild,524.52
+Q2F,DRAMA-HC,2,one factor hard,432.88
+Q2F,DRAMA-HC,2,every factor hard,291.75
+Q2F,DRAMA-HC,2,redraw probability 0.001,615.54
+Q2F,DRAMA-HC,2,redraw probability 0.005,644.03
+Q2F,DRAMA-HC,2,redraw probability 0.012 to 0.1,711.80
+Q2F,DRAMA-HC,3,schedules inside the training range,708.82
+Q2F,DRAMA-HC,3,schedules out to hard values and back,326.41
+Q2F,DRAMA-HC,3,ramps between two training values,677.63
+Q2F,DRAMA-HC,3,one factor mild,551.06
+Q2F,DRAMA-HC,3,one factor hard,466.24
+Q2F,DRAMA-HC,3,every factor hard,282.87
+Q2F,DRAMA-HC,3,redraw probability 0.001,713.26
+Q2F,DRAMA-HC,3,redraw probability 0.005,754.02
+Q2F,DRAMA-HC,3,redraw probability 0.012 to 0.1,780.31
+Q2F,DRAMA-HC,4,schedules inside the training range,660.46
+Q2F,DRAMA-HC,4,schedules out to hard values and back,297.29
+Q2F,DRAMA-HC,4,ramps between two training values,542.47
+Q2F,DRAMA-HC,4,one factor mild,599.96
+Q2F,DRAMA-HC,4,one factor hard,483.48
+Q2F,DRAMA-HC,4,every factor hard,338.78
+Q2F,DRAMA-HC,4,redraw probability 0.001,691.04
+Q2F,DRAMA-HC,4,redraw probability 0.005,716.04
+Q2F,DRAMA-HC,4,redraw probability 0.012 to 0.1,752.14
+Q2F,DRAMA-HC,5,schedules inside the training range,651.76
+Q2F,DRAMA-HC,5,schedules out to hard values and back,299.35
+Q2F,DRAMA-HC,5,ramps between two training values,549.31
+Q2F,DRAMA-HC,5,one factor mild,547.67
+Q2F,DRAMA-HC,5,one factor hard,460.40
+Q2F,DRAMA-HC,5,every factor hard,286.51
+Q2F,DRAMA-HC,5,redraw probability 0.001,647.22
+Q2F,DRAMA-HC,5,redraw probability 0.005,703.44
+Q2F,DRAMA-HC,5,redraw probability 0.012 to 0.1,761.17
+Q2F,TrajD,1,schedules inside the training range,760.23
+Q2F,TrajD,1,schedules out to hard values and back,465.91
+Q2F,TrajD,1,ramps between two training values,706.99
+Q2F,TrajD,1,one factor mild,576.61
+Q2F,TrajD,1,one factor hard,453.09
+Q2F,TrajD,1,every factor hard,378.92
+Q2F,TrajD,1,redraw probability 0.001,755.23
+Q2F,TrajD,1,redraw probability 0.005,766.67
+Q2F,TrajD,1,redraw probability 0.012 to 0.1,738.44
+Q2F,TrajD,2,schedules inside the training range,723.47
+Q2F,TrajD,2,schedules out to hard values and back,452.18
+Q2F,TrajD,2,ramps between two training values,548.15
+Q2F,TrajD,2,one factor mild,533.05
+Q2F,TrajD,2,one factor hard,428.60
+Q2F,TrajD,2,every factor hard,348.30
+Q2F,TrajD,2,redraw probability 0.001,735.97
+Q2F,TrajD,2,redraw probability 0.005,727.62
+Q2F,TrajD,2,redraw probability 0.012 to 0.1,687.05
+Q2F,TrajD,3,schedules inside the training range,713.33
+Q2F,TrajD,3,schedules out to hard values and back,565.27
+Q2F,TrajD,3,ramps between two training values,745.03
+Q2F,TrajD,3,one factor mild,590.57
+Q2F,TrajD,3,one factor hard,487.30
+Q2F,TrajD,3,every factor hard,452.28
+Q2F,TrajD,3,redraw probability 0.001,706.29
+Q2F,TrajD,3,redraw probability 0.005,699.40
+Q2F,TrajD,3,redraw probability 0.012 to 0.1,665.41
+Q2F,TrajD,4,schedules inside the training range,703.71
+Q2F,TrajD,4,schedules out to hard values and back,520.53
+Q2F,TrajD,4,ramps between two training values,637.64
+Q2F,TrajD,4,one factor mild,521.80
+Q2F,TrajD,4,one factor hard,409.60
+Q2F,TrajD,4,every factor hard,392.56
+Q2F,TrajD,4,redraw probability 0.001,745.23
+Q2F,TrajD,4,redraw probability 0.005,674.13
+Q2F,TrajD,4,redraw probability 0.012 to 0.1,677.97
+Q2F,TrajD,5,schedules inside the training range,651.91
+Q2F,TrajD,5,schedules out to hard values and back,450.68
+Q2F,TrajD,5,ramps between two training values,634.99
+Q2F,TrajD,5,one factor mild,456.52
+Q2F,TrajD,5,one factor hard,346.36
+Q2F,TrajD,5,every factor hard,354.91
+Q2F,TrajD,5,redraw probability 0.001,699.91
+Q2F,TrajD,5,redraw probability 0.005,670.51
+Q2F,TrajD,5,redraw probability 0.012 to 0.1,635.83
+QMix,"cRSSM-D (oracle, given the context)",1,schedules inside the training range,825.35
+QMix,"cRSSM-D (oracle, given the context)",1,schedules out to hard values and back,487.59
+QMix,"cRSSM-D (oracle, given the context)",1,ramps between two training values,790.01
+QMix,"cRSSM-D (oracle, given the context)",1,one factor mild,677.17
+QMix,"cRSSM-D (oracle, given the context)",1,one factor hard,407.28
+QMix,"cRSSM-D (oracle, given the context)",1,tasks outside the training set,349.71
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,809.63
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,834.36
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012 to 0.1,800.52
+QMix,"cRSSM-D (oracle, given the context)",2,schedules inside the training range,791.24
+QMix,"cRSSM-D (oracle, given the context)",2,schedules out to hard values and back,591.00
+QMix,"cRSSM-D (oracle, given the context)",2,ramps between two training values,741.27
+QMix,"cRSSM-D (oracle, given the context)",2,one factor mild,661.18
+QMix,"cRSSM-D (oracle, given the context)",2,one factor hard,486.47
+QMix,"cRSSM-D (oracle, given the context)",2,tasks outside the training set,404.70
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,786.37
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,809.03
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012 to 0.1,764.44
+QMix,"cRSSM-D (oracle, given the context)",3,schedules inside the training range,702.78
+QMix,"cRSSM-D (oracle, given the context)",3,schedules out to hard values and back,545.43
+QMix,"cRSSM-D (oracle, given the context)",3,ramps between two training values,691.11
+QMix,"cRSSM-D (oracle, given the context)",3,one factor mild,587.69
+QMix,"cRSSM-D (oracle, given the context)",3,one factor hard,407.58
+QMix,"cRSSM-D (oracle, given the context)",3,tasks outside the training set,374.58
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,702.12
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,703.10
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012 to 0.1,709.61
+QMix,"cRSSM-D (oracle, given the context)",4,schedules inside the training range,756.84
+QMix,"cRSSM-D (oracle, given the context)",4,schedules out to hard values and back,639.49
+QMix,"cRSSM-D (oracle, given the context)",4,ramps between two training values,747.07
+QMix,"cRSSM-D (oracle, given the context)",4,one factor mild,643.44
+QMix,"cRSSM-D (oracle, given the context)",4,one factor hard,552.01
+QMix,"cRSSM-D (oracle, given the context)",4,tasks outside the training set,410.32
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,761.80
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,770.92
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012 to 0.1,740.87
+QMix,"cRSSM-D (oracle, given the context)",5,schedules inside the training range,724.49
+QMix,"cRSSM-D (oracle, given the context)",5,schedules out to hard values and back,542.62
+QMix,"cRSSM-D (oracle, given the context)",5,ramps between two training values,702.50
+QMix,"cRSSM-D (oracle, given the context)",5,one factor mild,639.36
+QMix,"cRSSM-D (oracle, given the context)",5,one factor hard,401.05
+QMix,"cRSSM-D (oracle, given the context)",5,tasks outside the training set,377.38
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,730.18
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,773.01
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012 to 0.1,745.39
+QMix,DALI-D-χ,1,schedules inside the training range,452.25
+QMix,DALI-D-χ,1,schedules out to hard values and back,423.17
+QMix,DALI-D-χ,1,ramps between two training values,456.51
+QMix,DALI-D-χ,1,one factor mild,403.21
+QMix,DALI-D-χ,1,one factor hard,385.77
+QMix,DALI-D-χ,1,tasks outside the training set,408.46
+QMix,DALI-D-χ,1,redraw probability 0.001,451.11
+QMix,DALI-D-χ,1,redraw probability 0.005,452.79
+QMix,DALI-D-χ,1,redraw probability 0.012 to 0.1,453.17
+QMix,DALI-D-χ,2,schedules inside the training range,463.39
+QMix,DALI-D-χ,2,schedules out to hard values and back,438.09
+QMix,DALI-D-χ,2,ramps between two training values,466.69
+QMix,DALI-D-χ,2,one factor mild,409.58
+QMix,DALI-D-χ,2,one factor hard,348.69
+QMix,DALI-D-χ,2,tasks outside the training set,408.51
+QMix,DALI-D-χ,2,redraw probability 0.001,465.96
+QMix,DALI-D-χ,2,redraw probability 0.005,457.42
+QMix,DALI-D-χ,2,redraw probability 0.012 to 0.1,459.69
+QMix,DALI-D-χ,3,schedules inside the training range,463.60
+QMix,DALI-D-χ,3,schedules out to hard values and back,441.69
+QMix,DALI-D-χ,3,ramps between two training values,459.95
+QMix,DALI-D-χ,3,one factor mild,429.28
+QMix,DALI-D-χ,3,one factor hard,384.42
+QMix,DALI-D-χ,3,tasks outside the training set,417.62
+QMix,DALI-D-χ,3,redraw probability 0.001,454.00
+QMix,DALI-D-χ,3,redraw probability 0.005,468.41
+QMix,DALI-D-χ,3,redraw probability 0.012 to 0.1,457.66
+QMix,DALI-D-χ,4,schedules inside the training range,467.95
+QMix,DALI-D-χ,4,schedules out to hard values and back,463.29
+QMix,DALI-D-χ,4,ramps between two training values,466.86
+QMix,DALI-D-χ,4,one factor mild,428.12
+QMix,DALI-D-χ,4,one factor hard,399.32
+QMix,DALI-D-χ,4,tasks outside the training set,431.92
+QMix,DALI-D-χ,4,redraw probability 0.001,469.10
+QMix,DALI-D-χ,4,redraw probability 0.005,458.78
+QMix,DALI-D-χ,4,redraw probability 0.012 to 0.1,464.58
+QMix,DALI-D-χ,5,schedules inside the training range,457.70
+QMix,DALI-D-χ,5,schedules out to hard values and back,438.81
+QMix,DALI-D-χ,5,ramps between two training values,459.87
+QMix,DALI-D-χ,5,one factor mild,430.38
+QMix,DALI-D-χ,5,one factor hard,342.48
+QMix,DALI-D-χ,5,tasks outside the training set,391.90
+QMix,DALI-D-χ,5,redraw probability 0.001,463.09
+QMix,DALI-D-χ,5,redraw probability 0.005,462.14
+QMix,DALI-D-χ,5,redraw probability 0.012 to 0.1,453.90
+QMix,DALI-S,1,schedules inside the training range,467.30
+QMix,DALI-S,1,schedules out to hard values and back,448.46
+QMix,DALI-S,1,ramps between two training values,463.79
+QMix,DALI-S,1,one factor mild,415.30
+QMix,DALI-S,1,one factor hard,344.38
+QMix,DALI-S,1,tasks outside the training set,400.43
+QMix,DALI-S,1,redraw probability 0.001,466.22
+QMix,DALI-S,1,redraw probability 0.005,456.02
+QMix,DALI-S,1,redraw probability 0.012 to 0.1,458.37
+QMix,DALI-S,2,schedules inside the training range,458.84
+QMix,DALI-S,2,schedules out to hard values and back,432.80
+QMix,DALI-S,2,ramps between two training values,459.22
+QMix,DALI-S,2,one factor mild,423.07
+QMix,DALI-S,2,one factor hard,378.96
+QMix,DALI-S,2,tasks outside the training set,417.63
+QMix,DALI-S,2,redraw probability 0.001,456.30
+QMix,DALI-S,2,redraw probability 0.005,467.29
+QMix,DALI-S,2,redraw probability 0.012 to 0.1,461.46
+QMix,DALI-S,3,schedules inside the training range,461.11
+QMix,DALI-S,3,schedules out to hard values and back,447.48
+QMix,DALI-S,3,ramps between two training values,462.05
+QMix,DALI-S,3,one factor mild,419.99
+QMix,DALI-S,3,one factor hard,393.70
+QMix,DALI-S,3,tasks outside the training set,421.23
+QMix,DALI-S,3,redraw probability 0.001,453.23
+QMix,DALI-S,3,redraw probability 0.005,453.91
+QMix,DALI-S,3,redraw probability 0.012 to 0.1,458.10
+QMix,DALI-S,4,schedules inside the training range,462.40
+QMix,DALI-S,4,schedules out to hard values and back,464.57
+QMix,DALI-S,4,ramps between two training values,460.90
+QMix,DALI-S,4,one factor mild,435.25
+QMix,DALI-S,4,one factor hard,410.23
+QMix,DALI-S,4,tasks outside the training set,435.63
+QMix,DALI-S,4,redraw probability 0.001,458.10
+QMix,DALI-S,4,redraw probability 0.005,456.10
+QMix,DALI-S,4,redraw probability 0.012 to 0.1,464.64
+QMix,DALI-S,5,schedules inside the training range,473.41
+QMix,DALI-S,5,schedules out to hard values and back,431.52
+QMix,DALI-S,5,ramps between two training values,471.51
+QMix,DALI-S,5,one factor mild,451.12
+QMix,DALI-S,5,one factor hard,385.24
+QMix,DALI-S,5,tasks outside the training set,438.56
+QMix,DALI-S,5,redraw probability 0.001,458.66
+QMix,DALI-S,5,redraw probability 0.005,474.22
+QMix,DALI-S,5,redraw probability 0.012 to 0.1,466.77
+QMix,DRAMA,1,schedules inside the training range,148.97
+QMix,DRAMA,1,schedules out to hard values and back,110.11
+QMix,DRAMA,1,ramps between two training values,130.74
+QMix,DRAMA,1,one factor mild,214.15
+QMix,DRAMA,1,one factor hard,188.96
+QMix,DRAMA,1,tasks outside the training set,171.51
+QMix,DRAMA,1,redraw probability 0.001,159.76
+QMix,DRAMA,1,redraw probability 0.005,167.24
+QMix,DRAMA,1,redraw probability 0.012 to 0.1,170.45
+QMix,DRAMA,2,schedules inside the training range,186.62
+QMix,DRAMA,2,schedules out to hard values and back,142.00
+QMix,DRAMA,2,ramps between two training values,157.89
+QMix,DRAMA,2,one factor mild,224.02
+QMix,DRAMA,2,one factor hard,201.02
+QMix,DRAMA,2,tasks outside the training set,210.06
+QMix,DRAMA,2,redraw probability 0.001,197.91
+QMix,DRAMA,2,redraw probability 0.005,206.67
+QMix,DRAMA,2,redraw probability 0.012 to 0.1,216.80
+QMix,DRAMA,3,schedules inside the training range,270.65
+QMix,DRAMA,3,schedules out to hard values and back,197.01
+QMix,DRAMA,3,ramps between two training values,287.24
+QMix,DRAMA,3,one factor mild,237.23
+QMix,DRAMA,3,one factor hard,229.20
+QMix,DRAMA,3,tasks outside the training set,246.71
+QMix,DRAMA,3,redraw probability 0.001,282.98
+QMix,DRAMA,3,redraw probability 0.005,289.39
+QMix,DRAMA,3,redraw probability 0.012 to 0.1,293.46
+QMix,DRAMA,4,schedules inside the training range,191.40
+QMix,DRAMA,4,schedules out to hard values and back,127.73
+QMix,DRAMA,4,ramps between two training values,163.13
+QMix,DRAMA,4,one factor mild,205.47
+QMix,DRAMA,4,one factor hard,179.50
+QMix,DRAMA,4,tasks outside the training set,207.83
+QMix,DRAMA,4,redraw probability 0.001,196.54
+QMix,DRAMA,4,redraw probability 0.005,233.29
+QMix,DRAMA,4,redraw probability 0.012 to 0.1,229.01
+QMix,DRAMA,5,schedules inside the training range,187.28
+QMix,DRAMA,5,schedules out to hard values and back,125.12
+QMix,DRAMA,5,ramps between two training values,148.16
+QMix,DRAMA,5,one factor mild,264.66
+QMix,DRAMA,5,one factor hard,241.43
+QMix,DRAMA,5,tasks outside the training set,213.07
+QMix,DRAMA,5,redraw probability 0.001,226.85
+QMix,DRAMA,5,redraw probability 0.005,231.89
+QMix,DRAMA,5,redraw probability 0.012 to 0.1,231.56
+QMix,DRAMA-HC,1,schedules inside the training range,434.25
+QMix,DRAMA-HC,1,schedules out to hard values and back,323.42
+QMix,DRAMA-HC,1,ramps between two training values,416.74
+QMix,DRAMA-HC,1,one factor mild,289.18
+QMix,DRAMA-HC,1,one factor hard,242.08
+QMix,DRAMA-HC,1,tasks outside the training set,337.68
+QMix,DRAMA-HC,1,redraw probability 0.001,429.46
+QMix,DRAMA-HC,1,redraw probability 0.005,419.99
+QMix,DRAMA-HC,1,redraw probability 0.012 to 0.1,424.35
+QMix,DRAMA-HC,2,schedules inside the training range,420.21
+QMix,DRAMA-HC,2,schedules out to hard values and back,337.71
+QMix,DRAMA-HC,2,ramps between two training values,380.27
+QMix,DRAMA-HC,2,one factor mild,273.54
+QMix,DRAMA-HC,2,one factor hard,229.27
+QMix,DRAMA-HC,2,tasks outside the training set,322.66
+QMix,DRAMA-HC,2,redraw probability 0.001,419.17
+QMix,DRAMA-HC,2,redraw probability 0.005,400.16
+QMix,DRAMA-HC,2,redraw probability 0.012 to 0.1,420.17
+QMix,DRAMA-HC,3,schedules inside the training range,352.07
+QMix,DRAMA-HC,3,schedules out to hard values and back,249.12
+QMix,DRAMA-HC,3,ramps between two training values,357.55
+QMix,DRAMA-HC,3,one factor mild,273.27
+QMix,DRAMA-HC,3,one factor hard,257.10
+QMix,DRAMA-HC,3,tasks outside the training set,307.15
+QMix,DRAMA-HC,3,redraw probability 0.001,386.39
+QMix,DRAMA-HC,3,redraw probability 0.005,363.37
+QMix,DRAMA-HC,3,redraw probability 0.012 to 0.1,389.15
+QMix,DRAMA-HC,4,schedules inside the training range,452.37
+QMix,DRAMA-HC,4,schedules out to hard values and back,388.88
+QMix,DRAMA-HC,4,ramps between two training values,459.88
+QMix,DRAMA-HC,4,one factor mild,341.22
+QMix,DRAMA-HC,4,one factor hard,260.84
+QMix,DRAMA-HC,4,tasks outside the training set,341.59
+QMix,DRAMA-HC,4,redraw probability 0.001,451.42
+QMix,DRAMA-HC,4,redraw probability 0.005,448.34
+QMix,DRAMA-HC,4,redraw probability 0.012 to 0.1,438.09
+QMix,DRAMA-HC,5,schedules inside the training range,441.27
+QMix,DRAMA-HC,5,schedules out to hard values and back,373.06
+QMix,DRAMA-HC,5,ramps between two training values,446.79
+QMix,DRAMA-HC,5,one factor mild,336.50
+QMix,DRAMA-HC,5,one factor hard,265.80
+QMix,DRAMA-HC,5,tasks outside the training set,360.56
+QMix,DRAMA-HC,5,redraw probability 0.001,441.06
+QMix,DRAMA-HC,5,redraw probability 0.005,425.97
+QMix,DRAMA-HC,5,redraw probability 0.012 to 0.1,445.74
+QMix,TrajD,1,schedules inside the training range,530.54
+QMix,TrajD,1,schedules out to hard values and back,484.36
+QMix,TrajD,1,ramps between two training values,547.79
+QMix,TrajD,1,one factor mild,407.02
+QMix,TrajD,1,one factor hard,343.94
+QMix,TrajD,1,tasks outside the training set,404.86
+QMix,TrajD,1,redraw probability 0.001,524.54
+QMix,TrajD,1,redraw probability 0.005,497.41
+QMix,TrajD,1,redraw probability 0.012 to 0.1,497.65
+QMix,TrajD,2,schedules inside the training range,652.14
+QMix,TrajD,2,schedules out to hard values and back,561.78
+QMix,TrajD,2,ramps between two training values,674.99
+QMix,TrajD,2,one factor mild,439.27
+QMix,TrajD,2,one factor hard,348.25
+QMix,TrajD,2,tasks outside the training set,372.93
+QMix,TrajD,2,redraw probability 0.001,598.36
+QMix,TrajD,2,redraw probability 0.005,587.99
+QMix,TrajD,2,redraw probability 0.012 to 0.1,548.88
+QMix,TrajD,3,schedules inside the training range,556.57
+QMix,TrajD,3,schedules out to hard values and back,487.70
+QMix,TrajD,3,ramps between two training values,571.09
+QMix,TrajD,3,one factor mild,388.29
+QMix,TrajD,3,one factor hard,360.64
+QMix,TrajD,3,tasks outside the training set,391.40
+QMix,TrajD,3,redraw probability 0.001,485.57
+QMix,TrajD,3,redraw probability 0.005,484.02
+QMix,TrajD,3,redraw probability 0.012 to 0.1,465.51
+QMix,TrajD,4,schedules inside the training range,446.37
+QMix,TrajD,4,schedules out to hard values and back,401.64
+QMix,TrajD,4,ramps between two training values,456.06
+QMix,TrajD,4,one factor mild,325.76
+QMix,TrajD,4,one factor hard,254.02
+QMix,TrajD,4,tasks outside the training set,316.82
+QMix,TrajD,4,redraw probability 0.001,415.10
+QMix,TrajD,4,redraw probability 0.005,416.08
+QMix,TrajD,4,redraw probability 0.012 to 0.1,418.47
+QMix,TrajD,5,schedules inside the training range,631.98
+QMix,TrajD,5,schedules out to hard values and back,482.76
+QMix,TrajD,5,ramps between two training values,619.55
+QMix,TrajD,5,one factor mild,315.28
+QMix,TrajD,5,one factor hard,302.51
+QMix,TrajD,5,tasks outside the training set,349.63
+QMix,TrajD,5,redraw probability 0.001,582.07
+QMix,TrajD,5,redraw probability 0.005,559.56
+QMix,TrajD,5,redraw probability 0.012 to 0.1,516.49
+W2F,"cRSSM-D (oracle, given the context)",1,schedules inside the training range,945.80
+W2F,"cRSSM-D (oracle, given the context)",1,schedules out to hard values and back,468.60
+W2F,"cRSSM-D (oracle, given the context)",1,ramps between two training values,943.72
+W2F,"cRSSM-D (oracle, given the context)",1,one factor mild,560.96
+W2F,"cRSSM-D (oracle, given the context)",1,one factor hard,377.91
+W2F,"cRSSM-D (oracle, given the context)",1,every factor hard,303.33
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,793.85
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,812.41
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012 to 0.1,777.23
+W2F,"cRSSM-D (oracle, given the context)",2,schedules inside the training range,941.29
+W2F,"cRSSM-D (oracle, given the context)",2,schedules out to hard values and back,425.61
+W2F,"cRSSM-D (oracle, given the context)",2,ramps between two training values,928.25
+W2F,"cRSSM-D (oracle, given the context)",2,one factor mild,573.02
+W2F,"cRSSM-D (oracle, given the context)",2,one factor hard,386.97
+W2F,"cRSSM-D (oracle, given the context)",2,every factor hard,308.52
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,756.57
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,823.71
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012 to 0.1,786.83
+W2F,"cRSSM-D (oracle, given the context)",3,schedules inside the training range,913.39
+W2F,"cRSSM-D (oracle, given the context)",3,schedules out to hard values and back,474.22
+W2F,"cRSSM-D (oracle, given the context)",3,ramps between two training values,908.04
+W2F,"cRSSM-D (oracle, given the context)",3,one factor mild,562.94
+W2F,"cRSSM-D (oracle, given the context)",3,one factor hard,363.09
+W2F,"cRSSM-D (oracle, given the context)",3,every factor hard,339.65
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,767.59
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,789.86
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012 to 0.1,780.29
+W2F,"cRSSM-D (oracle, given the context)",4,schedules inside the training range,919.10
+W2F,"cRSSM-D (oracle, given the context)",4,schedules out to hard values and back,467.96
+W2F,"cRSSM-D (oracle, given the context)",4,ramps between two training values,897.98
+W2F,"cRSSM-D (oracle, given the context)",4,one factor mild,528.79
+W2F,"cRSSM-D (oracle, given the context)",4,one factor hard,387.99
+W2F,"cRSSM-D (oracle, given the context)",4,every factor hard,301.87
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,826.08
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,805.06
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012 to 0.1,770.46
+W2F,"cRSSM-D (oracle, given the context)",5,schedules inside the training range,857.93
+W2F,"cRSSM-D (oracle, given the context)",5,schedules out to hard values and back,439.94
+W2F,"cRSSM-D (oracle, given the context)",5,ramps between two training values,887.67
+W2F,"cRSSM-D (oracle, given the context)",5,one factor mild,550.72
+W2F,"cRSSM-D (oracle, given the context)",5,one factor hard,408.83
+W2F,"cRSSM-D (oracle, given the context)",5,every factor hard,320.34
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,752.35
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,756.67
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012 to 0.1,738.42
+W2F,DALI-D-χ,1,schedules inside the training range,686.18
+W2F,DALI-D-χ,1,schedules out to hard values and back,508.51
+W2F,DALI-D-χ,1,ramps between two training values,760.87
+W2F,DALI-D-χ,1,one factor mild,422.65
+W2F,DALI-D-χ,1,one factor hard,403.64
+W2F,DALI-D-χ,1,every factor hard,326.45
+W2F,DALI-D-χ,1,redraw probability 0.001,583.78
+W2F,DALI-D-χ,1,redraw probability 0.005,561.16
+W2F,DALI-D-χ,1,redraw probability 0.012 to 0.1,524.51
+W2F,DALI-D-χ,2,schedules inside the training range,723.78
+W2F,DALI-D-χ,2,schedules out to hard values and back,484.20
+W2F,DALI-D-χ,2,ramps between two training values,734.39
+W2F,DALI-D-χ,2,one factor mild,435.97
+W2F,DALI-D-χ,2,one factor hard,431.19
+W2F,DALI-D-χ,2,every factor hard,402.29
+W2F,DALI-D-χ,2,redraw probability 0.001,556.87
+W2F,DALI-D-χ,2,redraw probability 0.005,578.70
+W2F,DALI-D-χ,2,redraw probability 0.012 to 0.1,560.75
+W2F,DALI-D-χ,3,schedules inside the training range,764.66
+W2F,DALI-D-χ,3,schedules out to hard values and back,337.55
+W2F,DALI-D-χ,3,ramps between two training values,693.45
+W2F,DALI-D-χ,3,one factor mild,388.60
+W2F,DALI-D-χ,3,one factor hard,375.16
+W2F,DALI-D-χ,3,every factor hard,318.32
+W2F,DALI-D-χ,3,redraw probability 0.001,602.38
+W2F,DALI-D-χ,3,redraw probability 0.005,606.01
+W2F,DALI-D-χ,3,redraw probability 0.012 to 0.1,564.12
+W2F,DALI-D-χ,4,schedules inside the training range,810.48
+W2F,DALI-D-χ,4,schedules out to hard values and back,579.91
+W2F,DALI-D-χ,4,ramps between two training values,818.54
+W2F,DALI-D-χ,4,one factor mild,480.66
+W2F,DALI-D-χ,4,one factor hard,388.45
+W2F,DALI-D-χ,4,every factor hard,370.19
+W2F,DALI-D-χ,4,redraw probability 0.001,631.88
+W2F,DALI-D-χ,4,redraw probability 0.005,668.86
+W2F,DALI-D-χ,4,redraw probability 0.012 to 0.1,597.63
+W2F,DALI-D-χ,5,schedules inside the training range,879.04
+W2F,DALI-D-χ,5,schedules out to hard values and back,625.31
+W2F,DALI-D-χ,5,ramps between two training values,846.89
+W2F,DALI-D-χ,5,one factor mild,533.20
+W2F,DALI-D-χ,5,one factor hard,426.16
+W2F,DALI-D-χ,5,every factor hard,481.61
+W2F,DALI-D-χ,5,redraw probability 0.001,703.78
+W2F,DALI-D-χ,5,redraw probability 0.005,701.07
+W2F,DALI-D-χ,5,redraw probability 0.012 to 0.1,652.02
+W2F,DALI-S,1,schedules inside the training range,776.13
+W2F,DALI-S,1,schedules out to hard values and back,537.41
+W2F,DALI-S,1,ramps between two training values,783.71
+W2F,DALI-S,1,one factor mild,462.25
+W2F,DALI-S,1,one factor hard,443.35
+W2F,DALI-S,1,every factor hard,381.46
+W2F,DALI-S,1,redraw probability 0.001,680.26
+W2F,DALI-S,1,redraw probability 0.005,618.11
+W2F,DALI-S,1,redraw probability 0.012 to 0.1,602.73
+W2F,DALI-S,2,schedules inside the training range,841.26
+W2F,DALI-S,2,schedules out to hard values and back,543.37
+W2F,DALI-S,2,ramps between two training values,796.28
+W2F,DALI-S,2,one factor mild,489.23
+W2F,DALI-S,2,one factor hard,398.27
+W2F,DALI-S,2,every factor hard,406.33
+W2F,DALI-S,2,redraw probability 0.001,652.46
+W2F,DALI-S,2,redraw probability 0.005,668.99
+W2F,DALI-S,2,redraw probability 0.012 to 0.1,613.68
+W2F,DALI-S,3,schedules inside the training range,896.47
+W2F,DALI-S,3,schedules out to hard values and back,588.76
+W2F,DALI-S,3,ramps between two training values,864.50
+W2F,DALI-S,3,one factor mild,530.84
+W2F,DALI-S,3,one factor hard,437.57
+W2F,DALI-S,3,every factor hard,417.25
+W2F,DALI-S,3,redraw probability 0.001,695.30
+W2F,DALI-S,3,redraw probability 0.005,692.80
+W2F,DALI-S,3,redraw probability 0.012 to 0.1,665.26
+W2F,DALI-S,4,schedules inside the training range,696.80
+W2F,DALI-S,4,schedules out to hard values and back,498.10
+W2F,DALI-S,4,ramps between two training values,724.93
+W2F,DALI-S,4,one factor mild,476.26
+W2F,DALI-S,4,one factor hard,443.53
+W2F,DALI-S,4,every factor hard,400.14
+W2F,DALI-S,4,redraw probability 0.001,596.21
+W2F,DALI-S,4,redraw probability 0.005,622.02
+W2F,DALI-S,4,redraw probability 0.012 to 0.1,567.37
+W2F,DALI-S,5,schedules inside the training range,817.41
+W2F,DALI-S,5,schedules out to hard values and back,542.71
+W2F,DALI-S,5,ramps between two training values,791.48
+W2F,DALI-S,5,one factor mild,455.54
+W2F,DALI-S,5,one factor hard,429.80
+W2F,DALI-S,5,every factor hard,386.01
+W2F,DALI-S,5,redraw probability 0.001,637.05
+W2F,DALI-S,5,redraw probability 0.005,624.24
+W2F,DALI-S,5,redraw probability 0.012 to 0.1,608.23
+W2F,DRAMA,1,schedules inside the training range,581.72
+W2F,DRAMA,1,schedules out to hard values and back,454.22
+W2F,DRAMA,1,ramps between two training values,629.51
+W2F,DRAMA,1,one factor mild,346.93
+W2F,DRAMA,1,one factor hard,305.52
+W2F,DRAMA,1,every factor hard,304.78
+W2F,DRAMA,1,redraw probability 0.001,501.68
+W2F,DRAMA,1,redraw probability 0.005,506.05
+W2F,DRAMA,1,redraw probability 0.012 to 0.1,472.80
+W2F,DRAMA,2,schedules inside the training range,562.11
+W2F,DRAMA,2,schedules out to hard values and back,421.34
+W2F,DRAMA,2,ramps between two training values,662.62
+W2F,DRAMA,2,one factor mild,303.80
+W2F,DRAMA,2,one factor hard,263.98
+W2F,DRAMA,2,every factor hard,281.88
+W2F,DRAMA,2,redraw probability 0.001,458.12
+W2F,DRAMA,2,redraw probability 0.005,442.87
+W2F,DRAMA,2,redraw probability 0.012 to 0.1,408.92
+W2F,DRAMA,3,schedules inside the training range,542.86
+W2F,DRAMA,3,schedules out to hard values and back,406.82
+W2F,DRAMA,3,ramps between two training values,565.23
+W2F,DRAMA,3,one factor mild,309.97
+W2F,DRAMA,3,one factor hard,274.02
+W2F,DRAMA,3,every factor hard,278.47
+W2F,DRAMA,3,redraw probability 0.001,416.55
+W2F,DRAMA,3,redraw probability 0.005,429.53
+W2F,DRAMA,3,redraw probability 0.012 to 0.1,401.29
+W2F,DRAMA,4,schedules inside the training range,529.79
+W2F,DRAMA,4,schedules out to hard values and back,453.15
+W2F,DRAMA,4,ramps between two training values,665.52
+W2F,DRAMA,4,one factor mild,317.62
+W2F,DRAMA,4,one factor hard,281.49
+W2F,DRAMA,4,every factor hard,258.50
+W2F,DRAMA,4,redraw probability 0.001,442.38
+W2F,DRAMA,4,redraw probability 0.005,432.86
+W2F,DRAMA,4,redraw probability 0.012 to 0.1,402.94
+W2F,DRAMA,5,schedules inside the training range,523.03
+W2F,DRAMA,5,schedules out to hard values and back,427.80
+W2F,DRAMA,5,ramps between two training values,601.77
+W2F,DRAMA,5,one factor mild,350.05
+W2F,DRAMA,5,one factor hard,297.31
+W2F,DRAMA,5,every factor hard,271.22
+W2F,DRAMA,5,redraw probability 0.001,483.22
+W2F,DRAMA,5,redraw probability 0.005,479.93
+W2F,DRAMA,5,redraw probability 0.012 to 0.1,446.89
+W2F,DRAMA-HC,1,schedules inside the training range,542.40
+W2F,DRAMA-HC,1,schedules out to hard values and back,444.10
+W2F,DRAMA-HC,1,ramps between two training values,631.46
+W2F,DRAMA-HC,1,one factor mild,351.18
+W2F,DRAMA-HC,1,one factor hard,319.65
+W2F,DRAMA-HC,1,every factor hard,303.77
+W2F,DRAMA-HC,1,redraw probability 0.001,460.09
+W2F,DRAMA-HC,1,redraw probability 0.005,480.42
+W2F,DRAMA-HC,1,redraw probability 0.012 to 0.1,458.57
+W2F,DRAMA-HC,2,schedules inside the training range,744.27
+W2F,DRAMA-HC,2,schedules out to hard values and back,583.34
+W2F,DRAMA-HC,2,ramps between two training values,806.56
+W2F,DRAMA-HC,2,one factor mild,419.84
+W2F,DRAMA-HC,2,one factor hard,371.19
+W2F,DRAMA-HC,2,every factor hard,362.23
+W2F,DRAMA-HC,2,redraw probability 0.001,590.52
+W2F,DRAMA-HC,2,redraw probability 0.005,569.97
+W2F,DRAMA-HC,2,redraw probability 0.012 to 0.1,523.69
+W2F,DRAMA-HC,3,schedules inside the training range,637.36
+W2F,DRAMA-HC,3,schedules out to hard values and back,526.30
+W2F,DRAMA-HC,3,ramps between two training values,769.15
+W2F,DRAMA-HC,3,one factor mild,390.30
+W2F,DRAMA-HC,3,one factor hard,344.34
+W2F,DRAMA-HC,3,every factor hard,332.58
+W2F,DRAMA-HC,3,redraw probability 0.001,538.04
+W2F,DRAMA-HC,3,redraw probability 0.005,563.90
+W2F,DRAMA-HC,3,redraw probability 0.012 to 0.1,492.08
+W2F,DRAMA-HC,4,schedules inside the training range,648.77
+W2F,DRAMA-HC,4,schedules out to hard values and back,515.19
+W2F,DRAMA-HC,4,ramps between two training values,760.51
+W2F,DRAMA-HC,4,one factor mild,381.36
+W2F,DRAMA-HC,4,one factor hard,337.12
+W2F,DRAMA-HC,4,every factor hard,288.66
+W2F,DRAMA-HC,4,redraw probability 0.001,549.52
+W2F,DRAMA-HC,4,redraw probability 0.005,528.90
+W2F,DRAMA-HC,4,redraw probability 0.012 to 0.1,509.70
+W2F,DRAMA-HC,5,schedules inside the training range,486.14
+W2F,DRAMA-HC,5,schedules out to hard values and back,383.32
+W2F,DRAMA-HC,5,ramps between two training values,528.64
+W2F,DRAMA-HC,5,one factor mild,314.45
+W2F,DRAMA-HC,5,one factor hard,281.50
+W2F,DRAMA-HC,5,every factor hard,230.48
+W2F,DRAMA-HC,5,redraw probability 0.001,417.56
+W2F,DRAMA-HC,5,redraw probability 0.005,416.83
+W2F,DRAMA-HC,5,redraw probability 0.012 to 0.1,412.85
+W2F,TrajD,1,schedules inside the training range,716.79
+W2F,TrajD,1,schedules out to hard values and back,580.04
+W2F,TrajD,1,ramps between two training values,830.31
+W2F,TrajD,1,one factor mild,472.48
+W2F,TrajD,1,one factor hard,404.26
+W2F,TrajD,1,every factor hard,419.08
+W2F,TrajD,1,redraw probability 0.001,637.70
+W2F,TrajD,1,redraw probability 0.005,650.84
+W2F,TrajD,1,redraw probability 0.012 to 0.1,612.99
+W2F,TrajD,2,schedules inside the training range,749.15
+W2F,TrajD,2,schedules out to hard values and back,623.20
+W2F,TrajD,2,ramps between two training values,863.73
+W2F,TrajD,2,one factor mild,450.50
+W2F,TrajD,2,one factor hard,372.18
+W2F,TrajD,2,every factor hard,372.18
+W2F,TrajD,2,redraw probability 0.001,655.56
+W2F,TrajD,2,redraw probability 0.005,635.61
+W2F,TrajD,2,redraw probability 0.012 to 0.1,611.04
+W2F,TrajD,3,schedules inside the training range,848.77
+W2F,TrajD,3,schedules out to hard values and back,629.97
+W2F,TrajD,3,ramps between two training values,852.16
+W2F,TrajD,3,one factor mild,472.74
+W2F,TrajD,3,one factor hard,398.38
+W2F,TrajD,3,every factor hard,401.72
+W2F,TrajD,3,redraw probability 0.001,679.63
+W2F,TrajD,3,redraw probability 0.005,699.04
+W2F,TrajD,3,redraw probability 0.012 to 0.1,660.37
+W2F,TrajD,4,schedules inside the training range,707.88
+W2F,TrajD,4,schedules out to hard values and back,592.76
+W2F,TrajD,4,ramps between two training values,785.38
+W2F,TrajD,4,one factor mild,441.92
+W2F,TrajD,4,one factor hard,369.05
+W2F,TrajD,4,every factor hard,343.47
+W2F,TrajD,4,redraw probability 0.001,617.10
+W2F,TrajD,4,redraw probability 0.005,602.14
+W2F,TrajD,4,redraw probability 0.012 to 0.1,597.67
+W2F,TrajD,5,schedules inside the training range,784.72
+W2F,TrajD,5,schedules out to hard values and back,577.66
+W2F,TrajD,5,ramps between two training values,809.62
+W2F,TrajD,5,one factor mild,466.12
+W2F,TrajD,5,one factor hard,405.80
+W2F,TrajD,5,every factor hard,380.46
+W2F,TrajD,5,redraw probability 0.001,641.23
+W2F,TrajD,5,redraw probability 0.005,638.36
+W2F,TrajD,5,redraw probability 0.012 to 0.1,618.62
+W3F,"cRSSM-D (oracle, given the context)",1,schedules inside the training range,926.69
+W3F,"cRSSM-D (oracle, given the context)",1,schedules out to hard values and back,485.92
+W3F,"cRSSM-D (oracle, given the context)",1,ramps between two training values,917.83
+W3F,"cRSSM-D (oracle, given the context)",1,one factor mild,505.80
+W3F,"cRSSM-D (oracle, given the context)",1,one factor hard,347.98
+W3F,"cRSSM-D (oracle, given the context)",1,every factor hard,257.37
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,758.46
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,739.83
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012 to 0.1,747.82
+W3F,"cRSSM-D (oracle, given the context)",2,schedules inside the training range,908.41
+W3F,"cRSSM-D (oracle, given the context)",2,schedules out to hard values and back,453.78
+W3F,"cRSSM-D (oracle, given the context)",2,ramps between two training values,893.51
+W3F,"cRSSM-D (oracle, given the context)",2,one factor mild,504.66
+W3F,"cRSSM-D (oracle, given the context)",2,one factor hard,333.18
+W3F,"cRSSM-D (oracle, given the context)",2,every factor hard,263.80
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,762.24
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,773.12
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012 to 0.1,729.19
+W3F,"cRSSM-D (oracle, given the context)",3,schedules inside the training range,910.80
+W3F,"cRSSM-D (oracle, given the context)",3,schedules out to hard values and back,489.22
+W3F,"cRSSM-D (oracle, given the context)",3,ramps between two training values,898.25
+W3F,"cRSSM-D (oracle, given the context)",3,one factor mild,498.38
+W3F,"cRSSM-D (oracle, given the context)",3,one factor hard,340.61
+W3F,"cRSSM-D (oracle, given the context)",3,every factor hard,266.39
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,771.77
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,735.08
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012 to 0.1,735.08
+W3F,"cRSSM-D (oracle, given the context)",4,schedules inside the training range,904.96
+W3F,"cRSSM-D (oracle, given the context)",4,schedules out to hard values and back,463.76
+W3F,"cRSSM-D (oracle, given the context)",4,ramps between two training values,903.16
+W3F,"cRSSM-D (oracle, given the context)",4,one factor mild,511.24
+W3F,"cRSSM-D (oracle, given the context)",4,one factor hard,315.89
+W3F,"cRSSM-D (oracle, given the context)",4,every factor hard,239.46
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,805.10
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,737.07
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012 to 0.1,723.86
+W3F,"cRSSM-D (oracle, given the context)",5,schedules inside the training range,898.74
+W3F,"cRSSM-D (oracle, given the context)",5,schedules out to hard values and back,420.26
+W3F,"cRSSM-D (oracle, given the context)",5,ramps between two training values,854.16
+W3F,"cRSSM-D (oracle, given the context)",5,one factor mild,501.03
+W3F,"cRSSM-D (oracle, given the context)",5,one factor hard,325.40
+W3F,"cRSSM-D (oracle, given the context)",5,every factor hard,231.37
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,753.57
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,748.42
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012 to 0.1,728.89
+W3F,DALI-D-χ,1,schedules inside the training range,637.01
+W3F,DALI-D-χ,1,schedules out to hard values and back,538.04
+W3F,DALI-D-χ,1,ramps between two training values,817.35
+W3F,DALI-D-χ,1,one factor mild,390.45
+W3F,DALI-D-χ,1,one factor hard,328.82
+W3F,DALI-D-χ,1,every factor hard,307.21
+W3F,DALI-D-χ,1,redraw probability 0.001,567.86
+W3F,DALI-D-χ,1,redraw probability 0.005,552.77
+W3F,DALI-D-χ,1,redraw probability 0.012 to 0.1,528.74
+W3F,DALI-D-χ,2,schedules inside the training range,734.87
+W3F,DALI-D-χ,2,schedules out to hard values and back,669.02
+W3F,DALI-D-χ,2,ramps between two training values,888.98
+W3F,DALI-D-χ,2,one factor mild,381.76
+W3F,DALI-D-χ,2,one factor hard,349.36
+W3F,DALI-D-χ,2,every factor hard,317.75
+W3F,DALI-D-χ,2,redraw probability 0.001,564.41
+W3F,DALI-D-χ,2,redraw probability 0.005,575.69
+W3F,DALI-D-χ,2,redraw probability 0.012 to 0.1,562.18
+W3F,DALI-D-χ,3,schedules inside the training range,695.18
+W3F,DALI-D-χ,3,schedules out to hard values and back,576.31
+W3F,DALI-D-χ,3,ramps between two training values,799.94
+W3F,DALI-D-χ,3,one factor mild,388.72
+W3F,DALI-D-χ,3,one factor hard,338.63
+W3F,DALI-D-χ,3,every factor hard,348.15
+W3F,DALI-D-χ,3,redraw probability 0.001,568.11
+W3F,DALI-D-χ,3,redraw probability 0.005,629.56
+W3F,DALI-D-χ,3,redraw probability 0.012 to 0.1,549.72
+W3F,DALI-D-χ,4,schedules inside the training range,634.99
+W3F,DALI-D-χ,4,schedules out to hard values and back,470.37
+W3F,DALI-D-χ,4,ramps between two training values,717.61
+W3F,DALI-D-χ,4,one factor mild,354.04
+W3F,DALI-D-χ,4,one factor hard,299.86
+W3F,DALI-D-χ,4,every factor hard,304.09
+W3F,DALI-D-χ,4,redraw probability 0.001,539.03
+W3F,DALI-D-χ,4,redraw probability 0.005,519.54
+W3F,DALI-D-χ,4,redraw probability 0.012 to 0.1,482.31
+W3F,DALI-D-χ,5,schedules inside the training range,803.60
+W3F,DALI-D-χ,5,schedules out to hard values and back,604.08
+W3F,DALI-D-χ,5,ramps between two training values,856.01
+W3F,DALI-D-χ,5,one factor mild,396.80
+W3F,DALI-D-χ,5,one factor hard,328.83
+W3F,DALI-D-χ,5,every factor hard,302.94
+W3F,DALI-D-χ,5,redraw probability 0.001,668.86
+W3F,DALI-D-χ,5,redraw probability 0.005,657.21
+W3F,DALI-D-χ,5,redraw probability 0.012 to 0.1,592.44
+W3F,DALI-S,1,schedules inside the training range,554.31
+W3F,DALI-S,1,schedules out to hard values and back,662.28
+W3F,DALI-S,1,ramps between two training values,804.08
+W3F,DALI-S,1,one factor mild,371.20
+W3F,DALI-S,1,one factor hard,307.87
+W3F,DALI-S,1,every factor hard,324.08
+W3F,DALI-S,1,redraw probability 0.001,473.76
+W3F,DALI-S,1,redraw probability 0.005,539.04
+W3F,DALI-S,1,redraw probability 0.012 to 0.1,482.42
+W3F,DALI-S,2,schedules inside the training range,702.18
+W3F,DALI-S,2,schedules out to hard values and back,639.48
+W3F,DALI-S,2,ramps between two training values,885.37
+W3F,DALI-S,2,one factor mild,392.53
+W3F,DALI-S,2,one factor hard,316.62
+W3F,DALI-S,2,every factor hard,347.53
+W3F,DALI-S,2,redraw probability 0.001,593.00
+W3F,DALI-S,2,redraw probability 0.005,588.35
+W3F,DALI-S,2,redraw probability 0.012 to 0.1,557.39
+W3F,DALI-S,3,schedules inside the training range,526.14
+W3F,DALI-S,3,schedules out to hard values and back,378.83
+W3F,DALI-S,3,ramps between two training values,687.28
+W3F,DALI-S,3,one factor mild,314.16
+W3F,DALI-S,3,one factor hard,291.03
+W3F,DALI-S,3,every factor hard,247.52
+W3F,DALI-S,3,redraw probability 0.001,528.61
+W3F,DALI-S,3,redraw probability 0.005,481.05
+W3F,DALI-S,3,redraw probability 0.012 to 0.1,422.62
+W3F,DALI-S,4,schedules inside the training range,650.35
+W3F,DALI-S,4,schedules out to hard values and back,501.39
+W3F,DALI-S,4,ramps between two training values,761.25
+W3F,DALI-S,4,one factor mild,355.23
+W3F,DALI-S,4,one factor hard,309.69
+W3F,DALI-S,4,every factor hard,297.74
+W3F,DALI-S,4,redraw probability 0.001,575.64
+W3F,DALI-S,4,redraw probability 0.005,546.40
+W3F,DALI-S,4,redraw probability 0.012 to 0.1,492.92
+W3F,DALI-S,5,schedules inside the training range,716.87
+W3F,DALI-S,5,schedules out to hard values and back,544.76
+W3F,DALI-S,5,ramps between two training values,811.10
+W3F,DALI-S,5,one factor mild,398.61
+W3F,DALI-S,5,one factor hard,307.86
+W3F,DALI-S,5,every factor hard,321.54
+W3F,DALI-S,5,redraw probability 0.001,651.61
+W3F,DALI-S,5,redraw probability 0.005,606.35
+W3F,DALI-S,5,redraw probability 0.012 to 0.1,561.72
+W3F,DRAMA,1,schedules inside the training range,364.80
+W3F,DRAMA,1,schedules out to hard values and back,471.34
+W3F,DRAMA,1,ramps between two training values,609.51
+W3F,DRAMA,1,one factor mild,239.49
+W3F,DRAMA,1,one factor hard,229.65
+W3F,DRAMA,1,every factor hard,275.02
+W3F,DRAMA,1,redraw probability 0.001,328.96
+W3F,DRAMA,1,redraw probability 0.005,334.59
+W3F,DRAMA,1,redraw probability 0.012 to 0.1,323.79
+W3F,DRAMA,2,schedules inside the training range,361.24
+W3F,DRAMA,2,schedules out to hard values and back,388.47
+W3F,DRAMA,2,ramps between two training values,568.47
+W3F,DRAMA,2,one factor mild,229.94
+W3F,DRAMA,2,one factor hard,222.39
+W3F,DRAMA,2,every factor hard,248.96
+W3F,DRAMA,2,redraw probability 0.001,274.03
+W3F,DRAMA,2,redraw probability 0.005,299.51
+W3F,DRAMA,2,redraw probability 0.012 to 0.1,290.44
+W3F,DRAMA,3,schedules inside the training range,412.02
+W3F,DRAMA,3,schedules out to hard values and back,472.60
+W3F,DRAMA,3,ramps between two training values,658.17
+W3F,DRAMA,3,one factor mild,240.37
+W3F,DRAMA,3,one factor hard,217.08
+W3F,DRAMA,3,every factor hard,281.99
+W3F,DRAMA,3,redraw probability 0.001,381.80
+W3F,DRAMA,3,redraw probability 0.005,365.96
+W3F,DRAMA,3,redraw probability 0.012 to 0.1,346.29
+W3F,DRAMA,4,schedules inside the training range,502.52
+W3F,DRAMA,4,schedules out to hard values and back,544.49
+W3F,DRAMA,4,ramps between two training values,702.06
+W3F,DRAMA,4,one factor mild,293.93
+W3F,DRAMA,4,one factor hard,263.91
+W3F,DRAMA,4,every factor hard,317.83
+W3F,DRAMA,4,redraw probability 0.001,394.58
+W3F,DRAMA,4,redraw probability 0.005,399.03
+W3F,DRAMA,4,redraw probability 0.012 to 0.1,394.56
+W3F,DRAMA,5,schedules inside the training range,443.76
+W3F,DRAMA,5,schedules out to hard values and back,495.41
+W3F,DRAMA,5,ramps between two training values,696.97
+W3F,DRAMA,5,one factor mild,283.70
+W3F,DRAMA,5,one factor hard,254.35
+W3F,DRAMA,5,every factor hard,301.78
+W3F,DRAMA,5,redraw probability 0.001,407.56
+W3F,DRAMA,5,redraw probability 0.005,384.90
+W3F,DRAMA,5,redraw probability 0.012 to 0.1,383.51
+W3F,DRAMA-HC,1,schedules inside the training range,504.27
+W3F,DRAMA-HC,1,schedules out to hard values and back,659.51
+W3F,DRAMA-HC,1,ramps between two training values,749.84
+W3F,DRAMA-HC,1,one factor mild,313.36
+W3F,DRAMA-HC,1,one factor hard,270.22
+W3F,DRAMA-HC,1,every factor hard,299.37
+W3F,DRAMA-HC,1,redraw probability 0.001,467.51
+W3F,DRAMA-HC,1,redraw probability 0.005,465.92
+W3F,DRAMA-HC,1,redraw probability 0.012 to 0.1,434.76
+W3F,DRAMA-HC,2,schedules inside the training range,420.79
+W3F,DRAMA-HC,2,schedules out to hard values and back,500.93
+W3F,DRAMA-HC,2,ramps between two training values,657.32
+W3F,DRAMA-HC,2,one factor mild,289.52
+W3F,DRAMA-HC,2,one factor hard,251.48
+W3F,DRAMA-HC,2,every factor hard,288.37
+W3F,DRAMA-HC,2,redraw probability 0.001,392.03
+W3F,DRAMA-HC,2,redraw probability 0.005,398.30
+W3F,DRAMA-HC,2,redraw probability 0.012 to 0.1,382.99
+W3F,DRAMA-HC,3,schedules inside the training range,574.19
+W3F,DRAMA-HC,3,schedules out to hard values and back,540.39
+W3F,DRAMA-HC,3,ramps between two training values,822.18
+W3F,DRAMA-HC,3,one factor mild,282.64
+W3F,DRAMA-HC,3,one factor hard,235.40
+W3F,DRAMA-HC,3,every factor hard,285.94
+W3F,DRAMA-HC,3,redraw probability 0.001,508.87
+W3F,DRAMA-HC,3,redraw probability 0.005,501.11
+W3F,DRAMA-HC,3,redraw probability 0.012 to 0.1,462.20
+W3F,DRAMA-HC,4,schedules inside the training range,517.05
+W3F,DRAMA-HC,4,schedules out to hard values and back,559.21
+W3F,DRAMA-HC,4,ramps between two training values,738.00
+W3F,DRAMA-HC,4,one factor mild,317.65
+W3F,DRAMA-HC,4,one factor hard,280.83
+W3F,DRAMA-HC,4,every factor hard,333.49
+W3F,DRAMA-HC,4,redraw probability 0.001,435.80
+W3F,DRAMA-HC,4,redraw probability 0.005,429.12
+W3F,DRAMA-HC,4,redraw probability 0.012 to 0.1,434.31
+W3F,DRAMA-HC,5,schedules inside the training range,424.97
+W3F,DRAMA-HC,5,schedules out to hard values and back,469.05
+W3F,DRAMA-HC,5,ramps between two training values,617.90
+W3F,DRAMA-HC,5,one factor mild,273.35
+W3F,DRAMA-HC,5,one factor hard,245.82
+W3F,DRAMA-HC,5,every factor hard,265.84
+W3F,DRAMA-HC,5,redraw probability 0.001,381.34
+W3F,DRAMA-HC,5,redraw probability 0.005,357.55
+W3F,DRAMA-HC,5,redraw probability 0.012 to 0.1,373.79
+W3F,TrajD,1,schedules inside the training range,710.84
+W3F,TrajD,1,schedules out to hard values and back,658.01
+W3F,TrajD,1,ramps between two training values,847.52
+W3F,TrajD,1,one factor mild,388.80
+W3F,TrajD,1,one factor hard,316.56
+W3F,TrajD,1,every factor hard,317.01
+W3F,TrajD,1,redraw probability 0.001,608.08
+W3F,TrajD,1,redraw probability 0.005,587.34
+W3F,TrajD,1,redraw probability 0.012 to 0.1,566.34
+W3F,TrajD,2,schedules inside the training range,665.75
+W3F,TrajD,2,schedules out to hard values and back,594.00
+W3F,TrajD,2,ramps between two training values,808.47
+W3F,TrajD,2,one factor mild,355.52
+W3F,TrajD,2,one factor hard,306.29
+W3F,TrajD,2,every factor hard,301.95
+W3F,TrajD,2,redraw probability 0.001,544.83
+W3F,TrajD,2,redraw probability 0.005,555.31
+W3F,TrajD,2,redraw probability 0.012 to 0.1,536.62
+W3F,TrajD,3,schedules inside the training range,619.92
+W3F,TrajD,3,schedules out to hard values and back,665.69
+W3F,TrajD,3,ramps between two training values,849.97
+W3F,TrajD,3,one factor mild,336.55
+W3F,TrajD,3,one factor hard,300.39
+W3F,TrajD,3,every factor hard,314.25
+W3F,TrajD,3,redraw probability 0.001,549.54
+W3F,TrajD,3,redraw probability 0.005,536.63
+W3F,TrajD,3,redraw probability 0.012 to 0.1,518.96
+W3F,TrajD,4,schedules inside the training range,585.13
+W3F,TrajD,4,schedules out to hard values and back,627.75
+W3F,TrajD,4,ramps between two training values,812.02
+W3F,TrajD,4,one factor mild,377.96
+W3F,TrajD,4,one factor hard,331.34
+W3F,TrajD,4,every factor hard,362.04
+W3F,TrajD,4,redraw probability 0.001,508.55
+W3F,TrajD,4,redraw probability 0.005,513.20
+W3F,TrajD,4,redraw probability 0.012 to 0.1,519.39
+W3F,TrajD,5,schedules inside the training range,683.19
+W3F,TrajD,5,schedules out to hard values and back,652.05
+W3F,TrajD,5,ramps between two training values,838.86
+W3F,TrajD,5,one factor mild,362.67
+W3F,TrajD,5,one factor hard,308.06
+W3F,TrajD,5,every factor hard,359.11
+W3F,TrajD,5,redraw probability 0.001,563.26
+W3F,TrajD,5,redraw probability 0.005,547.97
+W3F,TrajD,5,redraw probability 0.012 to 0.1,533.58
+WMix,"cRSSM-D (oracle, given the context)",1,schedules inside the training range,911.89
+WMix,"cRSSM-D (oracle, given the context)",1,schedules out to hard values and back,345.94
+WMix,"cRSSM-D (oracle, given the context)",1,ramps between two training values,833.88
+WMix,"cRSSM-D (oracle, given the context)",1,one factor mild,571.99
+WMix,"cRSSM-D (oracle, given the context)",1,one factor hard,347.85
+WMix,"cRSSM-D (oracle, given the context)",1,tasks outside the training set,205.93
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,901.76
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,860.34
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012 to 0.1,707.68
+WMix,"cRSSM-D (oracle, given the context)",2,schedules inside the training range,902.08
+WMix,"cRSSM-D (oracle, given the context)",2,schedules out to hard values and back,313.47
+WMix,"cRSSM-D (oracle, given the context)",2,ramps between two training values,797.74
+WMix,"cRSSM-D (oracle, given the context)",2,one factor mild,542.50
+WMix,"cRSSM-D (oracle, given the context)",2,one factor hard,369.53
+WMix,"cRSSM-D (oracle, given the context)",2,tasks outside the training set,219.13
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,880.82
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,864.39
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012 to 0.1,705.05
+WMix,"cRSSM-D (oracle, given the context)",3,schedules inside the training range,877.12
+WMix,"cRSSM-D (oracle, given the context)",3,schedules out to hard values and back,282.19
+WMix,"cRSSM-D (oracle, given the context)",3,ramps between two training values,640.66
+WMix,"cRSSM-D (oracle, given the context)",3,one factor mild,444.53
+WMix,"cRSSM-D (oracle, given the context)",3,one factor hard,362.47
+WMix,"cRSSM-D (oracle, given the context)",3,tasks outside the training set,208.65
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,858.00
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,844.10
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012 to 0.1,705.93
+WMix,"cRSSM-D (oracle, given the context)",4,schedules inside the training range,885.64
+WMix,"cRSSM-D (oracle, given the context)",4,schedules out to hard values and back,290.07
+WMix,"cRSSM-D (oracle, given the context)",4,ramps between two training values,789.87
+WMix,"cRSSM-D (oracle, given the context)",4,one factor mild,453.72
+WMix,"cRSSM-D (oracle, given the context)",4,one factor hard,354.08
+WMix,"cRSSM-D (oracle, given the context)",4,tasks outside the training set,208.07
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,864.11
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,845.61
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012 to 0.1,684.72
+WMix,"cRSSM-D (oracle, given the context)",5,schedules inside the training range,838.67
+WMix,"cRSSM-D (oracle, given the context)",5,schedules out to hard values and back,281.01
+WMix,"cRSSM-D (oracle, given the context)",5,ramps between two training values,701.48
+WMix,"cRSSM-D (oracle, given the context)",5,one factor mild,442.41
+WMix,"cRSSM-D (oracle, given the context)",5,one factor hard,296.22
+WMix,"cRSSM-D (oracle, given the context)",5,tasks outside the training set,201.58
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,824.74
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,798.93
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012 to 0.1,667.12
+WMix,DALI-D-χ,1,schedules inside the training range,438.31
+WMix,DALI-D-χ,1,schedules out to hard values and back,111.56
+WMix,DALI-D-χ,1,ramps between two training values,315.47
+WMix,DALI-D-χ,1,one factor mild,298.33
+WMix,DALI-D-χ,1,one factor hard,273.85
+WMix,DALI-D-χ,1,tasks outside the training set,154.71
+WMix,DALI-D-χ,1,redraw probability 0.001,412.42
+WMix,DALI-D-χ,1,redraw probability 0.005,401.58
+WMix,DALI-D-χ,1,redraw probability 0.012 to 0.1,422.73
+WMix,DALI-D-χ,2,schedules inside the training range,474.98
+WMix,DALI-D-χ,2,schedules out to hard values and back,142.50
+WMix,DALI-D-χ,2,ramps between two training values,329.60
+WMix,DALI-D-χ,2,one factor mild,261.77
+WMix,DALI-D-χ,2,one factor hard,259.99
+WMix,DALI-D-χ,2,tasks outside the training set,165.33
+WMix,DALI-D-χ,2,redraw probability 0.001,503.72
+WMix,DALI-D-χ,2,redraw probability 0.005,455.60
+WMix,DALI-D-χ,2,redraw probability 0.012 to 0.1,454.02
+WMix,DALI-D-χ,3,schedules inside the training range,398.61
+WMix,DALI-D-χ,3,schedules out to hard values and back,106.37
+WMix,DALI-D-χ,3,ramps between two training values,228.38
+WMix,DALI-D-χ,3,one factor mild,269.88
+WMix,DALI-D-χ,3,one factor hard,228.48
+WMix,DALI-D-χ,3,tasks outside the training set,153.85
+WMix,DALI-D-χ,3,redraw probability 0.001,378.88
+WMix,DALI-D-χ,3,redraw probability 0.005,386.02
+WMix,DALI-D-χ,3,redraw probability 0.012 to 0.1,383.42
+WMix,DALI-D-χ,4,schedules inside the training range,428.46
+WMix,DALI-D-χ,4,schedules out to hard values and back,122.50
+WMix,DALI-D-χ,4,ramps between two training values,278.35
+WMix,DALI-D-χ,4,one factor mild,259.40
+WMix,DALI-D-χ,4,one factor hard,255.58
+WMix,DALI-D-χ,4,tasks outside the training set,154.99
+WMix,DALI-D-χ,4,redraw probability 0.001,511.46
+WMix,DALI-D-χ,4,redraw probability 0.005,443.14
+WMix,DALI-D-χ,4,redraw probability 0.012 to 0.1,407.33
+WMix,DALI-D-χ,5,schedules inside the training range,422.58
+WMix,DALI-D-χ,5,schedules out to hard values and back,112.46
+WMix,DALI-D-χ,5,ramps between two training values,279.64
+WMix,DALI-D-χ,5,one factor mild,269.38
+WMix,DALI-D-χ,5,one factor hard,208.61
+WMix,DALI-D-χ,5,tasks outside the training set,143.84
+WMix,DALI-D-χ,5,redraw probability 0.001,390.80
+WMix,DALI-D-χ,5,redraw probability 0.005,431.39
+WMix,DALI-D-χ,5,redraw probability 0.012 to 0.1,416.83
+WMix,DALI-S,1,schedules inside the training range,479.05
+WMix,DALI-S,1,schedules out to hard values and back,172.05
+WMix,DALI-S,1,ramps between two training values,374.45
+WMix,DALI-S,1,one factor mild,343.62
+WMix,DALI-S,1,one factor hard,266.66
+WMix,DALI-S,1,tasks outside the training set,154.03
+WMix,DALI-S,1,redraw probability 0.001,428.00
+WMix,DALI-S,1,redraw probability 0.005,489.63
+WMix,DALI-S,1,redraw probability 0.012 to 0.1,475.95
+WMix,DALI-S,2,schedules inside the training range,405.17
+WMix,DALI-S,2,schedules out to hard values and back,91.70
+WMix,DALI-S,2,ramps between two training values,257.81
+WMix,DALI-S,2,one factor mild,298.14
+WMix,DALI-S,2,one factor hard,280.93
+WMix,DALI-S,2,tasks outside the training set,139.46
+WMix,DALI-S,2,redraw probability 0.001,407.10
+WMix,DALI-S,2,redraw probability 0.005,438.04
+WMix,DALI-S,2,redraw probability 0.012 to 0.1,388.61
+WMix,DALI-S,3,schedules inside the training range,447.54
+WMix,DALI-S,3,schedules out to hard values and back,119.53
+WMix,DALI-S,3,ramps between two training values,318.75
+WMix,DALI-S,3,one factor mild,261.68
+WMix,DALI-S,3,one factor hard,213.35
+WMix,DALI-S,3,tasks outside the training set,154.15
+WMix,DALI-S,3,redraw probability 0.001,379.30
+WMix,DALI-S,3,redraw probability 0.005,484.45
+WMix,DALI-S,3,redraw probability 0.012 to 0.1,459.23
+WMix,DALI-S,4,schedules inside the training range,433.21
+WMix,DALI-S,4,schedules out to hard values and back,123.23
+WMix,DALI-S,4,ramps between two training values,308.30
+WMix,DALI-S,4,one factor mild,272.28
+WMix,DALI-S,4,one factor hard,269.45
+WMix,DALI-S,4,tasks outside the training set,143.94
+WMix,DALI-S,4,redraw probability 0.001,394.98
+WMix,DALI-S,4,redraw probability 0.005,380.00
+WMix,DALI-S,4,redraw probability 0.012 to 0.1,441.21
+WMix,DALI-S,5,schedules inside the training range,409.67
+WMix,DALI-S,5,schedules out to hard values and back,123.13
+WMix,DALI-S,5,ramps between two training values,283.29
+WMix,DALI-S,5,one factor mild,268.06
+WMix,DALI-S,5,one factor hard,170.32
+WMix,DALI-S,5,tasks outside the training set,136.50
+WMix,DALI-S,5,redraw probability 0.001,393.29
+WMix,DALI-S,5,redraw probability 0.005,391.80
+WMix,DALI-S,5,redraw probability 0.012 to 0.1,391.48
+WMix,DRAMA,1,schedules inside the training range,315.36
+WMix,DRAMA,1,schedules out to hard values and back,136.42
+WMix,DRAMA,1,ramps between two training values,281.06
+WMix,DRAMA,1,one factor mild,212.79
+WMix,DRAMA,1,one factor hard,191.18
+WMix,DRAMA,1,tasks outside the training set,113.57
+WMix,DRAMA,1,redraw probability 0.001,293.52
+WMix,DRAMA,1,redraw probability 0.005,323.80
+WMix,DRAMA,1,redraw probability 0.012 to 0.1,319.45
+WMix,DRAMA,2,schedules inside the training range,383.91
+WMix,DRAMA,2,schedules out to hard values and back,131.45
+WMix,DRAMA,2,ramps between two training values,273.38
+WMix,DRAMA,2,one factor mild,241.88
+WMix,DRAMA,2,one factor hard,180.09
+WMix,DRAMA,2,tasks outside the training set,128.92
+WMix,DRAMA,2,redraw probability 0.001,409.97
+WMix,DRAMA,2,redraw probability 0.005,374.91
+WMix,DRAMA,2,redraw probability 0.012 to 0.1,360.28
+WMix,DRAMA,3,schedules inside the training range,318.86
+WMix,DRAMA,3,schedules out to hard values and back,127.48
+WMix,DRAMA,3,ramps between two training values,261.25
+WMix,DRAMA,3,one factor mild,187.05
+WMix,DRAMA,3,one factor hard,185.81
+WMix,DRAMA,3,tasks outside the training set,115.73
+WMix,DRAMA,3,redraw probability 0.001,317.35
+WMix,DRAMA,3,redraw probability 0.005,303.52
+WMix,DRAMA,3,redraw probability 0.012 to 0.1,306.81
+WMix,DRAMA,4,schedules inside the training range,408.09
+WMix,DRAMA,4,schedules out to hard values and back,147.81
+WMix,DRAMA,4,ramps between two training values,304.01
+WMix,DRAMA,4,one factor mild,234.63
+WMix,DRAMA,4,one factor hard,190.25
+WMix,DRAMA,4,tasks outside the training set,133.63
+WMix,DRAMA,4,redraw probability 0.001,411.18
+WMix,DRAMA,4,redraw probability 0.005,404.03
+WMix,DRAMA,4,redraw probability 0.012 to 0.1,382.54
+WMix,DRAMA,5,schedules inside the training range,383.96
+WMix,DRAMA,5,schedules out to hard values and back,143.12
+WMix,DRAMA,5,ramps between two training values,288.60
+WMix,DRAMA,5,one factor mild,237.75
+WMix,DRAMA,5,one factor hard,175.30
+WMix,DRAMA,5,tasks outside the training set,133.10
+WMix,DRAMA,5,redraw probability 0.001,380.56
+WMix,DRAMA,5,redraw probability 0.005,352.74
+WMix,DRAMA,5,redraw probability 0.012 to 0.1,365.30
+WMix,DRAMA-HC,1,schedules inside the training range,315.26
+WMix,DRAMA-HC,1,schedules out to hard values and back,110.45
+WMix,DRAMA-HC,1,ramps between two training values,230.34
+WMix,DRAMA-HC,1,one factor mild,157.11
+WMix,DRAMA-HC,1,one factor hard,149.85
+WMix,DRAMA-HC,1,tasks outside the training set,105.24
+WMix,DRAMA-HC,1,redraw probability 0.001,317.96
+WMix,DRAMA-HC,1,redraw probability 0.005,273.07
+WMix,DRAMA-HC,1,redraw probability 0.012 to 0.1,287.97
+WMix,DRAMA-HC,2,schedules inside the training range,353.15
+WMix,DRAMA-HC,2,schedules out to hard values and back,135.11
+WMix,DRAMA-HC,2,ramps between two training values,272.29
+WMix,DRAMA-HC,2,one factor mild,175.94
+WMix,DRAMA-HC,2,one factor hard,158.39
+WMix,DRAMA-HC,2,tasks outside the training set,118.41
+WMix,DRAMA-HC,2,redraw probability 0.001,301.30
+WMix,DRAMA-HC,2,redraw probability 0.005,347.80
+WMix,DRAMA-HC,2,redraw probability 0.012 to 0.1,338.35
+WMix,DRAMA-HC,3,schedules inside the training range,307.67
+WMix,DRAMA-HC,3,schedules out to hard values and back,126.28
+WMix,DRAMA-HC,3,ramps between two training values,257.83
+WMix,DRAMA-HC,3,one factor mild,203.76
+WMix,DRAMA-HC,3,one factor hard,185.29
+WMix,DRAMA-HC,3,tasks outside the training set,111.64
+WMix,DRAMA-HC,3,redraw probability 0.001,327.31
+WMix,DRAMA-HC,3,redraw probability 0.005,312.18
+WMix,DRAMA-HC,3,redraw probability 0.012 to 0.1,302.39
+WMix,DRAMA-HC,4,schedules inside the training range,425.44
+WMix,DRAMA-HC,4,schedules out to hard values and back,140.04
+WMix,DRAMA-HC,4,ramps between two training values,333.26
+WMix,DRAMA-HC,4,one factor mild,219.87
+WMix,DRAMA-HC,4,one factor hard,159.85
+WMix,DRAMA-HC,4,tasks outside the training set,135.07
+WMix,DRAMA-HC,4,redraw probability 0.001,459.37
+WMix,DRAMA-HC,4,redraw probability 0.005,434.60
+WMix,DRAMA-HC,4,redraw probability 0.012 to 0.1,408.58
+WMix,DRAMA-HC,5,schedules inside the training range,287.34
+WMix,DRAMA-HC,5,schedules out to hard values and back,125.14
+WMix,DRAMA-HC,5,ramps between two training values,238.23
+WMix,DRAMA-HC,5,one factor mild,203.89
+WMix,DRAMA-HC,5,one factor hard,169.29
+WMix,DRAMA-HC,5,tasks outside the training set,108.98
+WMix,DRAMA-HC,5,redraw probability 0.001,275.07
+WMix,DRAMA-HC,5,redraw probability 0.005,299.58
+WMix,DRAMA-HC,5,redraw probability 0.012 to 0.1,277.81
+WMix,TrajD,1,schedules inside the training range,745.28
+WMix,TrajD,1,schedules out to hard values and back,269.61
+WMix,TrajD,1,ramps between two training values,613.93
+WMix,TrajD,1,one factor mild,413.68
+WMix,TrajD,1,one factor hard,286.67
+WMix,TrajD,1,tasks outside the training set,164.37
+WMix,TrajD,1,redraw probability 0.001,713.20
+WMix,TrajD,1,redraw probability 0.005,666.81
+WMix,TrajD,1,redraw probability 0.012 to 0.1,554.67
+WMix,TrajD,2,schedules inside the training range,851.83
+WMix,TrajD,2,schedules out to hard values and back,333.43
+WMix,TrajD,2,ramps between two training values,777.07
+WMix,TrajD,2,one factor mild,489.73
+WMix,TrajD,2,one factor hard,291.26
+WMix,TrajD,2,tasks outside the training set,172.44
+WMix,TrajD,2,redraw probability 0.001,828.36
+WMix,TrajD,2,redraw probability 0.005,783.10
+WMix,TrajD,2,redraw probability 0.012 to 0.1,631.51
+WMix,TrajD,3,schedules inside the training range,825.11
+WMix,TrajD,3,schedules out to hard values and back,335.65
+WMix,TrajD,3,ramps between two training values,752.21
+WMix,TrajD,3,one factor mild,433.20
+WMix,TrajD,3,one factor hard,260.38
+WMix,TrajD,3,tasks outside the training set,161.53
+WMix,TrajD,3,redraw probability 0.001,784.48
+WMix,TrajD,3,redraw probability 0.005,763.63
+WMix,TrajD,3,redraw probability 0.012 to 0.1,621.51
+WMix,TrajD,4,schedules inside the training range,775.02
+WMix,TrajD,4,schedules out to hard values and back,293.98
+WMix,TrajD,4,ramps between two training values,667.66
+WMix,TrajD,4,one factor mild,399.02
+WMix,TrajD,4,one factor hard,235.01
+WMix,TrajD,4,tasks outside the training set,162.52
+WMix,TrajD,4,redraw probability 0.001,732.76
+WMix,TrajD,4,redraw probability 0.005,691.24
+WMix,TrajD,4,redraw probability 0.012 to 0.1,577.26
+WMix,TrajD,5,schedules inside the training range,778.93
+WMix,TrajD,5,schedules out to hard values and back,318.29
+WMix,TrajD,5,ramps between two training values,700.03
+WMix,TrajD,5,one factor mild,434.07
+WMix,TrajD,5,one factor hard,265.95
+WMix,TrajD,5,tasks outside the training set,157.59
+WMix,TrajD,5,redraw probability 0.001,735.88
+WMix,TrajD,5,redraw probability 0.005,696.68
+WMix,TrajD,5,redraw probability 0.012 to 0.1,574.93

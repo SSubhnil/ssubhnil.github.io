@@ -91,9 +91,10 @@ export const sections: Section[] = [
       {
         id: 'adaptive-wm',
         title: 'A world model that adapts at deployment time',
-        meta: 'PhD thesis, December 2026',
+        meta: 'PhD thesis and blog post, December 2026',
         summary:
-          'A world model, trained on simulation video, that keeps adapting when conditions change at deployment time. It beats leading methods on standard benchmarks and on an evaluation suite I built for unseen conditions.',
+          'TrajD is a world model, trained on simulation video, that keeps adapting when conditions change at deployment time. It beats leading methods on standard benchmarks and on an evaluation suite I built for unseen conditions.',
+        links: [{ label: 'Blog post', url: '/blog/world-models-distribution-shift/' }],
         featured: true,
       },
       {

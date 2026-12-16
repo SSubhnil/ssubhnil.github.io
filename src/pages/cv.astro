@@ -41,7 +41,7 @@ const experience: Role[] = [
     title: 'Machine Learning Research Scientist (PhD)',
     dates: 'Sep 2022 – present',
     bullets: [
-      'Built a world model, trained on video, that is the state of the art among visual world models. Also built my own benchmark, which tests models on conditions they never saw in training.',
+      'Built <a href="/blog/world-models-distribution-shift/">a world model</a>, trained on video, that is the state of the art among visual world models. Also built my own benchmark, which tests models on conditions they never saw in training.',
       'Made RL training 1.8x faster with CUDA graphs, and made each prediction step about 4x faster by running my Mamba-3 world model in recurrent mode.',
       'Wrote Triton GPU kernels with AI coding assistants and reworked them myself; one merges three layers and runs 3.9x faster than separate cuDNN calls.',
       'Designed a Claude Code research workflow that I steer: agents run my experiments in parallel, separate agents try to disprove each result, and my feedback improves them.',
@@ -141,7 +141,7 @@ const skills = [
             {r.bullets && (
               <ul>
                 {r.bullets.map((b) => (
-                  <li>{b}</li>
+                  <li set:html={b} />
                 ))}
               </ul>
             )}

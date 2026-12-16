@@ -1,0 +1,17 @@
+Returns behind Figures 3 and 4
+
+Files
+- figure3_values.csv: the points and 95% intervals of Figure 3.
+- per_seed_figure3.csv: the per-seed values behind Figure 3 (benchmark, agent, seed, group of evaluation settings, mean return).
+- figure4_values.csv: the points and 95% intervals of Figure 4.
+- per_seed_severity.csv: the per-seed values behind Figure 4 (benchmark, agent, seed, grade, mean return).
+
+How the numbers were computed
+- A run is one seed of an agent on one benchmark. Its return in one evaluation setting is the mean over 100 episodes, in return points per episode (0 to 1000). The value of a seed in a group is the mean over the settings of the group.
+- Figure 3: the IQM is the mean of the values that remain after the lowest quarter and the highest quarter are removed (each quarter rounded down to whole values). The values are those of every seed in every group of per_seed_figure3.csv, for one benchmark or for all five together.
+- The nine groups of Figure 3 on each benchmark are: one factor mild; one factor hard; every factor hard (W2F, W3F, Q2F) or tasks outside the training set (WMix, QMix); redraw probability 0.001; redraw probability 0.005; redraw probability 0.012 to 0.1; schedules inside the training range; schedules out to hard values and back; ramps between two training values. In a schedule, each factor follows a course fixed in advance for the episode. In a ramp, every factor moves once between two training values.
+- Three of the nine groups lie inside the training range: the redraw probability 0.005, the schedules inside the training range and the ramps. The settings at the training values and at the in-range values are left out.
+- Figure 4: the IQM is the mean of the middle 3 of the 5 seeds.
+- 95% interval of Figure 4: percentile interval of a bootstrap over seeds, 20,000 resamples. Each benchmark's seed values are spread about their mean by sqrt(5/4) before resampling, which corrects the bootstrap for five seeds. The intervals of Figure 3 are 95% bootstrap intervals over seeds, without this spread.
+- Every agent: 5 seeds per benchmark, 10^6 decisions of training, evaluated zero-shot.
+- TrajD and the two DRAMA agents act by their most probable action. The two DALI agents and the oracle sample their action.

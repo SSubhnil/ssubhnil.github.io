@@ -1,0 +1,691 @@
+bench,method,seed,grade,n_episodes_per_setting,mean_return
+W2F,TrajD,1,training values,100,607.6
+W2F,TrajD,2,training values,100,611.87
+W2F,TrajD,3,training values,100,611.9
+W2F,TrajD,4,training values,100,592.24
+W2F,TrajD,5,training values,100,606.83
+W2F,DALI-D-χ,1,training values,100,516.38
+W2F,DALI-D-χ,2,training values,100,531.13
+W2F,DALI-D-χ,3,training values,100,579.6
+W2F,DALI-D-χ,4,training values,100,614.2
+W2F,DALI-D-χ,5,training values,100,647.69
+W2F,DALI-S,1,training values,100,608.49
+W2F,DALI-S,2,training values,100,629.76
+W2F,DALI-S,3,training values,100,680.96
+W2F,DALI-S,4,training values,100,573.23
+W2F,DALI-S,5,training values,100,626.7
+W2F,DRAMA,1,training values,100,475.08
+W2F,DRAMA,2,training values,100,404.31
+W2F,DRAMA,3,training values,100,377.76
+W2F,DRAMA,4,training values,100,425.08
+W2F,DRAMA,5,training values,100,441.13
+W2F,DRAMA-HC,1,training values,100,458.93
+W2F,DRAMA-HC,2,training values,100,547.2
+W2F,DRAMA-HC,3,training values,100,472.75
+W2F,DRAMA-HC,4,training values,100,513.37
+W2F,DRAMA-HC,5,training values,100,409.59
+W2F,"cRSSM-D (oracle, given the context)",1,training values,100,757.84
+W2F,"cRSSM-D (oracle, given the context)",2,training values,100,748.08
+W2F,"cRSSM-D (oracle, given the context)",3,training values,100,729.86
+W2F,"cRSSM-D (oracle, given the context)",4,training values,100,720.42
+W2F,"cRSSM-D (oracle, given the context)",5,training values,100,713.73
+W2F,TrajD,1,in-range values,100,649.52
+W2F,TrajD,2,in-range values,100,635.12
+W2F,TrajD,3,in-range values,100,692.39
+W2F,TrajD,4,in-range values,100,603.79
+W2F,TrajD,5,in-range values,100,653.2
+W2F,DALI-D-χ,1,in-range values,100,588.29
+W2F,DALI-D-χ,2,in-range values,100,579.5
+W2F,DALI-D-χ,3,in-range values,100,626.35
+W2F,DALI-D-χ,4,in-range values,100,646.36
+W2F,DALI-D-χ,5,in-range values,100,668.18
+W2F,DALI-S,1,in-range values,100,671.28
+W2F,DALI-S,2,in-range values,100,667.33
+W2F,DALI-S,3,in-range values,100,741.09
+W2F,DALI-S,4,in-range values,100,618.01
+W2F,DALI-S,5,in-range values,100,610.26
+W2F,DRAMA,1,in-range values,100,522.22
+W2F,DRAMA,2,in-range values,100,450.21
+W2F,DRAMA,3,in-range values,100,434.66
+W2F,DRAMA,4,in-range values,100,434.41
+W2F,DRAMA,5,in-range values,100,474.11
+W2F,DRAMA-HC,1,in-range values,100,478.45
+W2F,DRAMA-HC,2,in-range values,100,564.95
+W2F,DRAMA-HC,3,in-range values,100,545.35
+W2F,DRAMA-HC,4,in-range values,100,532.04
+W2F,DRAMA-HC,5,in-range values,100,414.65
+W2F,"cRSSM-D (oracle, given the context)",1,in-range values,100,809.56
+W2F,"cRSSM-D (oracle, given the context)",2,in-range values,100,810.68
+W2F,"cRSSM-D (oracle, given the context)",3,in-range values,100,809.62
+W2F,"cRSSM-D (oracle, given the context)",4,in-range values,100,796.44
+W2F,"cRSSM-D (oracle, given the context)",5,in-range values,100,746.24
+W2F,TrajD,1,one factor mild,100,472.48
+W2F,TrajD,2,one factor mild,100,450.5
+W2F,TrajD,3,one factor mild,100,472.74
+W2F,TrajD,4,one factor mild,100,441.92
+W2F,TrajD,5,one factor mild,100,466.12
+W2F,DALI-D-χ,1,one factor mild,100,422.65
+W2F,DALI-D-χ,2,one factor mild,100,435.97
+W2F,DALI-D-χ,3,one factor mild,100,388.6
+W2F,DALI-D-χ,4,one factor mild,100,480.66
+W2F,DALI-D-χ,5,one factor mild,100,533.2
+W2F,DALI-S,1,one factor mild,100,462.25
+W2F,DALI-S,2,one factor mild,100,489.23
+W2F,DALI-S,3,one factor mild,100,530.84
+W2F,DALI-S,4,one factor mild,100,476.26
+W2F,DALI-S,5,one factor mild,100,455.54
+W2F,DRAMA,1,one factor mild,100,346.93
+W2F,DRAMA,2,one factor mild,100,303.8
+W2F,DRAMA,3,one factor mild,100,309.97
+W2F,DRAMA,4,one factor mild,100,317.62
+W2F,DRAMA,5,one factor mild,100,350.05
+W2F,DRAMA-HC,1,one factor mild,100,351.18
+W2F,DRAMA-HC,2,one factor mild,100,419.84
+W2F,DRAMA-HC,3,one factor mild,100,390.3
+W2F,DRAMA-HC,4,one factor mild,100,381.36
+W2F,DRAMA-HC,5,one factor mild,100,314.45
+W2F,"cRSSM-D (oracle, given the context)",1,one factor mild,100,560.96
+W2F,"cRSSM-D (oracle, given the context)",2,one factor mild,100,573.02
+W2F,"cRSSM-D (oracle, given the context)",3,one factor mild,100,562.94
+W2F,"cRSSM-D (oracle, given the context)",4,one factor mild,100,528.79
+W2F,"cRSSM-D (oracle, given the context)",5,one factor mild,100,550.72
+W2F,TrajD,1,one factor hard,100,404.26
+W2F,TrajD,2,one factor hard,100,372.18
+W2F,TrajD,3,one factor hard,100,398.38
+W2F,TrajD,4,one factor hard,100,369.05
+W2F,TrajD,5,one factor hard,100,405.8
+W2F,DALI-D-χ,1,one factor hard,100,403.64
+W2F,DALI-D-χ,2,one factor hard,100,431.19
+W2F,DALI-D-χ,3,one factor hard,100,375.16
+W2F,DALI-D-χ,4,one factor hard,100,388.45
+W2F,DALI-D-χ,5,one factor hard,100,426.16
+W2F,DALI-S,1,one factor hard,100,443.35
+W2F,DALI-S,2,one factor hard,100,398.27
+W2F,DALI-S,3,one factor hard,100,437.57
+W2F,DALI-S,4,one factor hard,100,443.53
+W2F,DALI-S,5,one factor hard,100,429.8
+W2F,DRAMA,1,one factor hard,100,305.52
+W2F,DRAMA,2,one factor hard,100,263.98
+W2F,DRAMA,3,one factor hard,100,274.02
+W2F,DRAMA,4,one factor hard,100,281.49
+W2F,DRAMA,5,one factor hard,100,297.31
+W2F,DRAMA-HC,1,one factor hard,100,319.65
+W2F,DRAMA-HC,2,one factor hard,100,371.19
+W2F,DRAMA-HC,3,one factor hard,100,344.34
+W2F,DRAMA-HC,4,one factor hard,100,337.12
+W2F,DRAMA-HC,5,one factor hard,100,281.5
+W2F,"cRSSM-D (oracle, given the context)",1,one factor hard,100,377.91
+W2F,"cRSSM-D (oracle, given the context)",2,one factor hard,100,386.97
+W2F,"cRSSM-D (oracle, given the context)",3,one factor hard,100,363.09
+W2F,"cRSSM-D (oracle, given the context)",4,one factor hard,100,387.99
+W2F,"cRSSM-D (oracle, given the context)",5,one factor hard,100,408.83
+W2F,TrajD,1,every factor hard,100,419.08
+W2F,TrajD,2,every factor hard,100,372.18
+W2F,TrajD,3,every factor hard,100,401.72
+W2F,TrajD,4,every factor hard,100,343.47
+W2F,TrajD,5,every factor hard,100,380.46
+W2F,DALI-D-χ,1,every factor hard,100,326.45
+W2F,DALI-D-χ,2,every factor hard,100,402.29
+W2F,DALI-D-χ,3,every factor hard,100,318.32
+W2F,DALI-D-χ,4,every factor hard,100,370.19
+W2F,DALI-D-χ,5,every factor hard,100,481.61
+W2F,DALI-S,1,every factor hard,100,381.46
+W2F,DALI-S,2,every factor hard,100,406.33
+W2F,DALI-S,3,every factor hard,100,417.25
+W2F,DALI-S,4,every factor hard,100,400.14
+W2F,DALI-S,5,every factor hard,100,386.01
+W2F,DRAMA,1,every factor hard,100,304.78
+W2F,DRAMA,2,every factor hard,100,281.88
+W2F,DRAMA,3,every factor hard,100,278.47
+W2F,DRAMA,4,every factor hard,100,258.5
+W2F,DRAMA,5,every factor hard,100,271.22
+W2F,DRAMA-HC,1,every factor hard,100,303.77
+W2F,DRAMA-HC,2,every factor hard,100,362.23
+W2F,DRAMA-HC,3,every factor hard,100,332.58
+W2F,DRAMA-HC,4,every factor hard,100,288.66
+W2F,DRAMA-HC,5,every factor hard,100,230.48
+W2F,"cRSSM-D (oracle, given the context)",1,every factor hard,100,303.33
+W2F,"cRSSM-D (oracle, given the context)",2,every factor hard,100,308.52
+W2F,"cRSSM-D (oracle, given the context)",3,every factor hard,100,339.65
+W2F,"cRSSM-D (oracle, given the context)",4,every factor hard,100,301.87
+W2F,"cRSSM-D (oracle, given the context)",5,every factor hard,100,320.34
+W3F,TrajD,1,training values,100,502.37
+W3F,TrajD,2,training values,100,456.38
+W3F,TrajD,3,training values,100,476.6
+W3F,TrajD,4,training values,100,475.45
+W3F,TrajD,5,training values,100,473.98
+W3F,DALI-D-χ,1,training values,100,477.95
+W3F,DALI-D-χ,2,training values,100,542.72
+W3F,DALI-D-χ,3,training values,100,556.09
+W3F,DALI-D-χ,4,training values,100,460.78
+W3F,DALI-D-χ,5,training values,100,517.5
+W3F,DALI-S,1,training values,100,419.54
+W3F,DALI-S,2,training values,100,501.9
+W3F,DALI-S,3,training values,100,399.95
+W3F,DALI-S,4,training values,100,473.38
+W3F,DALI-S,5,training values,100,542.26
+W3F,DRAMA,1,training values,100,285.19
+W3F,DRAMA,2,training values,100,266.6
+W3F,DRAMA,3,training values,100,334.83
+W3F,DRAMA,4,training values,100,354.46
+W3F,DRAMA,5,training values,100,331.26
+W3F,DRAMA-HC,1,training values,100,393.05
+W3F,DRAMA-HC,2,training values,100,348.74
+W3F,DRAMA-HC,3,training values,100,420.65
+W3F,DRAMA-HC,4,training values,100,396.32
+W3F,DRAMA-HC,5,training values,100,321.98
+W3F,"cRSSM-D (oracle, given the context)",1,training values,100,725.3
+W3F,"cRSSM-D (oracle, given the context)",2,training values,100,681.33
+W3F,"cRSSM-D (oracle, given the context)",3,training values,100,645.64
+W3F,"cRSSM-D (oracle, given the context)",4,training values,100,692.86
+W3F,"cRSSM-D (oracle, given the context)",5,training values,100,695.92
+W3F,TrajD,1,in-range values,100,584.61
+W3F,TrajD,2,in-range values,100,551.54
+W3F,TrajD,3,in-range values,100,505.07
+W3F,TrajD,4,in-range values,100,536.93
+W3F,TrajD,5,in-range values,100,566.76
+W3F,DALI-D-χ,1,in-range values,100,576.9
+W3F,DALI-D-χ,2,in-range values,100,633.82
+W3F,DALI-D-χ,3,in-range values,100,606.36
+W3F,DALI-D-χ,4,in-range values,100,531.28
+W3F,DALI-D-χ,5,in-range values,100,625.72
+W3F,DALI-S,1,in-range values,100,491.77
+W3F,DALI-S,2,in-range values,100,610.12
+W3F,DALI-S,3,in-range values,100,469.29
+W3F,DALI-S,4,in-range values,100,546.13
+W3F,DALI-S,5,in-range values,100,611.87
+W3F,DRAMA,1,in-range values,100,326.76
+W3F,DRAMA,2,in-range values,100,292.91
+W3F,DRAMA,3,in-range values,100,339.41
+W3F,DRAMA,4,in-range values,100,415.14
+W3F,DRAMA,5,in-range values,100,395.42
+W3F,DRAMA-HC,1,in-range values,100,444.7
+W3F,DRAMA-HC,2,in-range values,100,405.11
+W3F,DRAMA-HC,3,in-range values,100,470.27
+W3F,DRAMA-HC,4,in-range values,100,467.48
+W3F,DRAMA-HC,5,in-range values,100,369.32
+W3F,"cRSSM-D (oracle, given the context)",1,in-range values,100,799.42
+W3F,"cRSSM-D (oracle, given the context)",2,in-range values,100,737.7
+W3F,"cRSSM-D (oracle, given the context)",3,in-range values,100,776.21
+W3F,"cRSSM-D (oracle, given the context)",4,in-range values,100,773.61
+W3F,"cRSSM-D (oracle, given the context)",5,in-range values,100,755.11
+W3F,TrajD,1,one factor mild,100,388.8
+W3F,TrajD,2,one factor mild,100,355.52
+W3F,TrajD,3,one factor mild,100,336.55
+W3F,TrajD,4,one factor mild,100,377.96
+W3F,TrajD,5,one factor mild,100,362.67
+W3F,DALI-D-χ,1,one factor mild,100,390.45
+W3F,DALI-D-χ,2,one factor mild,100,381.76
+W3F,DALI-D-χ,3,one factor mild,100,388.72
+W3F,DALI-D-χ,4,one factor mild,100,354.04
+W3F,DALI-D-χ,5,one factor mild,100,396.8
+W3F,DALI-S,1,one factor mild,100,371.2
+W3F,DALI-S,2,one factor mild,100,392.53
+W3F,DALI-S,3,one factor mild,100,314.16
+W3F,DALI-S,4,one factor mild,100,355.23
+W3F,DALI-S,5,one factor mild,100,398.61
+W3F,DRAMA,1,one factor mild,100,239.49
+W3F,DRAMA,2,one factor mild,100,229.94
+W3F,DRAMA,3,one factor mild,100,240.37
+W3F,DRAMA,4,one factor mild,100,293.93
+W3F,DRAMA,5,one factor mild,100,283.7
+W3F,DRAMA-HC,1,one factor mild,100,313.36
+W3F,DRAMA-HC,2,one factor mild,100,289.52
+W3F,DRAMA-HC,3,one factor mild,100,282.64
+W3F,DRAMA-HC,4,one factor mild,100,317.65
+W3F,DRAMA-HC,5,one factor mild,100,273.35
+W3F,"cRSSM-D (oracle, given the context)",1,one factor mild,100,505.8
+W3F,"cRSSM-D (oracle, given the context)",2,one factor mild,100,504.66
+W3F,"cRSSM-D (oracle, given the context)",3,one factor mild,100,498.38
+W3F,"cRSSM-D (oracle, given the context)",4,one factor mild,100,511.24
+W3F,"cRSSM-D (oracle, given the context)",5,one factor mild,100,501.03
+W3F,TrajD,1,one factor hard,100,316.56
+W3F,TrajD,2,one factor hard,100,306.29
+W3F,TrajD,3,one factor hard,100,300.39
+W3F,TrajD,4,one factor hard,100,331.34
+W3F,TrajD,5,one factor hard,100,308.06
+W3F,DALI-D-χ,1,one factor hard,100,328.82
+W3F,DALI-D-χ,2,one factor hard,100,349.36
+W3F,DALI-D-χ,3,one factor hard,100,338.63
+W3F,DALI-D-χ,4,one factor hard,100,299.86
+W3F,DALI-D-χ,5,one factor hard,100,328.83
+W3F,DALI-S,1,one factor hard,100,307.87
+W3F,DALI-S,2,one factor hard,100,316.62
+W3F,DALI-S,3,one factor hard,100,291.03
+W3F,DALI-S,4,one factor hard,100,309.69
+W3F,DALI-S,5,one factor hard,100,307.86
+W3F,DRAMA,1,one factor hard,100,229.65
+W3F,DRAMA,2,one factor hard,100,222.39
+W3F,DRAMA,3,one factor hard,100,217.08
+W3F,DRAMA,4,one factor hard,100,263.91
+W3F,DRAMA,5,one factor hard,100,254.35
+W3F,DRAMA-HC,1,one factor hard,100,270.22
+W3F,DRAMA-HC,2,one factor hard,100,251.48
+W3F,DRAMA-HC,3,one factor hard,100,235.4
+W3F,DRAMA-HC,4,one factor hard,100,280.83
+W3F,DRAMA-HC,5,one factor hard,100,245.82
+W3F,"cRSSM-D (oracle, given the context)",1,one factor hard,100,347.98
+W3F,"cRSSM-D (oracle, given the context)",2,one factor hard,100,333.18
+W3F,"cRSSM-D (oracle, given the context)",3,one factor hard,100,340.61
+W3F,"cRSSM-D (oracle, given the context)",4,one factor hard,100,315.89
+W3F,"cRSSM-D (oracle, given the context)",5,one factor hard,100,325.4
+W3F,TrajD,1,every factor hard,100,317.01
+W3F,TrajD,2,every factor hard,100,301.95
+W3F,TrajD,3,every factor hard,100,314.25
+W3F,TrajD,4,every factor hard,100,362.04
+W3F,TrajD,5,every factor hard,100,359.11
+W3F,DALI-D-χ,1,every factor hard,100,307.21
+W3F,DALI-D-χ,2,every factor hard,100,317.75
+W3F,DALI-D-χ,3,every factor hard,100,348.15
+W3F,DALI-D-χ,4,every factor hard,100,304.09
+W3F,DALI-D-χ,5,every factor hard,100,302.94
+W3F,DALI-S,1,every factor hard,100,324.08
+W3F,DALI-S,2,every factor hard,100,347.53
+W3F,DALI-S,3,every factor hard,100,247.52
+W3F,DALI-S,4,every factor hard,100,297.74
+W3F,DALI-S,5,every factor hard,100,321.54
+W3F,DRAMA,1,every factor hard,100,275.02
+W3F,DRAMA,2,every factor hard,100,248.96
+W3F,DRAMA,3,every factor hard,100,281.99
+W3F,DRAMA,4,every factor hard,100,317.83
+W3F,DRAMA,5,every factor hard,100,301.78
+W3F,DRAMA-HC,1,every factor hard,100,299.37
+W3F,DRAMA-HC,2,every factor hard,100,288.37
+W3F,DRAMA-HC,3,every factor hard,100,285.94
+W3F,DRAMA-HC,4,every factor hard,100,333.49
+W3F,DRAMA-HC,5,every factor hard,100,265.84
+W3F,"cRSSM-D (oracle, given the context)",1,every factor hard,100,257.37
+W3F,"cRSSM-D (oracle, given the context)",2,every factor hard,100,263.8
+W3F,"cRSSM-D (oracle, given the context)",3,every factor hard,100,266.39
+W3F,"cRSSM-D (oracle, given the context)",4,every factor hard,100,239.46
+W3F,"cRSSM-D (oracle, given the context)",5,every factor hard,100,231.37
+Q2F,TrajD,1,training values,100,708.68
+Q2F,TrajD,2,training values,100,674.84
+Q2F,TrajD,3,training values,100,668.57
+Q2F,TrajD,4,training values,100,663.0
+Q2F,TrajD,5,training values,100,603.99
+Q2F,DALI-D-χ,1,training values,100,742.28
+Q2F,DALI-D-χ,2,training values,100,689.14
+Q2F,DALI-D-χ,3,training values,100,683.03
+Q2F,DALI-D-χ,4,training values,100,561.15
+Q2F,DALI-D-χ,5,training values,100,668.01
+Q2F,DALI-S,1,training values,100,615.46
+Q2F,DALI-S,2,training values,100,699.49
+Q2F,DALI-S,3,training values,100,532.55
+Q2F,DALI-S,4,training values,100,741.52
+Q2F,DALI-S,5,training values,100,726.69
+Q2F,DRAMA,1,training values,100,254.58
+Q2F,DRAMA,2,training values,100,261.36
+Q2F,DRAMA,3,training values,100,145.61
+Q2F,DRAMA,4,training values,100,385.95
+Q2F,DRAMA,5,training values,100,199.3
+Q2F,DRAMA-HC,1,training values,100,662.31
+Q2F,DRAMA-HC,2,training values,100,689.35
+Q2F,DRAMA-HC,3,training values,100,731.06
+Q2F,DRAMA-HC,4,training values,100,685.94
+Q2F,DRAMA-HC,5,training values,100,680.73
+Q2F,"cRSSM-D (oracle, given the context)",1,training values,100,627.76
+Q2F,"cRSSM-D (oracle, given the context)",2,training values,100,663.99
+Q2F,"cRSSM-D (oracle, given the context)",3,training values,100,669.11
+Q2F,"cRSSM-D (oracle, given the context)",4,training values,100,706.06
+Q2F,"cRSSM-D (oracle, given the context)",5,training values,100,694.37
+Q2F,TrajD,1,in-range values,100,742.26
+Q2F,TrajD,2,in-range values,100,710.53
+Q2F,TrajD,3,in-range values,100,701.42
+Q2F,TrajD,4,in-range values,100,717.45
+Q2F,TrajD,5,in-range values,100,634.34
+Q2F,DALI-D-χ,1,in-range values,100,775.32
+Q2F,DALI-D-χ,2,in-range values,100,728.69
+Q2F,DALI-D-χ,3,in-range values,100,694.11
+Q2F,DALI-D-χ,4,in-range values,100,604.02
+Q2F,DALI-D-χ,5,in-range values,100,739.35
+Q2F,DALI-S,1,in-range values,100,589.39
+Q2F,DALI-S,2,in-range values,100,736.33
+Q2F,DALI-S,3,in-range values,100,597.11
+Q2F,DALI-S,4,in-range values,100,762.9
+Q2F,DALI-S,5,in-range values,100,771.42
+Q2F,DRAMA,1,in-range values,100,241.88
+Q2F,DRAMA,2,in-range values,100,241.48
+Q2F,DRAMA,3,in-range values,100,150.79
+Q2F,DRAMA,4,in-range values,100,447.51
+Q2F,DRAMA,5,in-range values,100,203.39
+Q2F,DRAMA-HC,1,in-range values,100,723.62
+Q2F,DRAMA-HC,2,in-range values,100,672.84
+Q2F,DRAMA-HC,3,in-range values,100,747.59
+Q2F,DRAMA-HC,4,in-range values,100,747.46
+Q2F,DRAMA-HC,5,in-range values,100,733.95
+Q2F,"cRSSM-D (oracle, given the context)",1,in-range values,100,647.23
+Q2F,"cRSSM-D (oracle, given the context)",2,in-range values,100,691.32
+Q2F,"cRSSM-D (oracle, given the context)",3,in-range values,100,662.53
+Q2F,"cRSSM-D (oracle, given the context)",4,in-range values,100,722.18
+Q2F,"cRSSM-D (oracle, given the context)",5,in-range values,100,696.43
+Q2F,TrajD,1,one factor mild,100,576.61
+Q2F,TrajD,2,one factor mild,100,533.05
+Q2F,TrajD,3,one factor mild,100,590.57
+Q2F,TrajD,4,one factor mild,100,521.8
+Q2F,TrajD,5,one factor mild,100,456.52
+Q2F,DALI-D-χ,1,one factor mild,100,665.84
+Q2F,DALI-D-χ,2,one factor mild,100,605.46
+Q2F,DALI-D-χ,3,one factor mild,100,566.72
+Q2F,DALI-D-χ,4,one factor mild,100,437.49
+Q2F,DALI-D-χ,5,one factor mild,100,566.16
+Q2F,DALI-S,1,one factor mild,100,539.07
+Q2F,DALI-S,2,one factor mild,100,643.37
+Q2F,DALI-S,3,one factor mild,100,427.59
+Q2F,DALI-S,4,one factor mild,100,644.84
+Q2F,DALI-S,5,one factor mild,100,618.86
+Q2F,DRAMA,1,one factor mild,100,217.6
+Q2F,DRAMA,2,one factor mild,100,240.59
+Q2F,DRAMA,3,one factor mild,100,156.71
+Q2F,DRAMA,4,one factor mild,100,368.49
+Q2F,DRAMA,5,one factor mild,100,227.88
+Q2F,DRAMA-HC,1,one factor mild,100,496.98
+Q2F,DRAMA-HC,2,one factor mild,100,524.52
+Q2F,DRAMA-HC,3,one factor mild,100,551.06
+Q2F,DRAMA-HC,4,one factor mild,100,599.96
+Q2F,DRAMA-HC,5,one factor mild,100,547.67
+Q2F,"cRSSM-D (oracle, given the context)",1,one factor mild,100,552.03
+Q2F,"cRSSM-D (oracle, given the context)",2,one factor mild,100,581.36
+Q2F,"cRSSM-D (oracle, given the context)",3,one factor mild,100,630.44
+Q2F,"cRSSM-D (oracle, given the context)",4,one factor mild,100,640.98
+Q2F,"cRSSM-D (oracle, given the context)",5,one factor mild,100,651.71
+Q2F,TrajD,1,one factor hard,100,453.09
+Q2F,TrajD,2,one factor hard,100,428.6
+Q2F,TrajD,3,one factor hard,100,487.3
+Q2F,TrajD,4,one factor hard,100,409.6
+Q2F,TrajD,5,one factor hard,100,346.36
+Q2F,DALI-D-χ,1,one factor hard,100,576.44
+Q2F,DALI-D-χ,2,one factor hard,100,452.25
+Q2F,DALI-D-χ,3,one factor hard,100,458.96
+Q2F,DALI-D-χ,4,one factor hard,100,373.07
+Q2F,DALI-D-χ,5,one factor hard,100,461.35
+Q2F,DALI-S,1,one factor hard,100,454.01
+Q2F,DALI-S,2,one factor hard,100,488.93
+Q2F,DALI-S,3,one factor hard,100,337.13
+Q2F,DALI-S,4,one factor hard,100,491.45
+Q2F,DALI-S,5,one factor hard,100,495.23
+Q2F,DRAMA,1,one factor hard,100,219.69
+Q2F,DRAMA,2,one factor hard,100,233.76
+Q2F,DRAMA,3,one factor hard,100,160.73
+Q2F,DRAMA,4,one factor hard,100,358.01
+Q2F,DRAMA,5,one factor hard,100,209.42
+Q2F,DRAMA-HC,1,one factor hard,100,431.71
+Q2F,DRAMA-HC,2,one factor hard,100,432.88
+Q2F,DRAMA-HC,3,one factor hard,100,466.24
+Q2F,DRAMA-HC,4,one factor hard,100,483.48
+Q2F,DRAMA-HC,5,one factor hard,100,460.4
+Q2F,"cRSSM-D (oracle, given the context)",1,one factor hard,100,369.34
+Q2F,"cRSSM-D (oracle, given the context)",2,one factor hard,100,412.57
+Q2F,"cRSSM-D (oracle, given the context)",3,one factor hard,100,455.29
+Q2F,"cRSSM-D (oracle, given the context)",4,one factor hard,100,512.11
+Q2F,"cRSSM-D (oracle, given the context)",5,one factor hard,100,507.31
+Q2F,TrajD,1,every factor hard,100,378.92
+Q2F,TrajD,2,every factor hard,100,348.3
+Q2F,TrajD,3,every factor hard,100,452.28
+Q2F,TrajD,4,every factor hard,100,392.56
+Q2F,TrajD,5,every factor hard,100,354.91
+Q2F,DALI-D-χ,1,every factor hard,100,464.89
+Q2F,DALI-D-χ,2,every factor hard,100,335.06
+Q2F,DALI-D-χ,3,every factor hard,100,337.24
+Q2F,DALI-D-χ,4,every factor hard,100,321.16
+Q2F,DALI-D-χ,5,every factor hard,100,353.28
+Q2F,DALI-S,1,every factor hard,100,384.33
+Q2F,DALI-S,2,every factor hard,100,375.22
+Q2F,DALI-S,3,every factor hard,100,305.18
+Q2F,DALI-S,4,every factor hard,100,445.32
+Q2F,DALI-S,5,every factor hard,100,330.81
+Q2F,DRAMA,1,every factor hard,100,201.08
+Q2F,DRAMA,2,every factor hard,100,201.19
+Q2F,DRAMA,3,every factor hard,100,161.45
+Q2F,DRAMA,4,every factor hard,100,280.97
+Q2F,DRAMA,5,every factor hard,100,233.28
+Q2F,DRAMA-HC,1,every factor hard,100,254.05
+Q2F,DRAMA-HC,2,every factor hard,100,291.75
+Q2F,DRAMA-HC,3,every factor hard,100,282.87
+Q2F,DRAMA-HC,4,every factor hard,100,338.78
+Q2F,DRAMA-HC,5,every factor hard,100,286.51
+Q2F,"cRSSM-D (oracle, given the context)",1,every factor hard,100,214.18
+Q2F,"cRSSM-D (oracle, given the context)",2,every factor hard,100,272.97
+Q2F,"cRSSM-D (oracle, given the context)",3,every factor hard,100,294.6
+Q2F,"cRSSM-D (oracle, given the context)",4,every factor hard,100,342.66
+Q2F,"cRSSM-D (oracle, given the context)",5,every factor hard,100,355.22
+WMix,TrajD,1,training values,100,634.93
+WMix,TrajD,2,training values,100,756.45
+WMix,TrajD,3,training values,100,700.55
+WMix,TrajD,4,training values,100,659.17
+WMix,TrajD,5,training values,100,672.79
+WMix,DALI-D-χ,1,training values,100,412.09
+WMix,DALI-D-χ,2,training values,100,447.1
+WMix,DALI-D-χ,3,training values,100,363.04
+WMix,DALI-D-χ,4,training values,100,371.09
+WMix,DALI-D-χ,5,training values,100,434.71
+WMix,DALI-S,1,training values,100,486.57
+WMix,DALI-S,2,training values,100,332.98
+WMix,DALI-S,3,training values,100,395.35
+WMix,DALI-S,4,training values,100,417.15
+WMix,DALI-S,5,training values,100,402.64
+WMix,DRAMA,1,training values,100,316.25
+WMix,DRAMA,2,training values,100,374.05
+WMix,DRAMA,3,training values,100,299.56
+WMix,DRAMA,4,training values,100,403.65
+WMix,DRAMA,5,training values,100,360.42
+WMix,DRAMA-HC,1,training values,100,271.84
+WMix,DRAMA-HC,2,training values,100,313.3
+WMix,DRAMA-HC,3,training values,100,295.76
+WMix,DRAMA-HC,4,training values,100,451.47
+WMix,DRAMA-HC,5,training values,100,271.84
+WMix,"cRSSM-D (oracle, given the context)",1,training values,100,833.91
+WMix,"cRSSM-D (oracle, given the context)",2,training values,100,833.96
+WMix,"cRSSM-D (oracle, given the context)",3,training values,100,796.99
+WMix,"cRSSM-D (oracle, given the context)",4,training values,100,798.2
+WMix,"cRSSM-D (oracle, given the context)",5,training values,100,762.2
+WMix,TrajD,1,in-range values,100,672.28
+WMix,TrajD,2,in-range values,100,782.25
+WMix,TrajD,3,in-range values,100,737.78
+WMix,TrajD,4,in-range values,100,689.2
+WMix,TrajD,5,in-range values,100,699.35
+WMix,DALI-D-χ,1,in-range values,100,394.91
+WMix,DALI-D-χ,2,in-range values,100,459.25
+WMix,DALI-D-χ,3,in-range values,100,417.37
+WMix,DALI-D-χ,4,in-range values,100,411.59
+WMix,DALI-D-χ,5,in-range values,100,433.05
+WMix,DALI-S,1,in-range values,100,454.35
+WMix,DALI-S,2,in-range values,100,393.62
+WMix,DALI-S,3,in-range values,100,448.35
+WMix,DALI-S,4,in-range values,100,441.35
+WMix,DALI-S,5,in-range values,100,392.19
+WMix,DRAMA,1,in-range values,100,329.07
+WMix,DRAMA,2,in-range values,100,392.35
+WMix,DRAMA,3,in-range values,100,305.11
+WMix,DRAMA,4,in-range values,100,411.67
+WMix,DRAMA,5,in-range values,100,350.55
+WMix,DRAMA-HC,1,in-range values,100,281.8
+WMix,DRAMA-HC,2,in-range values,100,327.02
+WMix,DRAMA-HC,3,in-range values,100,302.46
+WMix,DRAMA-HC,4,in-range values,100,455.0
+WMix,DRAMA-HC,5,in-range values,100,287.11
+WMix,"cRSSM-D (oracle, given the context)",1,in-range values,100,856.29
+WMix,"cRSSM-D (oracle, given the context)",2,in-range values,100,851.86
+WMix,"cRSSM-D (oracle, given the context)",3,in-range values,100,832.83
+WMix,"cRSSM-D (oracle, given the context)",4,in-range values,100,839.51
+WMix,"cRSSM-D (oracle, given the context)",5,in-range values,100,798.47
+WMix,TrajD,1,one factor mild,100,413.68
+WMix,TrajD,2,one factor mild,100,489.73
+WMix,TrajD,3,one factor mild,100,433.2
+WMix,TrajD,4,one factor mild,100,399.02
+WMix,TrajD,5,one factor mild,100,434.07
+WMix,DALI-D-χ,1,one factor mild,100,298.33
+WMix,DALI-D-χ,2,one factor mild,100,261.77
+WMix,DALI-D-χ,3,one factor mild,100,269.88
+WMix,DALI-D-χ,4,one factor mild,100,259.4
+WMix,DALI-D-χ,5,one factor mild,100,269.38
+WMix,DALI-S,1,one factor mild,100,343.62
+WMix,DALI-S,2,one factor mild,100,298.14
+WMix,DALI-S,3,one factor mild,100,261.68
+WMix,DALI-S,4,one factor mild,100,272.28
+WMix,DALI-S,5,one factor mild,100,268.06
+WMix,DRAMA,1,one factor mild,100,212.79
+WMix,DRAMA,2,one factor mild,100,241.88
+WMix,DRAMA,3,one factor mild,100,187.05
+WMix,DRAMA,4,one factor mild,100,234.63
+WMix,DRAMA,5,one factor mild,100,237.75
+WMix,DRAMA-HC,1,one factor mild,100,157.11
+WMix,DRAMA-HC,2,one factor mild,100,175.94
+WMix,DRAMA-HC,3,one factor mild,100,203.76
+WMix,DRAMA-HC,4,one factor mild,100,219.87
+WMix,DRAMA-HC,5,one factor mild,100,203.89
+WMix,"cRSSM-D (oracle, given the context)",1,one factor mild,100,571.99
+WMix,"cRSSM-D (oracle, given the context)",2,one factor mild,100,542.5
+WMix,"cRSSM-D (oracle, given the context)",3,one factor mild,100,444.53
+WMix,"cRSSM-D (oracle, given the context)",4,one factor mild,100,453.72
+WMix,"cRSSM-D (oracle, given the context)",5,one factor mild,100,442.41
+WMix,TrajD,1,one factor hard,100,286.67
+WMix,TrajD,2,one factor hard,100,291.26
+WMix,TrajD,3,one factor hard,100,260.38
+WMix,TrajD,4,one factor hard,100,235.01
+WMix,TrajD,5,one factor hard,100,265.95
+WMix,DALI-D-χ,1,one factor hard,100,273.85
+WMix,DALI-D-χ,2,one factor hard,100,259.99
+WMix,DALI-D-χ,3,one factor hard,100,228.48
+WMix,DALI-D-χ,4,one factor hard,100,255.58
+WMix,DALI-D-χ,5,one factor hard,100,208.61
+WMix,DALI-S,1,one factor hard,100,266.66
+WMix,DALI-S,2,one factor hard,100,280.93
+WMix,DALI-S,3,one factor hard,100,213.35
+WMix,DALI-S,4,one factor hard,100,269.45
+WMix,DALI-S,5,one factor hard,100,170.32
+WMix,DRAMA,1,one factor hard,100,191.18
+WMix,DRAMA,2,one factor hard,100,180.09
+WMix,DRAMA,3,one factor hard,100,185.81
+WMix,DRAMA,4,one factor hard,100,190.25
+WMix,DRAMA,5,one factor hard,100,175.3
+WMix,DRAMA-HC,1,one factor hard,100,149.85
+WMix,DRAMA-HC,2,one factor hard,100,158.39
+WMix,DRAMA-HC,3,one factor hard,100,185.29
+WMix,DRAMA-HC,4,one factor hard,100,159.85
+WMix,DRAMA-HC,5,one factor hard,100,169.29
+WMix,"cRSSM-D (oracle, given the context)",1,one factor hard,100,347.85
+WMix,"cRSSM-D (oracle, given the context)",2,one factor hard,100,369.53
+WMix,"cRSSM-D (oracle, given the context)",3,one factor hard,100,362.47
+WMix,"cRSSM-D (oracle, given the context)",4,one factor hard,100,354.08
+WMix,"cRSSM-D (oracle, given the context)",5,one factor hard,100,296.22
+QMix,TrajD,1,training values,100,478.12
+QMix,TrajD,2,training values,100,567.78
+QMix,TrajD,3,training values,100,492.24
+QMix,TrajD,4,training values,100,408.44
+QMix,TrajD,5,training values,100,514.42
+QMix,DALI-D-χ,1,training values,100,455.34
+QMix,DALI-D-χ,2,training values,100,454.58
+QMix,DALI-D-χ,3,training values,100,458.05
+QMix,DALI-D-χ,4,training values,100,461.77
+QMix,DALI-D-χ,5,training values,100,450.71
+QMix,DALI-S,1,training values,100,459.91
+QMix,DALI-S,2,training values,100,454.33
+QMix,DALI-S,3,training values,100,449.9
+QMix,DALI-S,4,training values,100,462.2
+QMix,DALI-S,5,training values,100,469.98
+QMix,DRAMA,1,training values,100,163.29
+QMix,DRAMA,2,training values,100,204.65
+QMix,DRAMA,3,training values,100,277.7
+QMix,DRAMA,4,training values,100,242.92
+QMix,DRAMA,5,training values,100,231.63
+QMix,DRAMA-HC,1,training values,100,430.0
+QMix,DRAMA-HC,2,training values,100,423.3
+QMix,DRAMA-HC,3,training values,100,369.76
+QMix,DRAMA-HC,4,training values,100,445.55
+QMix,DRAMA-HC,5,training values,100,432.11
+QMix,"cRSSM-D (oracle, given the context)",1,training values,100,838.14
+QMix,"cRSSM-D (oracle, given the context)",2,training values,100,783.86
+QMix,"cRSSM-D (oracle, given the context)",3,training values,100,702.52
+QMix,"cRSSM-D (oracle, given the context)",4,training values,100,774.61
+QMix,"cRSSM-D (oracle, given the context)",5,training values,100,759.65
+QMix,TrajD,1,in-range values,100,504.63
+QMix,TrajD,2,in-range values,100,583.86
+QMix,TrajD,3,in-range values,100,472.64
+QMix,TrajD,4,in-range values,100,410.52
+QMix,TrajD,5,in-range values,100,552.62
+QMix,DALI-D-χ,1,in-range values,100,455.89
+QMix,DALI-D-χ,2,in-range values,100,459.09
+QMix,DALI-D-χ,3,in-range values,100,458.63
+QMix,DALI-D-χ,4,in-range values,100,460.56
+QMix,DALI-D-χ,5,in-range values,100,456.64
+QMix,DALI-S,1,in-range values,100,464.82
+QMix,DALI-S,2,in-range values,100,457.35
+QMix,DALI-S,3,in-range values,100,452.62
+QMix,DALI-S,4,in-range values,100,466.86
+QMix,DALI-S,5,in-range values,100,467.6
+QMix,DRAMA,1,in-range values,100,178.21
+QMix,DRAMA,2,in-range values,100,207.31
+QMix,DRAMA,3,in-range values,100,301.23
+QMix,DRAMA,4,in-range values,100,206.98
+QMix,DRAMA,5,in-range values,100,215.66
+QMix,DRAMA-HC,1,in-range values,100,426.67
+QMix,DRAMA-HC,2,in-range values,100,418.02
+QMix,DRAMA-HC,3,in-range values,100,384.18
+QMix,DRAMA-HC,4,in-range values,100,449.29
+QMix,DRAMA-HC,5,in-range values,100,446.53
+QMix,"cRSSM-D (oracle, given the context)",1,in-range values,100,837.15
+QMix,"cRSSM-D (oracle, given the context)",2,in-range values,100,810.47
+QMix,"cRSSM-D (oracle, given the context)",3,in-range values,100,725.33
+QMix,"cRSSM-D (oracle, given the context)",4,in-range values,100,783.64
+QMix,"cRSSM-D (oracle, given the context)",5,in-range values,100,770.09
+QMix,TrajD,1,one factor mild,100,407.02
+QMix,TrajD,2,one factor mild,100,439.27
+QMix,TrajD,3,one factor mild,100,388.29
+QMix,TrajD,4,one factor mild,100,325.76
+QMix,TrajD,5,one factor mild,100,315.28
+QMix,DALI-D-χ,1,one factor mild,100,403.21
+QMix,DALI-D-χ,2,one factor mild,100,409.58
+QMix,DALI-D-χ,3,one factor mild,100,429.28
+QMix,DALI-D-χ,4,one factor mild,100,428.12
+QMix,DALI-D-χ,5,one factor mild,100,430.38
+QMix,DALI-S,1,one factor mild,100,415.3
+QMix,DALI-S,2,one factor mild,100,423.07
+QMix,DALI-S,3,one factor mild,100,419.99
+QMix,DALI-S,4,one factor mild,100,435.25
+QMix,DALI-S,5,one factor mild,100,451.12
+QMix,DRAMA,1,one factor mild,100,214.15
+QMix,DRAMA,2,one factor mild,100,224.02
+QMix,DRAMA,3,one factor mild,100,237.23
+QMix,DRAMA,4,one factor mild,100,205.47
+QMix,DRAMA,5,one factor mild,100,264.66
+QMix,DRAMA-HC,1,one factor mild,100,289.18
+QMix,DRAMA-HC,2,one factor mild,100,273.54
+QMix,DRAMA-HC,3,one factor mild,100,273.27
+QMix,DRAMA-HC,4,one factor mild,100,341.22
+QMix,DRAMA-HC,5,one factor mild,100,336.5
+QMix,"cRSSM-D (oracle, given the context)",1,one factor mild,100,677.17
+QMix,"cRSSM-D (oracle, given the context)",2,one factor mild,100,661.18
+QMix,"cRSSM-D (oracle, given the context)",3,one factor mild,100,587.69
+QMix,"cRSSM-D (oracle, given the context)",4,one factor mild,100,643.44
+QMix,"cRSSM-D (oracle, given the context)",5,one factor mild,100,639.36
+QMix,TrajD,1,one factor hard,100,343.94
+QMix,TrajD,2,one factor hard,100,348.25
+QMix,TrajD,3,one factor hard,100,360.64
+QMix,TrajD,4,one factor hard,100,254.02
+QMix,TrajD,5,one factor hard,100,302.51
+QMix,DALI-D-χ,1,one factor hard,100,385.77
+QMix,DALI-D-χ,2,one factor hard,100,348.69
+QMix,DALI-D-χ,3,one factor hard,100,384.42
+QMix,DALI-D-χ,4,one factor hard,100,399.32
+QMix,DALI-D-χ,5,one factor hard,100,342.48
+QMix,DALI-S,1,one factor hard,100,344.38
+QMix,DALI-S,2,one factor hard,100,378.96
+QMix,DALI-S,3,one factor hard,100,393.7
+QMix,DALI-S,4,one factor hard,100,410.23
+QMix,DALI-S,5,one factor hard,100,385.24
+QMix,DRAMA,1,one factor hard,100,188.96
+QMix,DRAMA,2,one factor hard,100,201.02
+QMix,DRAMA,3,one factor hard,100,229.2
+QMix,DRAMA,4,one factor hard,100,179.5
+QMix,DRAMA,5,one factor hard,100,241.43
+QMix,DRAMA-HC,1,one factor hard,100,242.08
+QMix,DRAMA-HC,2,one factor hard,100,229.27
+QMix,DRAMA-HC,3,one factor hard,100,257.1
+QMix,DRAMA-HC,4,one factor hard,100,260.84
+QMix,DRAMA-HC,5,one factor hard,100,265.8
+QMix,"cRSSM-D (oracle, given the context)",1,one factor hard,100,407.28
+QMix,"cRSSM-D (oracle, given the context)",2,one factor hard,100,486.47
+QMix,"cRSSM-D (oracle, given the context)",3,one factor hard,100,407.58
+QMix,"cRSSM-D (oracle, given the context)",4,one factor hard,100,552.01
+QMix,"cRSSM-D (oracle, given the context)",5,one factor hard,100,401.05
