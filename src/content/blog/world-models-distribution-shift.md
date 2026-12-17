@@ -35,7 +35,7 @@ TrajD, our current design, has a context model that computes an inferred context
 
 <figure>
   <img src="/images/blog/world-models-distribution-shift/fig-trajd.svg" data-live="/images/blog/world-models-distribution-shift/fig-trajd-live.svg" alt="Block diagram of TrajD and its environment. The context model computes the inferred context from the recent transitions, and the inferred context conditions the world model and the policy. The policy is learnt from imagined rollouts of the world model and sends its actions to the environment." />
-  <figcaption><strong>Figure 1.</strong> TrajD and its environment. The rewarded speed, the grip of the tyres and the wind are the hidden environment factors of the example, and each can switch while the vehicle drives. The agent receives images and rewards and is not given the context.</figcaption>
+  <figcaption><strong>Figure 1.</strong> TrajD and its environment. The speed limit, the grip of the tyres and the wind are the hidden environment factors of the example, and each can switch while the vehicle drives. The agent receives images and rewards and is not given the context.</figcaption>
 </figure>
 
 The inferred context is designed to contain information about the targets that the world model predicts, such as the reward and a representation of the next image. The inferred context is not an estimate of the context. The context model and the world model are trained together on experience in which factors switch. The context model computes the inferred context as several vectors, each over its own span of the recent transitions. A vector over a short span can change sooner than a vector over a long span once the recent transitions show the effect of a switch.
