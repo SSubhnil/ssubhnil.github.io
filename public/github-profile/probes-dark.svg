@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 284" width="490" height="284" role="img" aria-label="Hidden-state probes for reasoning failures. NeurIPS 2026 workshop · paper and code. A classifier on the model's activations flags wrong answers (AUROC 0.81, against 0.78 from the text alone). None of the probes we tested located the failing step better than a rule based on trace length.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 284" width="490" height="284" role="img" aria-label="Hidden-state probes for reasoning failures. NeurIPS 2026 workshop · paper and code. A classifier on the model's activations flags wrong answers. None of the probes we tested located the failing step better than a rule based on trace length.">
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}
   .ok path{fill:none;stroke:#6fd0c3;stroke-opacity:.6;stroke-width:1} .ok circle{fill:#6fd0c3}
@@ -6,8 +6,8 @@
   .t{fill:#e3e7ef} .m{fill:#98a3b7} .tl{fill:#6fd0c3}
   
 </style>
-<rect x="0.5" y=".5" width="483.0" height="271" rx="10" fill="none" stroke="#30394d"/>
-<g transform="translate(22,20)"><path d="M12 30 H227" stroke="#e3e7ef" stroke-width="1.8"/>
+<rect x="6.5" y=".5" width="483.0" height="271" rx="10" fill="none" stroke="#30394d"/>
+<g transform="translate(28.0,20)"><path d="M12 30 H227" stroke="#e3e7ef" stroke-width="1.8"/>
 <path d="M227 30 H356" stroke="#98a3b7" stroke-opacity=".7" stroke-width="1.8"/>
 <circle cx="12" cy="30" r="4" fill="none" stroke="#e3e7ef" stroke-width="1.6"/>
 <rect x="9" y="42" width="7" height="7" rx="1" fill="#6fd0c3" fill-opacity="0.52"/>
@@ -68,5 +68,5 @@
 <text class="m" x="368" y="34" font-size="13">wrong answer</text>
 <text class="m" x="8" y="15" font-size="13">steps</text>
 <text class="tl" x="368" y="66" font-size="13">activations</text></g>
-<text class="t" x="22" y="132" font-size="18" font-weight="650">Hidden-state probes for reasoning failures</text><text class="m" x="22" y="155" font-size="13">NeurIPS 2026 workshop · paper and code</text><text class="t" x="22" y="182" font-size="15">A classifier on the model's activations flags wrong</text><text class="t" x="22" y="203" font-size="15">answers (AUROC 0.81, against 0.78 from the text</text><text class="t" x="22" y="224" font-size="15">alone). None of the probes we tested located the</text><text class="t" x="22" y="245" font-size="15">failing step better than a rule based on trace length.</text>
+<text class="t" x="28.0" y="132" font-size="18" font-weight="650">Hidden-state probes for reasoning failures</text><text class="m" x="28.0" y="155" font-size="13">NeurIPS 2026 workshop · paper and code</text><text class="t" x="28.0" y="182" font-size="15">A classifier on the model's activations flags wrong</text><text class="t" x="28.0" y="203" font-size="15">answers. None of the probes we tested located the</text><text class="t" x="28.0" y="224" font-size="15">failing step better than a rule based on trace length.</text>
 </svg>

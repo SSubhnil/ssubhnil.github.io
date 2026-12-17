@@ -17,9 +17,25 @@ type Role = {
 };
 
 const summary =
-  'I build LLM tools that other engineers use, and evaluations that show where AI agents fail. At IBM Research I proposed and lead two projects: one tests AI agents, the other looks inside LLMs to find why coding agents fail. My PhD at Trinity College Dublin is on world models that adapt when conditions change.';
+  "My PhD at Trinity College Dublin is on distribution shift: I build world models that generalise zero-shot to out-of-distribution (OOD) conditions. At IBM Research I proposed and lead a new interpretability method for tracing what drives an AI agent's behaviour, and I write LLM tools that other engineers use.";
 
 const experience: Role[] = [
+  {
+    org: 'Trinity College Dublin',
+    title: 'Machine Learning Research Scientist (PhD)',
+    dates: 'Sep 2022 – present',
+    bullets: [
+      'Developed TrajD, a world model trained on video that generalises zero-shot to out-of-distribution (OOD) conditions and is the state of the art among visual world models. TrajD gets the highest overall return of the agents not given the hidden context, and on the Walker with a task change scores more than 200 points above DALI (NeurIPS 2025), on a 0 to 1000 scale (<a href="/blog/world-models-distribution-shift/">blog post</a>).',
+      'Created five benchmarks that measure a model\'s robustness to domain shift, on simulated Walker and Quadruped robots, with factor values and tasks held out from training.',
+      'Showed that at the hardest OOD values on the dynamics benchmarks, agents that infer the context, TrajD included, score above an oracle that is given the true context.',
+      'Improved on DRAMA, the Mamba world model that TrajD extends, on all five benchmarks.',
+      'Made full rollouts about 4x faster, and nearly halved RL training time with CUDA graphs.',
+      'Wrote Triton GPU kernels with AI coding assistants and reworked them myself.',
+      'Designed a Claude Code research workflow that I steer: agents run my experiments in parallel, separate agents try to disprove each result, and my feedback improves them.',
+      'Wrote Claude Code skills for routine research tasks, such as launching Kubernetes jobs, and a hook that blocks coding agents from reading credentials.',
+      'Tutored Mathematics, Applied Probability and Artificial Intelligence modules as a teaching assistant (Sep 2022 – May 2025).',
+    ],
+  },
   {
     org: 'IBM Research, Dublin',
     title: 'Research Collaborator',
@@ -27,26 +43,13 @@ const experience: Role[] = [
     before: { title: 'Research Scientist Intern', dates: 'Jun 2025 – Sep 2025' },
     bullets: [
       'Replaced a fragile LangChain generator with a structured-output tool that my IBM Research team now uses for LLM calls. The tool checks every response against a schema and retries failures.',
-      "Proposed an AI agent evaluation project. Its first study reproduces an agent failure from FrontierSWE's 20-hour coding task in a task of under three hours, with public code and data.",
-      'Proposed a method that finds which parts inside an open LLM cause a behaviour, even over 32k+ tokens of reasoning. I am building it to explain why coding agents fail long tasks.',
+      "Tested AI coding agents on a reverse-engineering task that runs in under three hours and recreates a failure from FrontierSWE's 20-hour task, with public code and data.",
+      "Proposed and lead a new interpretability method for tracing what drives an AI agent's behaviour on long coding tasks.",
       'Released an open dataset of 288k LLM reasoning traces (1,000+ downloads in its first month) and a public MCP server that AI agents can use to search it.',
       "Built a pipeline that turns an open LLM's wrong answers into training data: larger LLMs write corrections, several LLM judges vote on which to keep, and Qwen3 models are fine-tuned on them.",
       "Moved my project's data generation from a slow internal API (over two minutes per answer) to 30 self-hosted vLLM copies of the model, then doubled output per GPU by running one copy per GPU.",
       'Used text embeddings to find similar LLM outputs, sort failures by type and remove near-identical training questions.',
-      "Published a first-author NeurIPS 2026 workshop paper on detecting an LLM's wrong answers from its internal states. The results started my team's project on coding-agent failures.",
-    ],
-  },
-  {
-    org: 'Trinity College Dublin',
-    title: 'Machine Learning Research Scientist (PhD)',
-    dates: 'Sep 2022 – present',
-    bullets: [
-      'Built <a href="/blog/world-models-distribution-shift/">a world model</a>, trained on video, that is the state of the art among visual world models. Also built my own benchmark, which tests models on conditions they never saw in training.',
-      'Made RL training 1.8x faster with CUDA graphs, and made each prediction step about 4x faster by running my Mamba-3 world model in recurrent mode.',
-      'Wrote Triton GPU kernels with AI coding assistants and reworked them myself; one merges three layers and runs 3.9x faster than separate cuDNN calls.',
-      'Designed a Claude Code research workflow that I steer: agents run my experiments in parallel, separate agents try to disprove each result, and my feedback improves them.',
-      'Wrote over 15 Claude Code skills for routine research tasks, such as launching Kubernetes jobs, and a hook that blocks coding agents from reading credentials.',
-      'Tutored Mathematics, Applied Probability and Artificial Intelligence modules as a teaching assistant (Sep 2022 – May 2025).',
+      "Published a first-author NeurIPS 2026 workshop paper on detecting an LLM's wrong answers from its internal states.",
     ],
   },
   {
@@ -83,7 +86,7 @@ const education = [
     degree: 'PhD in Computer Science',
     school: 'Trinity College Dublin',
     dates: '2022 – 2026',
-    note: 'World models. Supervised by Vinny Cahill and Ivana Dusparic; funded by Science Foundation Ireland. Submitting December 2026.',
+    note: 'Thesis on world models that generalise zero-shot to out-of-distribution (OOD) conditions under distribution shift. Supervised by Vinny Cahill and Ivana Dusparic; funded by Taighde Éireann – Research Ireland. Submitting December 2026.',
   },
   {
     degree: 'MSc in Applied Mathematics',

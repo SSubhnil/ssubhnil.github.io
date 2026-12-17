@@ -96,7 +96,7 @@ def hero(c):
 {css(c, True)}
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="none" stroke="{c['rule']}"/>
 <text class="t" x="40" y="64" font-size="36" font-weight="650">Shubham Subhnil</text>
-<text class="m" x="40" y="94" font-size="17">Machine learning research scientist in Dublin, working on reasoning in language models and on world models.</text>
+<text class="m" x="40" y="90" font-size="17"><tspan x="40" y="90">Machine learning research scientist in Dublin.</tspan><tspan x="40" y="112">PhD on world models under distribution shift; LLM interpretability with IBM Research.</tspan></text>
 <g>{''.join(out)}</g>
 <g class="late">{''.join(late)}</g>
 <text class="m" x="40" y="{H - 16}" font-size="14">Continuations sampled from each step of one reasoning trace. After the amber step, none reach the answer.</text>
@@ -204,11 +204,11 @@ def g_worldmodel(c):
 
 CARDS = {
     'probes': ('Hidden-state probes for reasoning failures', 'NeurIPS 2026 workshop · paper and code',
-               'A classifier on the model\'s activations flags wrong answers (AUROC 0.81, against 0.78 from the text alone). '
+               'A classifier on the model\'s activations flags wrong answers. '
                'None of the probes we tested located the failing step better than a rule based on trace length.', g_probes),
-    'worldmodel': ('A world model that adapts mid-episode', 'PhD thesis · IJCAI 2026 Doctoral Consortium',
-                   'When the dynamics change partway through an episode, a world model can keep predicting the old dynamics. '
-                   'Mine infers a few context vectors from short windows of pixels, so its predictions follow the change.', g_worldmodel),
+    'worldmodel': ('World models under distribution shift', 'PhD thesis · blog post with results',
+                   'When the dynamics or the task change, no single image may show it. '
+                   'TrajD infers a context from recent images, actions and rewards, and acts zero-shot at out-of-distribution (OOD) values.', g_worldmodel),
     'kolmo': ('A coding-agent failure made small enough to study', 'Blog post with code and data · December 2026',
               'I rebuilt one failure of a 20-hour coding-agent task as a task of under three hours. The agent failed where '
               'many parameters overlap in the output. Given the few parameters that many notes share, it reproduced most of those files.', g_kolmo),
@@ -216,7 +216,7 @@ CARDS = {
                 '288k reasoning traces from Qwen3-4B and Qwen3-8B, with hidden-state features. A subset has step-level '
                 'labels from rollouts. The vLLM pipeline that produced the traces is on GitHub.', g_dataset),
 }
-ROWS = [('probes', 'worldmodel'), ('kolmo', 'dataset')]
+ROWS = [('worldmodel', 'probes'), ('kolmo', 'dataset')]
 W, GAP = 490, 12
 
 

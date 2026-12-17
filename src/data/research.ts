@@ -86,14 +86,14 @@ export const sections: Section[] = [
     id: 'world-models',
     title: 'World models',
     intro:
-      'My PhD at Trinity College Dublin, supervised by Vinny Cahill and Ivana Dusparic and funded by Science Foundation Ireland. A world model predicts how an environment will change, so an agent can plan ahead.',
+      'My PhD at Trinity College Dublin, supervised by Vinny Cahill and Ivana Dusparic and funded by Taighde Éireann – Research Ireland. A world model predicts how an environment will change, so an agent can plan ahead.',
     items: [
       {
         id: 'adaptive-wm',
         title: 'A world model that adapts at deployment time',
         meta: 'PhD thesis and blog post, December 2026',
         summary:
-          'TrajD is a world model, trained on simulation video, that keeps adapting when conditions change at deployment time. It beats leading methods on standard benchmarks and on an evaluation suite I built for unseen conditions.',
+          'TrajD is a world model, trained on simulation video, that generalises zero-shot to out-of-distribution (OOD) conditions when the dynamics or the task of its environment change. On five benchmarks I built, TrajD gets the highest overall return of the agents that aren\'t told what changed, and on the Walker with a task change TrajD scores more than 200 points above DALI (NeurIPS 2025), on a 0 to 1000 scale.',
         links: [{ label: 'Blog post', url: '/blog/world-models-distribution-shift/' }],
         featured: true,
       },
@@ -103,7 +103,7 @@ export const sections: Section[] = [
         meta: 'IJCAI 2026 Doctoral Consortium',
         authors: 'Shubham Subhnil',
         summary:
-          'An extended abstract of my thesis, published in the IJCAI 2026 proceedings. It describes a Mamba-based world model that infers a few context vectors from short windows of pixels, each steering its own slice of the network, so the model can follow changes in the dynamics within an episode. Evaluation covers DeepMind Control and Atari, against an inferred-context baseline and an oracle that is given the true context.',
+          "An extended abstract of my thesis, published in the IJCAI 2026 proceedings. It describes a Mamba-based world model that infers a few context vectors from short windows of pixels, each steering its own slice of the network, so the model's predictions can follow a change in the dynamics at deployment time. Evaluation covers DeepMind Control and Atari, against an inferred-context baseline and an oracle that is given the true context.",
         links: [
           { label: 'Paper', url: 'https://www.ijcai.org/proceedings/2026/949' },
           { label: 'PDF', url: 'https://www.ijcai.org/proceedings/2026/0949.pdf' },
@@ -114,7 +114,7 @@ export const sections: Section[] = [
         id: 'efficiency',
         title: 'Cheaper training and faster prediction',
         summary:
-          'CUDA graphs made RL training 1.8x faster with training curves unchanged, so the same compute budget runs 1.8 times as many experiments. Running my Mamba-3 world model in recurrent mode made each prediction step about 4x faster.',
+          'CUDA graphs made RL training 1.8x faster with training curves unchanged, so the same compute budget runs 1.8 times as many experiments. Running my Mamba-3 world model in recurrent mode made full rollouts about 4x faster.',
         featured: false,
       },
     ],
@@ -153,8 +153,8 @@ export const sections: Section[] = [
 export const featured = sections.flatMap((s) => s.items.filter((i) => i.featured));
 
 // The two research lines shown side by side (home "Selected work" and the research page).
-export const threadIds = ['llm', 'world-models'];
-export const threads = sections.filter((s) => threadIds.includes(s.id));
+export const threadIds = ['world-models', 'llm'];
+export const threads = threadIds.map((id) => sections.find((s) => s.id === id)!);
 export const otherSections = sections.filter((s) => !threadIds.includes(s.id));
 export const featuredThreads = threads
   .map((s) => ({ ...s, items: s.items.filter((i) => i.featured) }))
@@ -162,6 +162,6 @@ export const featuredThreads = threads
 
 // "Currently working on" lines on the home page. Aim only for unpublished work.
 export const now: string[] = [
-  'Finishing my PhD thesis on world models that adapt at deployment time (submitting December 2026).',
-  'Leading a new interpretability research direction for LLM agents with IBM Research, starting from why coding agents fail on long tasks.',
+  'Finishing my PhD thesis on world models that generalise zero-shot to out-of-distribution (OOD) conditions (submitting December 2026).',
+  "Leading a new interpretability method at IBM Research for tracing what drives an AI agent's behaviour on long tasks.",
 ];
