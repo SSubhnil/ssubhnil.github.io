@@ -93,7 +93,7 @@ export const sections: Section[] = [
         title: 'A world model that adapts at deployment time',
         meta: 'PhD thesis and blog post, December 2026',
         summary:
-          'TrajD is a world model, trained on simulation video, that generalises zero-shot to out-of-distribution (OOD) conditions when the dynamics or the task of its environment change. On five benchmarks I built, TrajD gets the highest overall return of the agents that aren\'t told what changed, and on the Walker with a task change TrajD scores more than 200 points above DALI (NeurIPS 2025), on a 0 to 1000 scale.',
+          'TrajD is a world model, trained on simulation video, that generalises zero-shot to out-of-distribution (OOD) conditions when the dynamics or the task of its environment change. On five benchmarks I built, TrajD outperforms previous methods, and on the Walker with a task change TrajD scores more than 200 points above DALI (NeurIPS 2025), on a 0 to 1000 scale.',
         links: [{ label: 'Blog post', url: '/blog/world-models-distribution-shift/' }],
         featured: true,
       },
