@@ -1,0 +1,2521 @@
+bench,method,seed,setting,n_episodes_per_setting,mean_return
+W2F,TrajD,1,"out to hard values and back, smooth",100,599.63
+W2F,TrajD,2,"out to hard values and back, smooth",100,650.95
+W2F,TrajD,3,"out to hard values and back, smooth",100,654.58
+W2F,TrajD,4,"out to hard values and back, smooth",100,610.14
+W2F,TrajD,5,"out to hard values and back, smooth",100,594.49
+W2F,DALI-D-χ,1,"out to hard values and back, smooth",100,532.6
+W2F,DALI-D-χ,2,"out to hard values and back, smooth",100,506.51
+W2F,DALI-D-χ,3,"out to hard values and back, smooth",100,353.16
+W2F,DALI-D-χ,4,"out to hard values and back, smooth",100,602.58
+W2F,DALI-D-χ,5,"out to hard values and back, smooth",100,633.42
+W2F,DALI-S,1,"out to hard values and back, smooth",100,548.8
+W2F,DALI-S,2,"out to hard values and back, smooth",100,561.5
+W2F,DALI-S,3,"out to hard values and back, smooth",100,604.47
+W2F,DALI-S,4,"out to hard values and back, smooth",100,525.69
+W2F,DALI-S,5,"out to hard values and back, smooth",100,556.35
+W2F,DRAMA-HC,1,"out to hard values and back, smooth",100,459.95
+W2F,DRAMA-HC,2,"out to hard values and back, smooth",100,608.91
+W2F,DRAMA-HC,3,"out to hard values and back, smooth",100,553.68
+W2F,DRAMA-HC,4,"out to hard values and back, smooth",100,532.42
+W2F,DRAMA-HC,5,"out to hard values and back, smooth",100,392.36
+W2F,DRAMA,1,"out to hard values and back, smooth",100,468.24
+W2F,DRAMA,2,"out to hard values and back, smooth",100,442.83
+W2F,DRAMA,3,"out to hard values and back, smooth",100,421.13
+W2F,DRAMA,4,"out to hard values and back, smooth",100,477.72
+W2F,DRAMA,5,"out to hard values and back, smooth",100,439.38
+W2F,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, smooth",100,466.47
+W2F,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, smooth",100,430.32
+W2F,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, smooth",100,492.96
+W2F,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, smooth",100,466.68
+W2F,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, smooth",100,424.79
+W3F,TrajD,1,"out to hard values and back, smooth",100,683.98
+W3F,TrajD,2,"out to hard values and back, smooth",100,610.2
+W3F,TrajD,3,"out to hard values and back, smooth",100,693.86
+W3F,TrajD,4,"out to hard values and back, smooth",100,656.6
+W3F,TrajD,5,"out to hard values and back, smooth",100,667.86
+W3F,DALI-D-χ,1,"out to hard values and back, smooth",100,581.71
+W3F,DALI-D-χ,2,"out to hard values and back, smooth",100,699.49
+W3F,DALI-D-χ,3,"out to hard values and back, smooth",100,589.29
+W3F,DALI-D-χ,4,"out to hard values and back, smooth",100,488.66
+W3F,DALI-D-χ,5,"out to hard values and back, smooth",100,624.93
+W3F,DALI-S,1,"out to hard values and back, smooth",100,689.24
+W3F,DALI-S,2,"out to hard values and back, smooth",100,673.63
+W3F,DALI-S,3,"out to hard values and back, smooth",100,397.3
+W3F,DALI-S,4,"out to hard values and back, smooth",100,521.56
+W3F,DALI-S,5,"out to hard values and back, smooth",100,563.42
+W3F,DRAMA-HC,1,"out to hard values and back, smooth",100,686.73
+W3F,DRAMA-HC,2,"out to hard values and back, smooth",100,529.57
+W3F,DRAMA-HC,3,"out to hard values and back, smooth",100,571.34
+W3F,DRAMA-HC,4,"out to hard values and back, smooth",100,588.4
+W3F,DRAMA-HC,5,"out to hard values and back, smooth",100,489.45
+W3F,DRAMA,1,"out to hard values and back, smooth",100,489.74
+W3F,DRAMA,2,"out to hard values and back, smooth",100,406.98
+W3F,DRAMA,3,"out to hard values and back, smooth",100,506.28
+W3F,DRAMA,4,"out to hard values and back, smooth",100,559.49
+W3F,DRAMA,5,"out to hard values and back, smooth",100,513.24
+W3F,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, smooth",100,493.91
+W3F,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, smooth",100,466.84
+W3F,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, smooth",100,507.79
+W3F,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, smooth",100,465.13
+W3F,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, smooth",100,426.08
+Q2F,TrajD,1,"out to hard values and back, smooth",100,465.23
+Q2F,TrajD,2,"out to hard values and back, smooth",100,444.04
+Q2F,TrajD,3,"out to hard values and back, smooth",100,570.13
+Q2F,TrajD,4,"out to hard values and back, smooth",100,508.34
+Q2F,TrajD,5,"out to hard values and back, smooth",100,414.07
+Q2F,DALI-D-χ,1,"out to hard values and back, smooth",100,601.35
+Q2F,DALI-D-χ,2,"out to hard values and back, smooth",100,555.22
+Q2F,DALI-D-χ,3,"out to hard values and back, smooth",100,464.79
+Q2F,DALI-D-χ,4,"out to hard values and back, smooth",100,359.23
+Q2F,DALI-D-χ,5,"out to hard values and back, smooth",100,533.8
+Q2F,DALI-S,1,"out to hard values and back, smooth",100,516.18
+Q2F,DALI-S,2,"out to hard values and back, smooth",100,659.28
+Q2F,DALI-S,3,"out to hard values and back, smooth",100,362.33
+Q2F,DALI-S,4,"out to hard values and back, smooth",100,651.28
+Q2F,DALI-S,5,"out to hard values and back, smooth",100,539.53
+Q2F,DRAMA-HC,1,"out to hard values and back, smooth",100,282.74
+Q2F,DRAMA-HC,2,"out to hard values and back, smooth",100,230.77
+Q2F,DRAMA-HC,3,"out to hard values and back, smooth",100,232.21
+Q2F,DRAMA-HC,4,"out to hard values and back, smooth",100,256.85
+Q2F,DRAMA-HC,5,"out to hard values and back, smooth",100,220.25
+Q2F,DRAMA,1,"out to hard values and back, smooth",100,116.86
+Q2F,DRAMA,2,"out to hard values and back, smooth",100,152.98
+Q2F,DRAMA,3,"out to hard values and back, smooth",100,154.33
+Q2F,DRAMA,4,"out to hard values and back, smooth",100,181.98
+Q2F,DRAMA,5,"out to hard values and back, smooth",100,142.84
+Q2F,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, smooth",100,321.09
+Q2F,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, smooth",100,512.37
+Q2F,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, smooth",100,436.64
+Q2F,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, smooth",100,442.98
+Q2F,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, smooth",100,486.57
+WMix,TrajD,1,"out to hard values and back, smooth",100,265.87
+WMix,TrajD,2,"out to hard values and back, smooth",100,338.52
+WMix,TrajD,3,"out to hard values and back, smooth",100,343.97
+WMix,TrajD,4,"out to hard values and back, smooth",100,305.29
+WMix,TrajD,5,"out to hard values and back, smooth",100,322.35
+WMix,DALI-D-χ,1,"out to hard values and back, smooth",100,101.17
+WMix,DALI-D-χ,2,"out to hard values and back, smooth",100,143.59
+WMix,DALI-D-χ,3,"out to hard values and back, smooth",100,98.57
+WMix,DALI-D-χ,4,"out to hard values and back, smooth",100,115.37
+WMix,DALI-D-χ,5,"out to hard values and back, smooth",100,105.14
+WMix,DALI-S,1,"out to hard values and back, smooth",100,169.83
+WMix,DALI-S,2,"out to hard values and back, smooth",100,81.52
+WMix,DALI-S,3,"out to hard values and back, smooth",100,110.19
+WMix,DALI-S,4,"out to hard values and back, smooth",100,118.88
+WMix,DALI-S,5,"out to hard values and back, smooth",100,113.25
+WMix,DRAMA-HC,1,"out to hard values and back, smooth",100,103.91
+WMix,DRAMA-HC,2,"out to hard values and back, smooth",100,134.13
+WMix,DRAMA-HC,3,"out to hard values and back, smooth",100,124.88
+WMix,DRAMA-HC,4,"out to hard values and back, smooth",100,136.68
+WMix,DRAMA-HC,5,"out to hard values and back, smooth",100,121.65
+WMix,DRAMA,1,"out to hard values and back, smooth",100,135.75
+WMix,DRAMA,2,"out to hard values and back, smooth",100,127.84
+WMix,DRAMA,3,"out to hard values and back, smooth",100,127.37
+WMix,DRAMA,4,"out to hard values and back, smooth",100,143.74
+WMix,DRAMA,5,"out to hard values and back, smooth",100,144.76
+WMix,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, smooth",100,351.28
+WMix,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, smooth",100,305.16
+WMix,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, smooth",100,274.37
+WMix,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, smooth",100,288.89
+WMix,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, smooth",100,273.07
+QMix,TrajD,1,"out to hard values and back, smooth",100,490.05
+QMix,TrajD,2,"out to hard values and back, smooth",100,568.61
+QMix,TrajD,3,"out to hard values and back, smooth",100,488.24
+QMix,TrajD,4,"out to hard values and back, smooth",100,396.75
+QMix,TrajD,5,"out to hard values and back, smooth",100,511.12
+QMix,DALI-D-χ,1,"out to hard values and back, smooth",100,408.59
+QMix,DALI-D-χ,2,"out to hard values and back, smooth",100,444.3
+QMix,DALI-D-χ,3,"out to hard values and back, smooth",100,452.95
+QMix,DALI-D-χ,4,"out to hard values and back, smooth",100,463.17
+QMix,DALI-D-χ,5,"out to hard values and back, smooth",100,438.73
+QMix,DALI-S,1,"out to hard values and back, smooth",100,442.82
+QMix,DALI-S,2,"out to hard values and back, smooth",100,441.09
+QMix,DALI-S,3,"out to hard values and back, smooth",100,452.46
+QMix,DALI-S,4,"out to hard values and back, smooth",100,463.69
+QMix,DALI-S,5,"out to hard values and back, smooth",100,429.02
+QMix,DRAMA-HC,1,"out to hard values and back, smooth",100,330.2
+QMix,DRAMA-HC,2,"out to hard values and back, smooth",100,335.8
+QMix,DRAMA-HC,3,"out to hard values and back, smooth",100,233.15
+QMix,DRAMA-HC,4,"out to hard values and back, smooth",100,386.66
+QMix,DRAMA-HC,5,"out to hard values and back, smooth",100,373.84
+QMix,DRAMA,1,"out to hard values and back, smooth",100,107.5
+QMix,DRAMA,2,"out to hard values and back, smooth",100,142.34
+QMix,DRAMA,3,"out to hard values and back, smooth",100,193.18
+QMix,DRAMA,4,"out to hard values and back, smooth",100,128.74
+QMix,DRAMA,5,"out to hard values and back, smooth",100,120.52
+QMix,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, smooth",100,506.83
+QMix,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, smooth",100,611.78
+QMix,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, smooth",100,545.84
+QMix,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, smooth",100,646.43
+QMix,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, smooth",100,569.27
+W2F,TrajD,1,"out to hard values and back, in steps",100,560.46
+W2F,TrajD,2,"out to hard values and back, in steps",100,595.45
+W2F,TrajD,3,"out to hard values and back, in steps",100,605.37
+W2F,TrajD,4,"out to hard values and back, in steps",100,575.39
+W2F,TrajD,5,"out to hard values and back, in steps",100,560.83
+W2F,DALI-D-χ,1,"out to hard values and back, in steps",100,484.42
+W2F,DALI-D-χ,2,"out to hard values and back, in steps",100,461.89
+W2F,DALI-D-χ,3,"out to hard values and back, in steps",100,321.93
+W2F,DALI-D-χ,4,"out to hard values and back, in steps",100,557.23
+W2F,DALI-D-χ,5,"out to hard values and back, in steps",100,617.2
+W2F,DALI-S,1,"out to hard values and back, in steps",100,526.01
+W2F,DALI-S,2,"out to hard values and back, in steps",100,525.23
+W2F,DALI-S,3,"out to hard values and back, in steps",100,573.05
+W2F,DALI-S,4,"out to hard values and back, in steps",100,470.5
+W2F,DALI-S,5,"out to hard values and back, in steps",100,529.08
+W2F,DRAMA-HC,1,"out to hard values and back, in steps",100,428.26
+W2F,DRAMA-HC,2,"out to hard values and back, in steps",100,557.77
+W2F,DRAMA-HC,3,"out to hard values and back, in steps",100,498.92
+W2F,DRAMA-HC,4,"out to hard values and back, in steps",100,497.96
+W2F,DRAMA-HC,5,"out to hard values and back, in steps",100,374.27
+W2F,DRAMA,1,"out to hard values and back, in steps",100,440.19
+W2F,DRAMA,2,"out to hard values and back, in steps",100,399.86
+W2F,DRAMA,3,"out to hard values and back, in steps",100,392.51
+W2F,DRAMA,4,"out to hard values and back, in steps",100,428.58
+W2F,DRAMA,5,"out to hard values and back, in steps",100,416.21
+W2F,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, in steps",100,470.72
+W2F,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, in steps",100,420.91
+W2F,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, in steps",100,455.48
+W2F,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, in steps",100,469.24
+W2F,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, in steps",100,455.09
+W3F,TrajD,1,"out to hard values and back, in steps",100,632.04
+W3F,TrajD,2,"out to hard values and back, in steps",100,577.8
+W3F,TrajD,3,"out to hard values and back, in steps",100,637.52
+W3F,TrajD,4,"out to hard values and back, in steps",100,598.91
+W3F,TrajD,5,"out to hard values and back, in steps",100,636.24
+W3F,DALI-D-χ,1,"out to hard values and back, in steps",100,494.37
+W3F,DALI-D-χ,2,"out to hard values and back, in steps",100,638.55
+W3F,DALI-D-χ,3,"out to hard values and back, in steps",100,563.32
+W3F,DALI-D-χ,4,"out to hard values and back, in steps",100,452.08
+W3F,DALI-D-χ,5,"out to hard values and back, in steps",100,583.22
+W3F,DALI-S,1,"out to hard values and back, in steps",100,635.32
+W3F,DALI-S,2,"out to hard values and back, in steps",100,605.33
+W3F,DALI-S,3,"out to hard values and back, in steps",100,360.37
+W3F,DALI-S,4,"out to hard values and back, in steps",100,481.22
+W3F,DALI-S,5,"out to hard values and back, in steps",100,526.1
+W3F,DRAMA-HC,1,"out to hard values and back, in steps",100,632.3
+W3F,DRAMA-HC,2,"out to hard values and back, in steps",100,472.29
+W3F,DRAMA-HC,3,"out to hard values and back, in steps",100,509.44
+W3F,DRAMA-HC,4,"out to hard values and back, in steps",100,530.02
+W3F,DRAMA-HC,5,"out to hard values and back, in steps",100,448.64
+W3F,DRAMA,1,"out to hard values and back, in steps",100,452.94
+W3F,DRAMA,2,"out to hard values and back, in steps",100,369.96
+W3F,DRAMA,3,"out to hard values and back, in steps",100,438.92
+W3F,DRAMA,4,"out to hard values and back, in steps",100,529.49
+W3F,DRAMA,5,"out to hard values and back, in steps",100,477.57
+W3F,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, in steps",100,477.94
+W3F,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, in steps",100,440.73
+W3F,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, in steps",100,470.65
+W3F,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, in steps",100,462.39
+W3F,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, in steps",100,414.44
+Q2F,TrajD,1,"out to hard values and back, in steps",100,466.6
+Q2F,TrajD,2,"out to hard values and back, in steps",100,460.32
+Q2F,TrajD,3,"out to hard values and back, in steps",100,560.41
+Q2F,TrajD,4,"out to hard values and back, in steps",100,532.72
+Q2F,TrajD,5,"out to hard values and back, in steps",100,487.3
+Q2F,DALI-D-χ,1,"out to hard values and back, in steps",100,610.75
+Q2F,DALI-D-χ,2,"out to hard values and back, in steps",100,563.17
+Q2F,DALI-D-χ,3,"out to hard values and back, in steps",100,504.38
+Q2F,DALI-D-χ,4,"out to hard values and back, in steps",100,365.72
+Q2F,DALI-D-χ,5,"out to hard values and back, in steps",100,552.57
+Q2F,DALI-S,1,"out to hard values and back, in steps",100,526.61
+Q2F,DALI-S,2,"out to hard values and back, in steps",100,620.49
+Q2F,DALI-S,3,"out to hard values and back, in steps",100,349.13
+Q2F,DALI-S,4,"out to hard values and back, in steps",100,662.75
+Q2F,DALI-S,5,"out to hard values and back, in steps",100,563.23
+Q2F,DRAMA-HC,1,"out to hard values and back, in steps",100,313.27
+Q2F,DRAMA-HC,2,"out to hard values and back, in steps",100,325.31
+Q2F,DRAMA-HC,3,"out to hard values and back, in steps",100,420.62
+Q2F,DRAMA-HC,4,"out to hard values and back, in steps",100,337.74
+Q2F,DRAMA-HC,5,"out to hard values and back, in steps",100,378.45
+Q2F,DRAMA,1,"out to hard values and back, in steps",100,127.69
+Q2F,DRAMA,2,"out to hard values and back, in steps",100,153.37
+Q2F,DRAMA,3,"out to hard values and back, in steps",100,152.6
+Q2F,DRAMA,4,"out to hard values and back, in steps",100,251.5
+Q2F,DRAMA,5,"out to hard values and back, in steps",100,150.98
+Q2F,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, in steps",100,334.85
+Q2F,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, in steps",100,533.9
+Q2F,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, in steps",100,441.45
+Q2F,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, in steps",100,431.77
+Q2F,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, in steps",100,522.76
+WMix,TrajD,1,"out to hard values and back, in steps",100,273.36
+WMix,TrajD,2,"out to hard values and back, in steps",100,328.35
+WMix,TrajD,3,"out to hard values and back, in steps",100,327.32
+WMix,TrajD,4,"out to hard values and back, in steps",100,282.66
+WMix,TrajD,5,"out to hard values and back, in steps",100,314.24
+WMix,DALI-D-χ,1,"out to hard values and back, in steps",100,121.95
+WMix,DALI-D-χ,2,"out to hard values and back, in steps",100,141.42
+WMix,DALI-D-χ,3,"out to hard values and back, in steps",100,114.17
+WMix,DALI-D-χ,4,"out to hard values and back, in steps",100,129.62
+WMix,DALI-D-χ,5,"out to hard values and back, in steps",100,119.77
+WMix,DALI-S,1,"out to hard values and back, in steps",100,174.27
+WMix,DALI-S,2,"out to hard values and back, in steps",100,101.87
+WMix,DALI-S,3,"out to hard values and back, in steps",100,128.87
+WMix,DALI-S,4,"out to hard values and back, in steps",100,127.57
+WMix,DALI-S,5,"out to hard values and back, in steps",100,133.02
+WMix,DRAMA-HC,1,"out to hard values and back, in steps",100,116.98
+WMix,DRAMA-HC,2,"out to hard values and back, in steps",100,136.09
+WMix,DRAMA-HC,3,"out to hard values and back, in steps",100,127.68
+WMix,DRAMA-HC,4,"out to hard values and back, in steps",100,143.4
+WMix,DRAMA-HC,5,"out to hard values and back, in steps",100,128.63
+WMix,DRAMA,1,"out to hard values and back, in steps",100,137.08
+WMix,DRAMA,2,"out to hard values and back, in steps",100,135.06
+WMix,DRAMA,3,"out to hard values and back, in steps",100,127.59
+WMix,DRAMA,4,"out to hard values and back, in steps",100,151.88
+WMix,DRAMA,5,"out to hard values and back, in steps",100,141.48
+WMix,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, in steps",100,340.59
+WMix,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, in steps",100,321.77
+WMix,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, in steps",100,290.0
+WMix,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, in steps",100,291.25
+WMix,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, in steps",100,288.95
+QMix,TrajD,1,"out to hard values and back, in steps",100,478.68
+QMix,TrajD,2,"out to hard values and back, in steps",100,554.95
+QMix,TrajD,3,"out to hard values and back, in steps",100,487.16
+QMix,TrajD,4,"out to hard values and back, in steps",100,406.53
+QMix,TrajD,5,"out to hard values and back, in steps",100,454.4
+QMix,DALI-D-χ,1,"out to hard values and back, in steps",100,437.76
+QMix,DALI-D-χ,2,"out to hard values and back, in steps",100,431.89
+QMix,DALI-D-χ,3,"out to hard values and back, in steps",100,430.43
+QMix,DALI-D-χ,4,"out to hard values and back, in steps",100,463.42
+QMix,DALI-D-χ,5,"out to hard values and back, in steps",100,438.88
+QMix,DALI-S,1,"out to hard values and back, in steps",100,454.11
+QMix,DALI-S,2,"out to hard values and back, in steps",100,424.5
+QMix,DALI-S,3,"out to hard values and back, in steps",100,442.5
+QMix,DALI-S,4,"out to hard values and back, in steps",100,465.45
+QMix,DALI-S,5,"out to hard values and back, in steps",100,434.02
+QMix,DRAMA-HC,1,"out to hard values and back, in steps",100,316.64
+QMix,DRAMA-HC,2,"out to hard values and back, in steps",100,339.63
+QMix,DRAMA-HC,3,"out to hard values and back, in steps",100,265.1
+QMix,DRAMA-HC,4,"out to hard values and back, in steps",100,391.11
+QMix,DRAMA-HC,5,"out to hard values and back, in steps",100,372.29
+QMix,DRAMA,1,"out to hard values and back, in steps",100,112.72
+QMix,DRAMA,2,"out to hard values and back, in steps",100,141.65
+QMix,DRAMA,3,"out to hard values and back, in steps",100,200.84
+QMix,DRAMA,4,"out to hard values and back, in steps",100,126.72
+QMix,DRAMA,5,"out to hard values and back, in steps",100,129.73
+QMix,"cRSSM-D (oracle, given the context)",1,"out to hard values and back, in steps",100,468.35
+QMix,"cRSSM-D (oracle, given the context)",2,"out to hard values and back, in steps",100,570.23
+QMix,"cRSSM-D (oracle, given the context)",3,"out to hard values and back, in steps",100,545.03
+QMix,"cRSSM-D (oracle, given the context)",4,"out to hard values and back, in steps",100,632.55
+QMix,"cRSSM-D (oracle, given the context)",5,"out to hard values and back, in steps",100,515.98
+W2F,TrajD,1,"inside the training range, smooth",100,725.31
+W2F,TrajD,2,"inside the training range, smooth",100,750.38
+W2F,TrajD,3,"inside the training range, smooth",100,865.67
+W2F,TrajD,4,"inside the training range, smooth",100,718.86
+W2F,TrajD,5,"inside the training range, smooth",100,793.66
+W2F,DALI-D-χ,1,"inside the training range, smooth",100,690.43
+W2F,DALI-D-χ,2,"inside the training range, smooth",100,732.5
+W2F,DALI-D-χ,3,"inside the training range, smooth",100,783.61
+W2F,DALI-D-χ,4,"inside the training range, smooth",100,817.24
+W2F,DALI-D-χ,5,"inside the training range, smooth",100,890.08
+W2F,DALI-S,1,"inside the training range, smooth",100,783.53
+W2F,DALI-S,2,"inside the training range, smooth",100,865.24
+W2F,DALI-S,3,"inside the training range, smooth",100,898.59
+W2F,DALI-S,4,"inside the training range, smooth",100,695.13
+W2F,DALI-S,5,"inside the training range, smooth",100,819.89
+W2F,DRAMA-HC,1,"inside the training range, smooth",100,551.05
+W2F,DRAMA-HC,2,"inside the training range, smooth",100,759.46
+W2F,DRAMA-HC,3,"inside the training range, smooth",100,645.87
+W2F,DRAMA-HC,4,"inside the training range, smooth",100,664.92
+W2F,DRAMA-HC,5,"inside the training range, smooth",100,494.31
+W2F,DRAMA,1,"inside the training range, smooth",100,601.33
+W2F,DRAMA,2,"inside the training range, smooth",100,567.9
+W2F,DRAMA,3,"inside the training range, smooth",100,554.78
+W2F,DRAMA,4,"inside the training range, smooth",100,542.73
+W2F,DRAMA,5,"inside the training range, smooth",100,534.09
+W2F,"cRSSM-D (oracle, given the context)",1,"inside the training range, smooth",100,944.98
+W2F,"cRSSM-D (oracle, given the context)",2,"inside the training range, smooth",100,942.89
+W2F,"cRSSM-D (oracle, given the context)",3,"inside the training range, smooth",100,914.84
+W2F,"cRSSM-D (oracle, given the context)",4,"inside the training range, smooth",100,922.9
+W2F,"cRSSM-D (oracle, given the context)",5,"inside the training range, smooth",100,855.57
+W3F,TrajD,1,"inside the training range, smooth",100,751.5
+W3F,TrajD,2,"inside the training range, smooth",100,719.04
+W3F,TrajD,3,"inside the training range, smooth",100,644.03
+W3F,TrajD,4,"inside the training range, smooth",100,615.2
+W3F,TrajD,5,"inside the training range, smooth",100,722.86
+W3F,DALI-D-χ,1,"inside the training range, smooth",100,683.03
+W3F,DALI-D-χ,2,"inside the training range, smooth",100,789.7
+W3F,DALI-D-χ,3,"inside the training range, smooth",100,748.52
+W3F,DALI-D-χ,4,"inside the training range, smooth",100,681.64
+W3F,DALI-D-χ,5,"inside the training range, smooth",100,851.8
+W3F,DALI-S,1,"inside the training range, smooth",100,584.93
+W3F,DALI-S,2,"inside the training range, smooth",100,765.5
+W3F,DALI-S,3,"inside the training range, smooth",100,557.64
+W3F,DALI-S,4,"inside the training range, smooth",100,684.26
+W3F,DALI-S,5,"inside the training range, smooth",100,774.2
+W3F,DRAMA-HC,1,"inside the training range, smooth",100,518.32
+W3F,DRAMA-HC,2,"inside the training range, smooth",100,431.64
+W3F,DRAMA-HC,3,"inside the training range, smooth",100,608.87
+W3F,DRAMA-HC,4,"inside the training range, smooth",100,554.5
+W3F,DRAMA-HC,5,"inside the training range, smooth",100,445.02
+W3F,DRAMA,1,"inside the training range, smooth",100,373.58
+W3F,DRAMA,2,"inside the training range, smooth",100,369.75
+W3F,DRAMA,3,"inside the training range, smooth",100,435.81
+W3F,DRAMA,4,"inside the training range, smooth",100,530.54
+W3F,DRAMA,5,"inside the training range, smooth",100,464.5
+W3F,"cRSSM-D (oracle, given the context)",1,"inside the training range, smooth",100,939.8
+W3F,"cRSSM-D (oracle, given the context)",2,"inside the training range, smooth",100,920.04
+W3F,"cRSSM-D (oracle, given the context)",3,"inside the training range, smooth",100,922.35
+W3F,"cRSSM-D (oracle, given the context)",4,"inside the training range, smooth",100,919.46
+W3F,"cRSSM-D (oracle, given the context)",5,"inside the training range, smooth",100,912.53
+Q2F,TrajD,1,"inside the training range, smooth",100,789.38
+Q2F,TrajD,2,"inside the training range, smooth",100,766.02
+Q2F,TrajD,3,"inside the training range, smooth",100,739.82
+Q2F,TrajD,4,"inside the training range, smooth",100,744.83
+Q2F,TrajD,5,"inside the training range, smooth",100,685.5
+Q2F,DALI-D-χ,1,"inside the training range, smooth",100,776.88
+Q2F,DALI-D-χ,2,"inside the training range, smooth",100,751.66
+Q2F,DALI-D-χ,3,"inside the training range, smooth",100,706.93
+Q2F,DALI-D-χ,4,"inside the training range, smooth",100,613.79
+Q2F,DALI-D-χ,5,"inside the training range, smooth",100,764.53
+Q2F,DALI-S,1,"inside the training range, smooth",100,669.88
+Q2F,DALI-S,2,"inside the training range, smooth",100,741.3
+Q2F,DALI-S,3,"inside the training range, smooth",100,630.94
+Q2F,DALI-S,4,"inside the training range, smooth",100,791.54
+Q2F,DALI-S,5,"inside the training range, smooth",100,783.97
+Q2F,DRAMA-HC,1,"inside the training range, smooth",100,764.94
+Q2F,DRAMA-HC,2,"inside the training range, smooth",100,596.57
+Q2F,DRAMA-HC,3,"inside the training range, smooth",100,734.87
+Q2F,DRAMA-HC,4,"inside the training range, smooth",100,715.94
+Q2F,DRAMA-HC,5,"inside the training range, smooth",100,684.72
+Q2F,DRAMA,1,"inside the training range, smooth",100,233.12
+Q2F,DRAMA,2,"inside the training range, smooth",100,253.53
+Q2F,DRAMA,3,"inside the training range, smooth",100,149.4
+Q2F,DRAMA,4,"inside the training range, smooth",100,389.33
+Q2F,DRAMA,5,"inside the training range, smooth",100,181.63
+Q2F,"cRSSM-D (oracle, given the context)",1,"inside the training range, smooth",100,659.18
+Q2F,"cRSSM-D (oracle, given the context)",2,"inside the training range, smooth",100,737.51
+Q2F,"cRSSM-D (oracle, given the context)",3,"inside the training range, smooth",100,677.73
+Q2F,"cRSSM-D (oracle, given the context)",4,"inside the training range, smooth",100,732.83
+Q2F,"cRSSM-D (oracle, given the context)",5,"inside the training range, smooth",100,702.8
+WMix,TrajD,1,"inside the training range, smooth",100,758.11
+WMix,TrajD,2,"inside the training range, smooth",100,856.48
+WMix,TrajD,3,"inside the training range, smooth",100,828.39
+WMix,TrajD,4,"inside the training range, smooth",100,785.55
+WMix,TrajD,5,"inside the training range, smooth",100,785.22
+WMix,DALI-D-χ,1,"inside the training range, smooth",100,439.36
+WMix,DALI-D-χ,2,"inside the training range, smooth",100,485.9
+WMix,DALI-D-χ,3,"inside the training range, smooth",100,409.85
+WMix,DALI-D-χ,4,"inside the training range, smooth",100,439.95
+WMix,DALI-D-χ,5,"inside the training range, smooth",100,431.12
+WMix,DALI-S,1,"inside the training range, smooth",100,489.22
+WMix,DALI-S,2,"inside the training range, smooth",100,412.68
+WMix,DALI-S,3,"inside the training range, smooth",100,459.38
+WMix,DALI-S,4,"inside the training range, smooth",100,446.14
+WMix,DALI-S,5,"inside the training range, smooth",100,414.21
+WMix,DRAMA-HC,1,"inside the training range, smooth",100,309.76
+WMix,DRAMA-HC,2,"inside the training range, smooth",100,362.68
+WMix,DRAMA-HC,3,"inside the training range, smooth",100,315.66
+WMix,DRAMA-HC,4,"inside the training range, smooth",100,430.94
+WMix,DRAMA-HC,5,"inside the training range, smooth",100,299.71
+WMix,DRAMA,1,"inside the training range, smooth",100,331.37
+WMix,DRAMA,2,"inside the training range, smooth",100,398.03
+WMix,DRAMA,3,"inside the training range, smooth",100,326.51
+WMix,DRAMA,4,"inside the training range, smooth",100,421.14
+WMix,DRAMA,5,"inside the training range, smooth",100,395.23
+WMix,"cRSSM-D (oracle, given the context)",1,"inside the training range, smooth",100,915.17
+WMix,"cRSSM-D (oracle, given the context)",2,"inside the training range, smooth",100,905.67
+WMix,"cRSSM-D (oracle, given the context)",3,"inside the training range, smooth",100,881.87
+WMix,"cRSSM-D (oracle, given the context)",4,"inside the training range, smooth",100,888.28
+WMix,"cRSSM-D (oracle, given the context)",5,"inside the training range, smooth",100,852.92
+QMix,TrajD,1,"inside the training range, smooth",100,523.71
+QMix,TrajD,2,"inside the training range, smooth",100,657.95
+QMix,TrajD,3,"inside the training range, smooth",100,577.02
+QMix,TrajD,4,"inside the training range, smooth",100,446.91
+QMix,TrajD,5,"inside the training range, smooth",100,643.47
+QMix,DALI-D-χ,1,"inside the training range, smooth",100,453.17
+QMix,DALI-D-χ,2,"inside the training range, smooth",100,468.25
+QMix,DALI-D-χ,3,"inside the training range, smooth",100,467.21
+QMix,DALI-D-χ,4,"inside the training range, smooth",100,471.65
+QMix,DALI-D-χ,5,"inside the training range, smooth",100,454.63
+QMix,DALI-S,1,"inside the training range, smooth",100,470.32
+QMix,DALI-S,2,"inside the training range, smooth",100,456.0
+QMix,DALI-S,3,"inside the training range, smooth",100,462.13
+QMix,DALI-S,4,"inside the training range, smooth",100,465.93
+QMix,DALI-S,5,"inside the training range, smooth",100,473.24
+QMix,DRAMA-HC,1,"inside the training range, smooth",100,440.77
+QMix,DRAMA-HC,2,"inside the training range, smooth",100,414.63
+QMix,DRAMA-HC,3,"inside the training range, smooth",100,370.39
+QMix,DRAMA-HC,4,"inside the training range, smooth",100,455.59
+QMix,DRAMA-HC,5,"inside the training range, smooth",100,437.82
+QMix,DRAMA,1,"inside the training range, smooth",100,146.76
+QMix,DRAMA,2,"inside the training range, smooth",100,184.5
+QMix,DRAMA,3,"inside the training range, smooth",100,274.65
+QMix,DRAMA,4,"inside the training range, smooth",100,188.79
+QMix,DRAMA,5,"inside the training range, smooth",100,187.66
+QMix,"cRSSM-D (oracle, given the context)",1,"inside the training range, smooth",100,824.05
+QMix,"cRSSM-D (oracle, given the context)",2,"inside the training range, smooth",100,793.36
+QMix,"cRSSM-D (oracle, given the context)",3,"inside the training range, smooth",100,709.82
+QMix,"cRSSM-D (oracle, given the context)",4,"inside the training range, smooth",100,763.77
+QMix,"cRSSM-D (oracle, given the context)",5,"inside the training range, smooth",100,725.11
+W2F,TrajD,1,"inside the training range, in steps",100,708.26
+W2F,TrajD,2,"inside the training range, in steps",100,747.91
+W2F,TrajD,3,"inside the training range, in steps",100,831.86
+W2F,TrajD,4,"inside the training range, in steps",100,696.9
+W2F,TrajD,5,"inside the training range, in steps",100,775.78
+W2F,DALI-D-χ,1,"inside the training range, in steps",100,681.93
+W2F,DALI-D-χ,2,"inside the training range, in steps",100,715.05
+W2F,DALI-D-χ,3,"inside the training range, in steps",100,745.71
+W2F,DALI-D-χ,4,"inside the training range, in steps",100,803.72
+W2F,DALI-D-χ,5,"inside the training range, in steps",100,868.0
+W2F,DALI-S,1,"inside the training range, in steps",100,768.73
+W2F,DALI-S,2,"inside the training range, in steps",100,817.28
+W2F,DALI-S,3,"inside the training range, in steps",100,894.36
+W2F,DALI-S,4,"inside the training range, in steps",100,698.46
+W2F,DALI-S,5,"inside the training range, in steps",100,814.92
+W2F,DRAMA-HC,1,"inside the training range, in steps",100,533.75
+W2F,DRAMA-HC,2,"inside the training range, in steps",100,729.07
+W2F,DRAMA-HC,3,"inside the training range, in steps",100,628.86
+W2F,DRAMA-HC,4,"inside the training range, in steps",100,632.62
+W2F,DRAMA-HC,5,"inside the training range, in steps",100,477.97
+W2F,DRAMA,1,"inside the training range, in steps",100,562.1
+W2F,DRAMA,2,"inside the training range, in steps",100,556.33
+W2F,DRAMA,3,"inside the training range, in steps",100,530.94
+W2F,DRAMA,4,"inside the training range, in steps",100,516.85
+W2F,DRAMA,5,"inside the training range, in steps",100,511.97
+W2F,"cRSSM-D (oracle, given the context)",1,"inside the training range, in steps",100,946.62
+W2F,"cRSSM-D (oracle, given the context)",2,"inside the training range, in steps",100,939.69
+W2F,"cRSSM-D (oracle, given the context)",3,"inside the training range, in steps",100,911.94
+W2F,"cRSSM-D (oracle, given the context)",4,"inside the training range, in steps",100,915.29
+W2F,"cRSSM-D (oracle, given the context)",5,"inside the training range, in steps",100,860.29
+W3F,TrajD,1,"inside the training range, in steps",100,670.18
+W3F,TrajD,2,"inside the training range, in steps",100,612.46
+W3F,TrajD,3,"inside the training range, in steps",100,595.81
+W3F,TrajD,4,"inside the training range, in steps",100,555.05
+W3F,TrajD,5,"inside the training range, in steps",100,643.52
+W3F,DALI-D-χ,1,"inside the training range, in steps",100,590.99
+W3F,DALI-D-χ,2,"inside the training range, in steps",100,680.04
+W3F,DALI-D-χ,3,"inside the training range, in steps",100,641.84
+W3F,DALI-D-χ,4,"inside the training range, in steps",100,588.34
+W3F,DALI-D-χ,5,"inside the training range, in steps",100,755.41
+W3F,DALI-S,1,"inside the training range, in steps",100,523.7
+W3F,DALI-S,2,"inside the training range, in steps",100,638.85
+W3F,DALI-S,3,"inside the training range, in steps",100,494.64
+W3F,DALI-S,4,"inside the training range, in steps",100,616.45
+W3F,DALI-S,5,"inside the training range, in steps",100,659.53
+W3F,DRAMA-HC,1,"inside the training range, in steps",100,490.23
+W3F,DRAMA-HC,2,"inside the training range, in steps",100,409.94
+W3F,DRAMA-HC,3,"inside the training range, in steps",100,539.51
+W3F,DRAMA-HC,4,"inside the training range, in steps",100,479.61
+W3F,DRAMA-HC,5,"inside the training range, in steps",100,404.92
+W3F,DRAMA,1,"inside the training range, in steps",100,356.02
+W3F,DRAMA,2,"inside the training range, in steps",100,352.74
+W3F,DRAMA,3,"inside the training range, in steps",100,388.22
+W3F,DRAMA,4,"inside the training range, in steps",100,474.49
+W3F,DRAMA,5,"inside the training range, in steps",100,423.02
+W3F,"cRSSM-D (oracle, given the context)",1,"inside the training range, in steps",100,913.59
+W3F,"cRSSM-D (oracle, given the context)",2,"inside the training range, in steps",100,896.78
+W3F,"cRSSM-D (oracle, given the context)",3,"inside the training range, in steps",100,899.26
+W3F,"cRSSM-D (oracle, given the context)",4,"inside the training range, in steps",100,890.45
+W3F,"cRSSM-D (oracle, given the context)",5,"inside the training range, in steps",100,884.94
+Q2F,TrajD,1,"inside the training range, in steps",100,731.09
+Q2F,TrajD,2,"inside the training range, in steps",100,680.93
+Q2F,TrajD,3,"inside the training range, in steps",100,686.84
+Q2F,TrajD,4,"inside the training range, in steps",100,662.6
+Q2F,TrajD,5,"inside the training range, in steps",100,618.32
+Q2F,DALI-D-χ,1,"inside the training range, in steps",100,754.32
+Q2F,DALI-D-χ,2,"inside the training range, in steps",100,717.24
+Q2F,DALI-D-χ,3,"inside the training range, in steps",100,688.29
+Q2F,DALI-D-χ,4,"inside the training range, in steps",100,583.46
+Q2F,DALI-D-χ,5,"inside the training range, in steps",100,716.16
+Q2F,DALI-S,1,"inside the training range, in steps",100,634.37
+Q2F,DALI-S,2,"inside the training range, in steps",100,717.54
+Q2F,DALI-S,3,"inside the training range, in steps",100,559.24
+Q2F,DALI-S,4,"inside the training range, in steps",100,764.1
+Q2F,DALI-S,5,"inside the training range, in steps",100,780.58
+Q2F,DRAMA-HC,1,"inside the training range, in steps",100,666.21
+Q2F,DRAMA-HC,2,"inside the training range, in steps",100,576.41
+Q2F,DRAMA-HC,3,"inside the training range, in steps",100,682.78
+Q2F,DRAMA-HC,4,"inside the training range, in steps",100,604.98
+Q2F,DRAMA-HC,5,"inside the training range, in steps",100,618.8
+Q2F,DRAMA,1,"inside the training range, in steps",100,191.15
+Q2F,DRAMA,2,"inside the training range, in steps",100,245.44
+Q2F,DRAMA,3,"inside the training range, in steps",100,148.19
+Q2F,DRAMA,4,"inside the training range, in steps",100,378.52
+Q2F,DRAMA,5,"inside the training range, in steps",100,192.39
+Q2F,"cRSSM-D (oracle, given the context)",1,"inside the training range, in steps",100,633.31
+Q2F,"cRSSM-D (oracle, given the context)",2,"inside the training range, in steps",100,695.98
+Q2F,"cRSSM-D (oracle, given the context)",3,"inside the training range, in steps",100,679.44
+Q2F,"cRSSM-D (oracle, given the context)",4,"inside the training range, in steps",100,726.24
+Q2F,"cRSSM-D (oracle, given the context)",5,"inside the training range, in steps",100,702.43
+WMix,TrajD,1,"inside the training range, in steps",100,732.44
+WMix,TrajD,2,"inside the training range, in steps",100,847.18
+WMix,TrajD,3,"inside the training range, in steps",100,821.82
+WMix,TrajD,4,"inside the training range, in steps",100,764.49
+WMix,TrajD,5,"inside the training range, in steps",100,772.64
+WMix,DALI-D-χ,1,"inside the training range, in steps",100,437.26
+WMix,DALI-D-χ,2,"inside the training range, in steps",100,464.05
+WMix,DALI-D-χ,3,"inside the training range, in steps",100,387.37
+WMix,DALI-D-χ,4,"inside the training range, in steps",100,416.97
+WMix,DALI-D-χ,5,"inside the training range, in steps",100,414.04
+WMix,DALI-S,1,"inside the training range, in steps",100,468.88
+WMix,DALI-S,2,"inside the training range, in steps",100,397.66
+WMix,DALI-S,3,"inside the training range, in steps",100,435.7
+WMix,DALI-S,4,"inside the training range, in steps",100,420.27
+WMix,DALI-S,5,"inside the training range, in steps",100,405.13
+WMix,DRAMA-HC,1,"inside the training range, in steps",100,320.76
+WMix,DRAMA-HC,2,"inside the training range, in steps",100,343.61
+WMix,DRAMA-HC,3,"inside the training range, in steps",100,299.67
+WMix,DRAMA-HC,4,"inside the training range, in steps",100,419.93
+WMix,DRAMA-HC,5,"inside the training range, in steps",100,274.97
+WMix,DRAMA,1,"inside the training range, in steps",100,299.36
+WMix,DRAMA,2,"inside the training range, in steps",100,369.78
+WMix,DRAMA,3,"inside the training range, in steps",100,311.22
+WMix,DRAMA,4,"inside the training range, in steps",100,395.04
+WMix,DRAMA,5,"inside the training range, in steps",100,372.69
+WMix,"cRSSM-D (oracle, given the context)",1,"inside the training range, in steps",100,908.61
+WMix,"cRSSM-D (oracle, given the context)",2,"inside the training range, in steps",100,898.48
+WMix,"cRSSM-D (oracle, given the context)",3,"inside the training range, in steps",100,872.37
+WMix,"cRSSM-D (oracle, given the context)",4,"inside the training range, in steps",100,882.99
+WMix,"cRSSM-D (oracle, given the context)",5,"inside the training range, in steps",100,824.42
+QMix,TrajD,1,"inside the training range, in steps",100,537.38
+QMix,TrajD,2,"inside the training range, in steps",100,646.34
+QMix,TrajD,3,"inside the training range, in steps",100,536.11
+QMix,TrajD,4,"inside the training range, in steps",100,445.83
+QMix,TrajD,5,"inside the training range, in steps",100,620.48
+QMix,DALI-D-χ,1,"inside the training range, in steps",100,451.33
+QMix,DALI-D-χ,2,"inside the training range, in steps",100,458.53
+QMix,DALI-D-χ,3,"inside the training range, in steps",100,459.99
+QMix,DALI-D-χ,4,"inside the training range, in steps",100,464.24
+QMix,DALI-D-χ,5,"inside the training range, in steps",100,460.76
+QMix,DALI-S,1,"inside the training range, in steps",100,464.28
+QMix,DALI-S,2,"inside the training range, in steps",100,461.68
+QMix,DALI-S,3,"inside the training range, in steps",100,460.09
+QMix,DALI-S,4,"inside the training range, in steps",100,458.87
+QMix,DALI-S,5,"inside the training range, in steps",100,473.57
+QMix,DRAMA-HC,1,"inside the training range, in steps",100,427.72
+QMix,DRAMA-HC,2,"inside the training range, in steps",100,425.79
+QMix,DRAMA-HC,3,"inside the training range, in steps",100,333.76
+QMix,DRAMA-HC,4,"inside the training range, in steps",100,449.16
+QMix,DRAMA-HC,5,"inside the training range, in steps",100,444.72
+QMix,DRAMA,1,"inside the training range, in steps",100,151.17
+QMix,DRAMA,2,"inside the training range, in steps",100,188.74
+QMix,DRAMA,3,"inside the training range, in steps",100,266.64
+QMix,DRAMA,4,"inside the training range, in steps",100,194.01
+QMix,DRAMA,5,"inside the training range, in steps",100,186.9
+QMix,"cRSSM-D (oracle, given the context)",1,"inside the training range, in steps",100,826.65
+QMix,"cRSSM-D (oracle, given the context)",2,"inside the training range, in steps",100,789.12
+QMix,"cRSSM-D (oracle, given the context)",3,"inside the training range, in steps",100,695.75
+QMix,"cRSSM-D (oracle, given the context)",4,"inside the training range, in steps",100,749.91
+QMix,"cRSSM-D (oracle, given the context)",5,"inside the training range, in steps",100,723.86
+W2F,TrajD,1,ramp over 1 decision,100,828.87
+W2F,TrajD,2,ramp over 1 decision,100,868.61
+W2F,TrajD,3,ramp over 1 decision,100,844.52
+W2F,TrajD,4,ramp over 1 decision,100,779.56
+W2F,TrajD,5,ramp over 1 decision,100,804.17
+W2F,DALI-D-χ,1,ramp over 1 decision,100,754.93
+W2F,DALI-D-χ,2,ramp over 1 decision,100,734.11
+W2F,DALI-D-χ,3,ramp over 1 decision,100,674.54
+W2F,DALI-D-χ,4,ramp over 1 decision,100,813.19
+W2F,DALI-D-χ,5,ramp over 1 decision,100,834.41
+W2F,DALI-S,1,ramp over 1 decision,100,779.95
+W2F,DALI-S,2,ramp over 1 decision,100,784.78
+W2F,DALI-S,3,ramp over 1 decision,100,855.55
+W2F,DALI-S,4,ramp over 1 decision,100,723.95
+W2F,DALI-S,5,ramp over 1 decision,100,787.13
+W2F,DRAMA-HC,1,ramp over 1 decision,100,625.36
+W2F,DRAMA-HC,2,ramp over 1 decision,100,803.51
+W2F,DRAMA-HC,3,ramp over 1 decision,100,770.07
+W2F,DRAMA-HC,4,ramp over 1 decision,100,766.49
+W2F,DRAMA-HC,5,ramp over 1 decision,100,527.4
+W2F,DRAMA,1,ramp over 1 decision,100,619.5
+W2F,DRAMA,2,ramp over 1 decision,100,663.32
+W2F,DRAMA,3,ramp over 1 decision,100,571.08
+W2F,DRAMA,4,ramp over 1 decision,100,664.47
+W2F,DRAMA,5,ramp over 1 decision,100,597.08
+W2F,"cRSSM-D (oracle, given the context)",1,ramp over 1 decision,100,941.9
+W2F,"cRSSM-D (oracle, given the context)",2,ramp over 1 decision,100,926.11
+W2F,"cRSSM-D (oracle, given the context)",3,ramp over 1 decision,100,902.4
+W2F,"cRSSM-D (oracle, given the context)",4,ramp over 1 decision,100,892.05
+W2F,"cRSSM-D (oracle, given the context)",5,ramp over 1 decision,100,886.06
+W3F,TrajD,1,ramp over 1 decision,100,843.38
+W3F,TrajD,2,ramp over 1 decision,100,794.67
+W3F,TrajD,3,ramp over 1 decision,100,855.23
+W3F,TrajD,4,ramp over 1 decision,100,812.82
+W3F,TrajD,5,ramp over 1 decision,100,834.8
+W3F,DALI-D-χ,1,ramp over 1 decision,100,803.3
+W3F,DALI-D-χ,2,ramp over 1 decision,100,880.97
+W3F,DALI-D-χ,3,ramp over 1 decision,100,793.37
+W3F,DALI-D-χ,4,ramp over 1 decision,100,674.52
+W3F,DALI-D-χ,5,ramp over 1 decision,100,843.06
+W3F,DALI-S,1,ramp over 1 decision,100,818.85
+W3F,DALI-S,2,ramp over 1 decision,100,886.43
+W3F,DALI-S,3,ramp over 1 decision,100,669.72
+W3F,DALI-S,4,ramp over 1 decision,100,759.73
+W3F,DALI-S,5,ramp over 1 decision,100,795.41
+W3F,DRAMA-HC,1,ramp over 1 decision,100,753.08
+W3F,DRAMA-HC,2,ramp over 1 decision,100,665.85
+W3F,DRAMA-HC,3,ramp over 1 decision,100,824.73
+W3F,DRAMA-HC,4,ramp over 1 decision,100,743.2
+W3F,DRAMA-HC,5,ramp over 1 decision,100,622.05
+W3F,DRAMA,1,ramp over 1 decision,100,631.87
+W3F,DRAMA,2,ramp over 1 decision,100,562.29
+W3F,DRAMA,3,ramp over 1 decision,100,676.4
+W3F,DRAMA,4,ramp over 1 decision,100,704.0
+W3F,DRAMA,5,ramp over 1 decision,100,715.22
+W3F,"cRSSM-D (oracle, given the context)",1,ramp over 1 decision,100,914.86
+W3F,"cRSSM-D (oracle, given the context)",2,ramp over 1 decision,100,888.92
+W3F,"cRSSM-D (oracle, given the context)",3,ramp over 1 decision,100,899.29
+W3F,"cRSSM-D (oracle, given the context)",4,ramp over 1 decision,100,898.06
+W3F,"cRSSM-D (oracle, given the context)",5,ramp over 1 decision,100,842.2
+Q2F,TrajD,1,ramp over 1 decision,100,669.28
+Q2F,TrajD,2,ramp over 1 decision,100,510.15
+Q2F,TrajD,3,ramp over 1 decision,100,744.79
+Q2F,TrajD,4,ramp over 1 decision,100,598.17
+Q2F,TrajD,5,ramp over 1 decision,100,570.42
+Q2F,DALI-D-χ,1,ramp over 1 decision,100,730.87
+Q2F,DALI-D-χ,2,ramp over 1 decision,100,682.12
+Q2F,DALI-D-χ,3,ramp over 1 decision,100,597.3
+Q2F,DALI-D-χ,4,ramp over 1 decision,100,518.64
+Q2F,DALI-D-χ,5,ramp over 1 decision,100,656.15
+Q2F,DALI-S,1,ramp over 1 decision,100,662.97
+Q2F,DALI-S,2,ramp over 1 decision,100,720.89
+Q2F,DALI-S,3,ramp over 1 decision,100,496.88
+Q2F,DALI-S,4,ramp over 1 decision,100,771.13
+Q2F,DALI-S,5,ramp over 1 decision,100,706.48
+Q2F,DRAMA-HC,1,ramp over 1 decision,100,480.54
+Q2F,DRAMA-HC,2,ramp over 1 decision,100,468.77
+Q2F,DRAMA-HC,3,ramp over 1 decision,100,670.48
+Q2F,DRAMA-HC,4,ramp over 1 decision,100,517.99
+Q2F,DRAMA-HC,5,ramp over 1 decision,100,501.13
+Q2F,DRAMA,1,ramp over 1 decision,100,155.36
+Q2F,DRAMA,2,ramp over 1 decision,100,156.33
+Q2F,DRAMA,3,ramp over 1 decision,100,150.99
+Q2F,DRAMA,4,ramp over 1 decision,100,357.63
+Q2F,DRAMA,5,ramp over 1 decision,100,139.57
+Q2F,"cRSSM-D (oracle, given the context)",1,ramp over 1 decision,100,528.37
+Q2F,"cRSSM-D (oracle, given the context)",2,ramp over 1 decision,100,566.14
+Q2F,"cRSSM-D (oracle, given the context)",3,ramp over 1 decision,100,679.98
+Q2F,"cRSSM-D (oracle, given the context)",4,ramp over 1 decision,100,603.7
+Q2F,"cRSSM-D (oracle, given the context)",5,ramp over 1 decision,100,709.81
+WMix,TrajD,1,ramp over 1 decision,100,587.71
+WMix,TrajD,2,ramp over 1 decision,100,766.29
+WMix,TrajD,3,ramp over 1 decision,100,740.84
+WMix,TrajD,4,ramp over 1 decision,100,648.07
+WMix,TrajD,5,ramp over 1 decision,100,690.13
+WMix,DALI-D-χ,1,ramp over 1 decision,100,293.66
+WMix,DALI-D-χ,2,ramp over 1 decision,100,300.93
+WMix,DALI-D-χ,3,ramp over 1 decision,100,209.07
+WMix,DALI-D-χ,4,ramp over 1 decision,100,263.07
+WMix,DALI-D-χ,5,ramp over 1 decision,100,248.18
+WMix,DALI-S,1,ramp over 1 decision,100,356.07
+WMix,DALI-S,2,ramp over 1 decision,100,239.73
+WMix,DALI-S,3,ramp over 1 decision,100,301.13
+WMix,DALI-S,4,ramp over 1 decision,100,279.88
+WMix,DALI-S,5,ramp over 1 decision,100,274.28
+WMix,DRAMA-HC,1,ramp over 1 decision,100,217.48
+WMix,DRAMA-HC,2,ramp over 1 decision,100,251.74
+WMix,DRAMA-HC,3,ramp over 1 decision,100,246.9
+WMix,DRAMA-HC,4,ramp over 1 decision,100,311.04
+WMix,DRAMA-HC,5,ramp over 1 decision,100,230.14
+WMix,DRAMA,1,ramp over 1 decision,100,277.72
+WMix,DRAMA,2,ramp over 1 decision,100,261.86
+WMix,DRAMA,3,ramp over 1 decision,100,253.04
+WMix,DRAMA,4,ramp over 1 decision,100,291.38
+WMix,DRAMA,5,ramp over 1 decision,100,284.04
+WMix,"cRSSM-D (oracle, given the context)",1,ramp over 1 decision,100,825.4
+WMix,"cRSSM-D (oracle, given the context)",2,ramp over 1 decision,100,782.93
+WMix,"cRSSM-D (oracle, given the context)",3,ramp over 1 decision,100,585.73
+WMix,"cRSSM-D (oracle, given the context)",4,ramp over 1 decision,100,772.74
+WMix,"cRSSM-D (oracle, given the context)",5,ramp over 1 decision,100,671.59
+QMix,TrajD,1,ramp over 1 decision,100,566.07
+QMix,TrajD,2,ramp over 1 decision,100,668.91
+QMix,TrajD,3,ramp over 1 decision,100,571.85
+QMix,TrajD,4,ramp over 1 decision,100,462.5
+QMix,TrajD,5,ramp over 1 decision,100,615.03
+QMix,DALI-D-χ,1,ramp over 1 decision,100,457.84
+QMix,DALI-D-χ,2,ramp over 1 decision,100,466.33
+QMix,DALI-D-χ,3,ramp over 1 decision,100,460.46
+QMix,DALI-D-χ,4,ramp over 1 decision,100,467.1
+QMix,DALI-D-χ,5,ramp over 1 decision,100,457.66
+QMix,DALI-S,1,ramp over 1 decision,100,463.67
+QMix,DALI-S,2,ramp over 1 decision,100,453.55
+QMix,DALI-S,3,ramp over 1 decision,100,462.95
+QMix,DALI-S,4,ramp over 1 decision,100,453.1
+QMix,DALI-S,5,ramp over 1 decision,100,472.99
+QMix,DRAMA-HC,1,ramp over 1 decision,100,404.73
+QMix,DRAMA-HC,2,ramp over 1 decision,100,359.31
+QMix,DRAMA-HC,3,ramp over 1 decision,100,349.22
+QMix,DRAMA-HC,4,ramp over 1 decision,100,456.74
+QMix,DRAMA-HC,5,ramp over 1 decision,100,449.69
+QMix,DRAMA,1,ramp over 1 decision,100,125.58
+QMix,DRAMA,2,ramp over 1 decision,100,153.84
+QMix,DRAMA,3,ramp over 1 decision,100,291.66
+QMix,DRAMA,4,ramp over 1 decision,100,161.14
+QMix,DRAMA,5,ramp over 1 decision,100,143.13
+QMix,"cRSSM-D (oracle, given the context)",1,ramp over 1 decision,100,788.03
+QMix,"cRSSM-D (oracle, given the context)",2,ramp over 1 decision,100,734.45
+QMix,"cRSSM-D (oracle, given the context)",3,ramp over 1 decision,100,694.79
+QMix,"cRSSM-D (oracle, given the context)",4,ramp over 1 decision,100,751.61
+QMix,"cRSSM-D (oracle, given the context)",5,ramp over 1 decision,100,701.56
+W2F,TrajD,1,ramp over 8 decisions,100,835.9
+W2F,TrajD,2,ramp over 8 decisions,100,867.22
+W2F,TrajD,3,ramp over 8 decisions,100,848.93
+W2F,TrajD,4,ramp over 8 decisions,100,781.31
+W2F,TrajD,5,ramp over 8 decisions,100,808.42
+W2F,DALI-D-χ,1,ramp over 8 decisions,100,756.08
+W2F,DALI-D-χ,2,ramp over 8 decisions,100,741.9
+W2F,DALI-D-χ,3,ramp over 8 decisions,100,639.56
+W2F,DALI-D-χ,4,ramp over 8 decisions,100,821.06
+W2F,DALI-D-χ,5,ramp over 8 decisions,100,836.23
+W2F,DALI-S,1,ramp over 8 decisions,100,773.43
+W2F,DALI-S,2,ramp over 8 decisions,100,782.54
+W2F,DALI-S,3,ramp over 8 decisions,100,850.9
+W2F,DALI-S,4,ramp over 8 decisions,100,727.69
+W2F,DALI-S,5,ramp over 8 decisions,100,784.96
+W2F,DRAMA-HC,1,ramp over 8 decisions,100,627.64
+W2F,DRAMA-HC,2,ramp over 8 decisions,100,805.52
+W2F,DRAMA-HC,3,ramp over 8 decisions,100,779.55
+W2F,DRAMA-HC,4,ramp over 8 decisions,100,753.87
+W2F,DRAMA-HC,5,ramp over 8 decisions,100,523.47
+W2F,DRAMA,1,ramp over 8 decisions,100,625.09
+W2F,DRAMA,2,ramp over 8 decisions,100,657.1
+W2F,DRAMA,3,ramp over 8 decisions,100,564.18
+W2F,DRAMA,4,ramp over 8 decisions,100,666.35
+W2F,DRAMA,5,ramp over 8 decisions,100,604.79
+W2F,"cRSSM-D (oracle, given the context)",1,ramp over 8 decisions,100,941.36
+W2F,"cRSSM-D (oracle, given the context)",2,ramp over 8 decisions,100,923.36
+W2F,"cRSSM-D (oracle, given the context)",3,ramp over 8 decisions,100,906.86
+W2F,"cRSSM-D (oracle, given the context)",4,ramp over 8 decisions,100,895.88
+W2F,"cRSSM-D (oracle, given the context)",5,ramp over 8 decisions,100,886.66
+W3F,TrajD,1,ramp over 8 decisions,100,848.5
+W3F,TrajD,2,ramp over 8 decisions,100,801.87
+W3F,TrajD,3,ramp over 8 decisions,100,844.53
+W3F,TrajD,4,ramp over 8 decisions,100,810.23
+W3F,TrajD,5,ramp over 8 decisions,100,833.87
+W3F,DALI-D-χ,1,ramp over 8 decisions,100,811.5
+W3F,DALI-D-χ,2,ramp over 8 decisions,100,889.57
+W3F,DALI-D-χ,3,ramp over 8 decisions,100,795.77
+W3F,DALI-D-χ,4,ramp over 8 decisions,100,710.38
+W3F,DALI-D-χ,5,ramp over 8 decisions,100,845.3
+W3F,DALI-S,1,ramp over 8 decisions,100,810.24
+W3F,DALI-S,2,ramp over 8 decisions,100,883.38
+W3F,DALI-S,3,ramp over 8 decisions,100,686.17
+W3F,DALI-S,4,ramp over 8 decisions,100,763.29
+W3F,DALI-S,5,ramp over 8 decisions,100,803.85
+W3F,DRAMA-HC,1,ramp over 8 decisions,100,755.29
+W3F,DRAMA-HC,2,ramp over 8 decisions,100,665.49
+W3F,DRAMA-HC,3,ramp over 8 decisions,100,823.14
+W3F,DRAMA-HC,4,ramp over 8 decisions,100,737.46
+W3F,DRAMA-HC,5,ramp over 8 decisions,100,620.37
+W3F,DRAMA,1,ramp over 8 decisions,100,630.43
+W3F,DRAMA,2,ramp over 8 decisions,100,569.88
+W3F,DRAMA,3,ramp over 8 decisions,100,669.46
+W3F,DRAMA,4,ramp over 8 decisions,100,697.36
+W3F,DRAMA,5,ramp over 8 decisions,100,704.65
+W3F,"cRSSM-D (oracle, given the context)",1,ramp over 8 decisions,100,917.67
+W3F,"cRSSM-D (oracle, given the context)",2,ramp over 8 decisions,100,888.71
+W3F,"cRSSM-D (oracle, given the context)",3,ramp over 8 decisions,100,888.03
+W3F,"cRSSM-D (oracle, given the context)",4,ramp over 8 decisions,100,901.93
+W3F,"cRSSM-D (oracle, given the context)",5,ramp over 8 decisions,100,846.37
+Q2F,TrajD,1,ramp over 8 decisions,100,684.42
+Q2F,TrajD,2,ramp over 8 decisions,100,484.28
+Q2F,TrajD,3,ramp over 8 decisions,100,715.17
+Q2F,TrajD,4,ramp over 8 decisions,100,607.52
+Q2F,TrajD,5,ramp over 8 decisions,100,593.56
+Q2F,DALI-D-χ,1,ramp over 8 decisions,100,720.42
+Q2F,DALI-D-χ,2,ramp over 8 decisions,100,676.14
+Q2F,DALI-D-χ,3,ramp over 8 decisions,100,611.33
+Q2F,DALI-D-χ,4,ramp over 8 decisions,100,507.77
+Q2F,DALI-D-χ,5,ramp over 8 decisions,100,650.04
+Q2F,DALI-S,1,ramp over 8 decisions,100,679.92
+Q2F,DALI-S,2,ramp over 8 decisions,100,706.59
+Q2F,DALI-S,3,ramp over 8 decisions,100,472.54
+Q2F,DALI-S,4,ramp over 8 decisions,100,763.92
+Q2F,DALI-S,5,ramp over 8 decisions,100,701.56
+Q2F,DRAMA-HC,1,ramp over 8 decisions,100,514.79
+Q2F,DRAMA-HC,2,ramp over 8 decisions,100,532.79
+Q2F,DRAMA-HC,3,ramp over 8 decisions,100,646.9
+Q2F,DRAMA-HC,4,ramp over 8 decisions,100,497.96
+Q2F,DRAMA-HC,5,ramp over 8 decisions,100,514.72
+Q2F,DRAMA,1,ramp over 8 decisions,100,157.77
+Q2F,DRAMA,2,ramp over 8 decisions,100,158.61
+Q2F,DRAMA,3,ramp over 8 decisions,100,151.47
+Q2F,DRAMA,4,ramp over 8 decisions,100,310.95
+Q2F,DRAMA,5,ramp over 8 decisions,100,134.92
+Q2F,"cRSSM-D (oracle, given the context)",1,ramp over 8 decisions,100,530.92
+Q2F,"cRSSM-D (oracle, given the context)",2,ramp over 8 decisions,100,586.96
+Q2F,"cRSSM-D (oracle, given the context)",3,ramp over 8 decisions,100,694.59
+Q2F,"cRSSM-D (oracle, given the context)",4,ramp over 8 decisions,100,608.82
+Q2F,"cRSSM-D (oracle, given the context)",5,ramp over 8 decisions,100,692.76
+WMix,TrajD,1,ramp over 8 decisions,100,595.9
+WMix,TrajD,2,ramp over 8 decisions,100,770.2
+WMix,TrajD,3,ramp over 8 decisions,100,737.24
+WMix,TrajD,4,ramp over 8 decisions,100,660.59
+WMix,TrajD,5,ramp over 8 decisions,100,690.48
+WMix,DALI-D-χ,1,ramp over 8 decisions,100,312.47
+WMix,DALI-D-χ,2,ramp over 8 decisions,100,320.77
+WMix,DALI-D-χ,3,ramp over 8 decisions,100,199.07
+WMix,DALI-D-χ,4,ramp over 8 decisions,100,254.66
+WMix,DALI-D-χ,5,ramp over 8 decisions,100,264.75
+WMix,DALI-S,1,ramp over 8 decisions,100,359.35
+WMix,DALI-S,2,ramp over 8 decisions,100,241.67
+WMix,DALI-S,3,ramp over 8 decisions,100,294.94
+WMix,DALI-S,4,ramp over 8 decisions,100,295.72
+WMix,DALI-S,5,ramp over 8 decisions,100,259.53
+WMix,DRAMA-HC,1,ramp over 8 decisions,100,216.9
+WMix,DRAMA-HC,2,ramp over 8 decisions,100,261.13
+WMix,DRAMA-HC,3,ramp over 8 decisions,100,251.93
+WMix,DRAMA-HC,4,ramp over 8 decisions,100,328.05
+WMix,DRAMA-HC,5,ramp over 8 decisions,100,232.18
+WMix,DRAMA,1,ramp over 8 decisions,100,275.9
+WMix,DRAMA,2,ramp over 8 decisions,100,257.43
+WMix,DRAMA,3,ramp over 8 decisions,100,249.93
+WMix,DRAMA,4,ramp over 8 decisions,100,284.93
+WMix,DRAMA,5,ramp over 8 decisions,100,278.23
+WMix,"cRSSM-D (oracle, given the context)",1,ramp over 8 decisions,100,831.1
+WMix,"cRSSM-D (oracle, given the context)",2,ramp over 8 decisions,100,784.4
+WMix,"cRSSM-D (oracle, given the context)",3,ramp over 8 decisions,100,600.99
+WMix,"cRSSM-D (oracle, given the context)",4,ramp over 8 decisions,100,776.53
+WMix,"cRSSM-D (oracle, given the context)",5,ramp over 8 decisions,100,685.34
+QMix,TrajD,1,ramp over 8 decisions,100,549.43
+QMix,TrajD,2,ramp over 8 decisions,100,668.69
+QMix,TrajD,3,ramp over 8 decisions,100,565.53
+QMix,TrajD,4,ramp over 8 decisions,100,451.48
+QMix,TrajD,5,ramp over 8 decisions,100,619.62
+QMix,DALI-D-χ,1,ramp over 8 decisions,100,453.12
+QMix,DALI-D-χ,2,ramp over 8 decisions,100,472.13
+QMix,DALI-D-χ,3,ramp over 8 decisions,100,462.49
+QMix,DALI-D-χ,4,ramp over 8 decisions,100,467.95
+QMix,DALI-D-χ,5,ramp over 8 decisions,100,459.69
+QMix,DALI-S,1,ramp over 8 decisions,100,467.47
+QMix,DALI-S,2,ramp over 8 decisions,100,455.4
+QMix,DALI-S,3,ramp over 8 decisions,100,459.54
+QMix,DALI-S,4,ramp over 8 decisions,100,463.76
+QMix,DALI-S,5,ramp over 8 decisions,100,466.94
+QMix,DRAMA-HC,1,ramp over 8 decisions,100,416.45
+QMix,DRAMA-HC,2,ramp over 8 decisions,100,373.9
+QMix,DRAMA-HC,3,ramp over 8 decisions,100,339.83
+QMix,DRAMA-HC,4,ramp over 8 decisions,100,460.01
+QMix,DRAMA-HC,5,ramp over 8 decisions,100,441.32
+QMix,DRAMA,1,ramp over 8 decisions,100,130.06
+QMix,DRAMA,2,ramp over 8 decisions,100,156.21
+QMix,DRAMA,3,ramp over 8 decisions,100,280.37
+QMix,DRAMA,4,ramp over 8 decisions,100,152.43
+QMix,DRAMA,5,ramp over 8 decisions,100,145.14
+QMix,"cRSSM-D (oracle, given the context)",1,ramp over 8 decisions,100,789.9
+QMix,"cRSSM-D (oracle, given the context)",2,ramp over 8 decisions,100,732.08
+QMix,"cRSSM-D (oracle, given the context)",3,ramp over 8 decisions,100,687.63
+QMix,"cRSSM-D (oracle, given the context)",4,ramp over 8 decisions,100,747.57
+QMix,"cRSSM-D (oracle, given the context)",5,ramp over 8 decisions,100,705.25
+W2F,TrajD,1,ramp over 16 decisions,100,838.16
+W2F,TrajD,2,ramp over 16 decisions,100,862.43
+W2F,TrajD,3,ramp over 16 decisions,100,850.92
+W2F,TrajD,4,ramp over 16 decisions,100,775.54
+W2F,TrajD,5,ramp over 16 decisions,100,806.4
+W2F,DALI-D-χ,1,ramp over 16 decisions,100,758.62
+W2F,DALI-D-χ,2,ramp over 16 decisions,100,727.41
+W2F,DALI-D-χ,3,ramp over 16 decisions,100,681.14
+W2F,DALI-D-χ,4,ramp over 16 decisions,100,816.73
+W2F,DALI-D-χ,5,ramp over 16 decisions,100,841.0
+W2F,DALI-S,1,ramp over 16 decisions,100,781.58
+W2F,DALI-S,2,ramp over 16 decisions,100,794.92
+W2F,DALI-S,3,ramp over 16 decisions,100,863.32
+W2F,DALI-S,4,ramp over 16 decisions,100,725.66
+W2F,DALI-S,5,ramp over 16 decisions,100,788.71
+W2F,DRAMA-HC,1,ramp over 16 decisions,100,625.2
+W2F,DRAMA-HC,2,ramp over 16 decisions,100,799.37
+W2F,DRAMA-HC,3,ramp over 16 decisions,100,776.32
+W2F,DRAMA-HC,4,ramp over 16 decisions,100,761.32
+W2F,DRAMA-HC,5,ramp over 16 decisions,100,532.09
+W2F,DRAMA,1,ramp over 16 decisions,100,624.86
+W2F,DRAMA,2,ramp over 16 decisions,100,666.08
+W2F,DRAMA,3,ramp over 16 decisions,100,557.95
+W2F,DRAMA,4,ramp over 16 decisions,100,677.49
+W2F,DRAMA,5,ramp over 16 decisions,100,600.74
+W2F,"cRSSM-D (oracle, given the context)",1,ramp over 16 decisions,100,943.74
+W2F,"cRSSM-D (oracle, given the context)",2,ramp over 16 decisions,100,930.56
+W2F,"cRSSM-D (oracle, given the context)",3,ramp over 16 decisions,100,907.85
+W2F,"cRSSM-D (oracle, given the context)",4,ramp over 16 decisions,100,897.88
+W2F,"cRSSM-D (oracle, given the context)",5,ramp over 16 decisions,100,886.43
+W3F,TrajD,1,ramp over 16 decisions,100,844.88
+W3F,TrajD,2,ramp over 16 decisions,100,812.66
+W3F,TrajD,3,ramp over 16 decisions,100,847.9
+W3F,TrajD,4,ramp over 16 decisions,100,816.48
+W3F,TrajD,5,ramp over 16 decisions,100,839.58
+W3F,DALI-D-χ,1,ramp over 16 decisions,100,813.52
+W3F,DALI-D-χ,2,ramp over 16 decisions,100,891.03
+W3F,DALI-D-χ,3,ramp over 16 decisions,100,795.21
+W3F,DALI-D-χ,4,ramp over 16 decisions,100,734.11
+W3F,DALI-D-χ,5,ramp over 16 decisions,100,849.75
+W3F,DALI-S,1,ramp over 16 decisions,100,812.18
+W3F,DALI-S,2,ramp over 16 decisions,100,877.57
+W3F,DALI-S,3,ramp over 16 decisions,100,674.38
+W3F,DALI-S,4,ramp over 16 decisions,100,759.64
+W3F,DALI-S,5,ramp over 16 decisions,100,807.34
+W3F,DRAMA-HC,1,ramp over 16 decisions,100,753.45
+W3F,DRAMA-HC,2,ramp over 16 decisions,100,664.92
+W3F,DRAMA-HC,3,ramp over 16 decisions,100,822.52
+W3F,DRAMA-HC,4,ramp over 16 decisions,100,732.87
+W3F,DRAMA-HC,5,ramp over 16 decisions,100,618.33
+W3F,DRAMA,1,ramp over 16 decisions,100,629.5
+W3F,DRAMA,2,ramp over 16 decisions,100,570.65
+W3F,DRAMA,3,ramp over 16 decisions,100,666.84
+W3F,DRAMA,4,ramp over 16 decisions,100,704.65
+W3F,DRAMA,5,ramp over 16 decisions,100,697.29
+W3F,"cRSSM-D (oracle, given the context)",1,ramp over 16 decisions,100,911.03
+W3F,"cRSSM-D (oracle, given the context)",2,ramp over 16 decisions,100,889.36
+W3F,"cRSSM-D (oracle, given the context)",3,ramp over 16 decisions,100,892.51
+W3F,"cRSSM-D (oracle, given the context)",4,ramp over 16 decisions,100,900.27
+W3F,"cRSSM-D (oracle, given the context)",5,ramp over 16 decisions,100,843.71
+Q2F,TrajD,1,ramp over 16 decisions,100,694.88
+Q2F,TrajD,2,ramp over 16 decisions,100,515.92
+Q2F,TrajD,3,ramp over 16 decisions,100,733.52
+Q2F,TrajD,4,ramp over 16 decisions,100,602.25
+Q2F,TrajD,5,ramp over 16 decisions,100,609.21
+Q2F,DALI-D-χ,1,ramp over 16 decisions,100,711.56
+Q2F,DALI-D-χ,2,ramp over 16 decisions,100,684.22
+Q2F,DALI-D-χ,3,ramp over 16 decisions,100,611.36
+Q2F,DALI-D-χ,4,ramp over 16 decisions,100,526.23
+Q2F,DALI-D-χ,5,ramp over 16 decisions,100,664.75
+Q2F,DALI-S,1,ramp over 16 decisions,100,661.02
+Q2F,DALI-S,2,ramp over 16 decisions,100,720.4
+Q2F,DALI-S,3,ramp over 16 decisions,100,484.93
+Q2F,DALI-S,4,ramp over 16 decisions,100,770.52
+Q2F,DALI-S,5,ramp over 16 decisions,100,707.3
+Q2F,DRAMA-HC,1,ramp over 16 decisions,100,511.83
+Q2F,DRAMA-HC,2,ramp over 16 decisions,100,488.25
+Q2F,DRAMA-HC,3,ramp over 16 decisions,100,639.82
+Q2F,DRAMA-HC,4,ramp over 16 decisions,100,509.21
+Q2F,DRAMA-HC,5,ramp over 16 decisions,100,533.02
+Q2F,DRAMA,1,ramp over 16 decisions,100,161.81
+Q2F,DRAMA,2,ramp over 16 decisions,100,159.83
+Q2F,DRAMA,3,ramp over 16 decisions,100,152.49
+Q2F,DRAMA,4,ramp over 16 decisions,100,364.76
+Q2F,DRAMA,5,ramp over 16 decisions,100,130.16
+Q2F,"cRSSM-D (oracle, given the context)",1,ramp over 16 decisions,100,544.57
+Q2F,"cRSSM-D (oracle, given the context)",2,ramp over 16 decisions,100,601.24
+Q2F,"cRSSM-D (oracle, given the context)",3,ramp over 16 decisions,100,675.85
+Q2F,"cRSSM-D (oracle, given the context)",4,ramp over 16 decisions,100,603.08
+Q2F,"cRSSM-D (oracle, given the context)",5,ramp over 16 decisions,100,697.51
+WMix,TrajD,1,ramp over 16 decisions,100,598.11
+WMix,TrajD,2,ramp over 16 decisions,100,767.18
+WMix,TrajD,3,ramp over 16 decisions,100,745.55
+WMix,TrajD,4,ramp over 16 decisions,100,651.97
+WMix,TrajD,5,ramp over 16 decisions,100,689.16
+WMix,DALI-D-χ,1,ramp over 16 decisions,100,299.91
+WMix,DALI-D-χ,2,ramp over 16 decisions,100,310.67
+WMix,DALI-D-χ,3,ramp over 16 decisions,100,217.1
+WMix,DALI-D-χ,4,ramp over 16 decisions,100,257.77
+WMix,DALI-D-χ,5,ramp over 16 decisions,100,265.4
+WMix,DALI-S,1,ramp over 16 decisions,100,365.07
+WMix,DALI-S,2,ramp over 16 decisions,100,244.56
+WMix,DALI-S,3,ramp over 16 decisions,100,299.06
+WMix,DALI-S,4,ramp over 16 decisions,100,286.76
+WMix,DALI-S,5,ramp over 16 decisions,100,271.11
+WMix,DRAMA-HC,1,ramp over 16 decisions,100,225.96
+WMix,DRAMA-HC,2,ramp over 16 decisions,100,264.56
+WMix,DRAMA-HC,3,ramp over 16 decisions,100,249.45
+WMix,DRAMA-HC,4,ramp over 16 decisions,100,322.11
+WMix,DRAMA-HC,5,ramp over 16 decisions,100,228.19
+WMix,DRAMA,1,ramp over 16 decisions,100,270.93
+WMix,DRAMA,2,ramp over 16 decisions,100,266.46
+WMix,DRAMA,3,ramp over 16 decisions,100,251.25
+WMix,DRAMA,4,ramp over 16 decisions,100,293.89
+WMix,DRAMA,5,ramp over 16 decisions,100,277.07
+WMix,"cRSSM-D (oracle, given the context)",1,ramp over 16 decisions,100,815.55
+WMix,"cRSSM-D (oracle, given the context)",2,ramp over 16 decisions,100,786.7
+WMix,"cRSSM-D (oracle, given the context)",3,ramp over 16 decisions,100,598.92
+WMix,"cRSSM-D (oracle, given the context)",4,ramp over 16 decisions,100,781.24
+WMix,"cRSSM-D (oracle, given the context)",5,ramp over 16 decisions,100,673.71
+QMix,TrajD,1,ramp over 16 decisions,100,534.32
+QMix,TrajD,2,ramp over 16 decisions,100,670.32
+QMix,TrajD,3,ramp over 16 decisions,100,577.94
+QMix,TrajD,4,ramp over 16 decisions,100,457.64
+QMix,TrajD,5,ramp over 16 decisions,100,609.87
+QMix,DALI-D-χ,1,ramp over 16 decisions,100,458.09
+QMix,DALI-D-χ,2,ramp over 16 decisions,100,472.17
+QMix,DALI-D-χ,3,ramp over 16 decisions,100,458.65
+QMix,DALI-D-χ,4,ramp over 16 decisions,100,464.9
+QMix,DALI-D-χ,5,ramp over 16 decisions,100,464.62
+QMix,DALI-S,1,ramp over 16 decisions,100,465.03
+QMix,DALI-S,2,ramp over 16 decisions,100,463.12
+QMix,DALI-S,3,ramp over 16 decisions,100,458.62
+QMix,DALI-S,4,ramp over 16 decisions,100,465.82
+QMix,DALI-S,5,ramp over 16 decisions,100,469.52
+QMix,DRAMA-HC,1,ramp over 16 decisions,100,420.81
+QMix,DRAMA-HC,2,ramp over 16 decisions,100,383.12
+QMix,DRAMA-HC,3,ramp over 16 decisions,100,359.74
+QMix,DRAMA-HC,4,ramp over 16 decisions,100,452.34
+QMix,DRAMA-HC,5,ramp over 16 decisions,100,445.22
+QMix,DRAMA,1,ramp over 16 decisions,100,134.22
+QMix,DRAMA,2,ramp over 16 decisions,100,160.11
+QMix,DRAMA,3,ramp over 16 decisions,100,287.49
+QMix,DRAMA,4,ramp over 16 decisions,100,164.64
+QMix,DRAMA,5,ramp over 16 decisions,100,149.62
+QMix,"cRSSM-D (oracle, given the context)",1,ramp over 16 decisions,100,785.61
+QMix,"cRSSM-D (oracle, given the context)",2,ramp over 16 decisions,100,744.79
+QMix,"cRSSM-D (oracle, given the context)",3,ramp over 16 decisions,100,682.29
+QMix,"cRSSM-D (oracle, given the context)",4,ramp over 16 decisions,100,744.93
+QMix,"cRSSM-D (oracle, given the context)",5,ramp over 16 decisions,100,698.74
+W2F,TrajD,1,ramp over 64 decisions,100,834.75
+W2F,TrajD,2,ramp over 64 decisions,100,866.89
+W2F,TrajD,3,ramp over 64 decisions,100,848.44
+W2F,TrajD,4,ramp over 64 decisions,100,797.22
+W2F,TrajD,5,ramp over 64 decisions,100,807.2
+W2F,DALI-D-χ,1,ramp over 64 decisions,100,768.42
+W2F,DALI-D-χ,2,ramp over 64 decisions,100,719.39
+W2F,DALI-D-χ,3,ramp over 64 decisions,100,707.51
+W2F,DALI-D-χ,4,ramp over 64 decisions,100,819.31
+W2F,DALI-D-χ,5,ramp over 64 decisions,100,846.75
+W2F,DALI-S,1,ramp over 64 decisions,100,783.87
+W2F,DALI-S,2,ramp over 64 decisions,100,796.95
+W2F,DALI-S,3,ramp over 64 decisions,100,868.7
+W2F,DALI-S,4,ramp over 64 decisions,100,729.73
+W2F,DALI-S,5,ramp over 64 decisions,100,786.32
+W2F,DRAMA-HC,1,ramp over 64 decisions,100,641.47
+W2F,DRAMA-HC,2,ramp over 64 decisions,100,814.56
+W2F,DRAMA-HC,3,ramp over 64 decisions,100,772.96
+W2F,DRAMA-HC,4,ramp over 64 decisions,100,766.34
+W2F,DRAMA-HC,5,ramp over 64 decisions,100,527.74
+W2F,DRAMA,1,ramp over 64 decisions,100,637.41
+W2F,DRAMA,2,ramp over 64 decisions,100,658.06
+W2F,DRAMA,3,ramp over 64 decisions,100,560.14
+W2F,DRAMA,4,ramp over 64 decisions,100,667.53
+W2F,DRAMA,5,ramp over 64 decisions,100,596.37
+W2F,"cRSSM-D (oracle, given the context)",1,ramp over 64 decisions,100,945.76
+W2F,"cRSSM-D (oracle, given the context)",2,ramp over 64 decisions,100,928.16
+W2F,"cRSSM-D (oracle, given the context)",3,ramp over 64 decisions,100,906.01
+W2F,"cRSSM-D (oracle, given the context)",4,ramp over 64 decisions,100,894.94
+W2F,"cRSSM-D (oracle, given the context)",5,ramp over 64 decisions,100,889.38
+W3F,TrajD,1,ramp over 64 decisions,100,845.53
+W3F,TrajD,2,ramp over 64 decisions,100,819.54
+W3F,TrajD,3,ramp over 64 decisions,100,853.03
+W3F,TrajD,4,ramp over 64 decisions,100,813.91
+W3F,TrajD,5,ramp over 64 decisions,100,839.31
+W3F,DALI-D-χ,1,ramp over 64 decisions,100,827.07
+W3F,DALI-D-χ,2,ramp over 64 decisions,100,888.22
+W3F,DALI-D-χ,3,ramp over 64 decisions,100,797.19
+W3F,DALI-D-χ,4,ramp over 64 decisions,100,725.39
+W3F,DALI-D-χ,5,ramp over 64 decisions,100,860.9
+W3F,DALI-S,1,ramp over 64 decisions,100,797.03
+W3F,DALI-S,2,ramp over 64 decisions,100,884.9
+W3F,DALI-S,3,ramp over 64 decisions,100,691.46
+W3F,DALI-S,4,ramp over 64 decisions,100,755.82
+W3F,DALI-S,5,ramp over 64 decisions,100,813.98
+W3F,DRAMA-HC,1,ramp over 64 decisions,100,751.59
+W3F,DRAMA-HC,2,ramp over 64 decisions,100,658.8
+W3F,DRAMA-HC,3,ramp over 64 decisions,100,826.51
+W3F,DRAMA-HC,4,ramp over 64 decisions,100,735.98
+W3F,DRAMA-HC,5,ramp over 64 decisions,100,617.7
+W3F,DRAMA,1,ramp over 64 decisions,100,613.94
+W3F,DRAMA,2,ramp over 64 decisions,100,569.42
+W3F,DRAMA,3,ramp over 64 decisions,100,659.4
+W3F,DRAMA,4,ramp over 64 decisions,100,702.26
+W3F,DRAMA,5,ramp over 64 decisions,100,700.69
+W3F,"cRSSM-D (oracle, given the context)",1,ramp over 64 decisions,100,914.25
+W3F,"cRSSM-D (oracle, given the context)",2,ramp over 64 decisions,100,888.21
+W3F,"cRSSM-D (oracle, given the context)",3,ramp over 64 decisions,100,899.65
+W3F,"cRSSM-D (oracle, given the context)",4,ramp over 64 decisions,100,902.14
+W3F,"cRSSM-D (oracle, given the context)",5,ramp over 64 decisions,100,856.38
+Q2F,TrajD,1,ramp over 64 decisions,100,708.75
+Q2F,TrajD,2,ramp over 64 decisions,100,574.56
+Q2F,TrajD,3,ramp over 64 decisions,100,747.86
+Q2F,TrajD,4,ramp over 64 decisions,100,645.5
+Q2F,TrajD,5,ramp over 64 decisions,100,667.26
+Q2F,DALI-D-χ,1,ramp over 64 decisions,100,736.86
+Q2F,DALI-D-χ,2,ramp over 64 decisions,100,691.8
+Q2F,DALI-D-χ,3,ramp over 64 decisions,100,621.2
+Q2F,DALI-D-χ,4,ramp over 64 decisions,100,549.07
+Q2F,DALI-D-χ,5,ramp over 64 decisions,100,687.1
+Q2F,DALI-S,1,ramp over 64 decisions,100,674.31
+Q2F,DALI-S,2,ramp over 64 decisions,100,724.28
+Q2F,DALI-S,3,ramp over 64 decisions,100,516.85
+Q2F,DALI-S,4,ramp over 64 decisions,100,769.38
+Q2F,DALI-S,5,ramp over 64 decisions,100,710.17
+Q2F,DRAMA-HC,1,ramp over 64 decisions,100,553.65
+Q2F,DRAMA-HC,2,ramp over 64 decisions,100,521.78
+Q2F,DRAMA-HC,3,ramp over 64 decisions,100,674.77
+Q2F,DRAMA-HC,4,ramp over 64 decisions,100,537.71
+Q2F,DRAMA-HC,5,ramp over 64 decisions,100,546.81
+Q2F,DRAMA,1,ramp over 64 decisions,100,162.33
+Q2F,DRAMA,2,ramp over 64 decisions,100,162.35
+Q2F,DRAMA,3,ramp over 64 decisions,100,149.77
+Q2F,DRAMA,4,ramp over 64 decisions,100,331.45
+Q2F,DRAMA,5,ramp over 64 decisions,100,135.17
+Q2F,"cRSSM-D (oracle, given the context)",1,ramp over 64 decisions,100,546.15
+Q2F,"cRSSM-D (oracle, given the context)",2,ramp over 64 decisions,100,588.41
+Q2F,"cRSSM-D (oracle, given the context)",3,ramp over 64 decisions,100,670.17
+Q2F,"cRSSM-D (oracle, given the context)",4,ramp over 64 decisions,100,623.81
+Q2F,"cRSSM-D (oracle, given the context)",5,ramp over 64 decisions,100,699.92
+WMix,TrajD,1,ramp over 64 decisions,100,616.55
+WMix,TrajD,2,ramp over 64 decisions,100,775.57
+WMix,TrajD,3,ramp over 64 decisions,100,751.56
+WMix,TrajD,4,ramp over 64 decisions,100,665.88
+WMix,TrajD,5,ramp over 64 decisions,100,706.38
+WMix,DALI-D-χ,1,ramp over 64 decisions,100,315.8
+WMix,DALI-D-χ,2,ramp over 64 decisions,100,323.23
+WMix,DALI-D-χ,3,ramp over 64 decisions,100,229.75
+WMix,DALI-D-χ,4,ramp over 64 decisions,100,270.47
+WMix,DALI-D-χ,5,ramp over 64 decisions,100,284.53
+WMix,DALI-S,1,ramp over 64 decisions,100,371.14
+WMix,DALI-S,2,ramp over 64 decisions,100,262.13
+WMix,DALI-S,3,ramp over 64 decisions,100,323.27
+WMix,DALI-S,4,ramp over 64 decisions,100,306.39
+WMix,DALI-S,5,ramp over 64 decisions,100,279.89
+WMix,DRAMA-HC,1,ramp over 64 decisions,100,232.24
+WMix,DRAMA-HC,2,ramp over 64 decisions,100,266.62
+WMix,DRAMA-HC,3,ramp over 64 decisions,100,258.25
+WMix,DRAMA-HC,4,ramp over 64 decisions,100,326.95
+WMix,DRAMA-HC,5,ramp over 64 decisions,100,238.8
+WMix,DRAMA,1,ramp over 64 decisions,100,277.48
+WMix,DRAMA,2,ramp over 64 decisions,100,277.56
+WMix,DRAMA,3,ramp over 64 decisions,100,262.73
+WMix,DRAMA,4,ramp over 64 decisions,100,301.13
+WMix,DRAMA,5,ramp over 64 decisions,100,282.96
+WMix,"cRSSM-D (oracle, given the context)",1,ramp over 64 decisions,100,830.18
+WMix,"cRSSM-D (oracle, given the context)",2,ramp over 64 decisions,100,794.32
+WMix,"cRSSM-D (oracle, given the context)",3,ramp over 64 decisions,100,643.96
+WMix,"cRSSM-D (oracle, given the context)",4,ramp over 64 decisions,100,790.91
+WMix,"cRSSM-D (oracle, given the context)",5,ramp over 64 decisions,100,700.5
+QMix,TrajD,1,ramp over 64 decisions,100,538.7
+QMix,TrajD,2,ramp over 64 decisions,100,676.57
+QMix,TrajD,3,ramp over 64 decisions,100,573.19
+QMix,TrajD,4,ramp over 64 decisions,100,454.41
+QMix,TrajD,5,ramp over 64 decisions,100,618.74
+QMix,DALI-D-χ,1,ramp over 64 decisions,100,453.1
+QMix,DALI-D-χ,2,ramp over 64 decisions,100,460.04
+QMix,DALI-D-χ,3,ramp over 64 decisions,100,453.86
+QMix,DALI-D-χ,4,ramp over 64 decisions,100,465.66
+QMix,DALI-D-χ,5,ramp over 64 decisions,100,458.2
+QMix,DALI-S,1,ramp over 64 decisions,100,464.36
+QMix,DALI-S,2,ramp over 64 decisions,100,460.72
+QMix,DALI-S,3,ramp over 64 decisions,100,465.88
+QMix,DALI-S,4,ramp over 64 decisions,100,460.09
+QMix,DALI-S,5,ramp over 64 decisions,100,475.68
+QMix,DRAMA-HC,1,ramp over 64 decisions,100,414.65
+QMix,DRAMA-HC,2,ramp over 64 decisions,100,381.37
+QMix,DRAMA-HC,3,ramp over 64 decisions,100,364.42
+QMix,DRAMA-HC,4,ramp over 64 decisions,100,458.48
+QMix,DRAMA-HC,5,ramp over 64 decisions,100,446.56
+QMix,DRAMA,1,ramp over 64 decisions,100,127.26
+QMix,DRAMA,2,ramp over 64 decisions,100,157.23
+QMix,DRAMA,3,ramp over 64 decisions,100,276.62
+QMix,DRAMA,4,ramp over 64 decisions,100,165.75
+QMix,DRAMA,5,ramp over 64 decisions,100,149.89
+QMix,"cRSSM-D (oracle, given the context)",1,ramp over 64 decisions,100,786.69
+QMix,"cRSSM-D (oracle, given the context)",2,ramp over 64 decisions,100,738.49
+QMix,"cRSSM-D (oracle, given the context)",3,ramp over 64 decisions,100,685.74
+QMix,"cRSSM-D (oracle, given the context)",4,ramp over 64 decisions,100,745.1
+QMix,"cRSSM-D (oracle, given the context)",5,ramp over 64 decisions,100,706.16
+W2F,TrajD,1,ramp over 256 decisions,100,813.84
+W2F,TrajD,2,ramp over 256 decisions,100,853.49
+W2F,TrajD,3,ramp over 256 decisions,100,867.96
+W2F,TrajD,4,ramp over 256 decisions,100,793.28
+W2F,TrajD,5,ramp over 256 decisions,100,821.93
+W2F,DALI-D-χ,1,ramp over 256 decisions,100,766.31
+W2F,DALI-D-χ,2,ramp over 256 decisions,100,749.17
+W2F,DALI-D-χ,3,ramp over 256 decisions,100,764.48
+W2F,DALI-D-χ,4,ramp over 256 decisions,100,822.4
+W2F,DALI-D-χ,5,ramp over 256 decisions,100,876.05
+W2F,DALI-S,1,ramp over 256 decisions,100,799.73
+W2F,DALI-S,2,ramp over 256 decisions,100,822.23
+W2F,DALI-S,3,ramp over 256 decisions,100,884.02
+W2F,DALI-S,4,ramp over 256 decisions,100,717.64
+W2F,DALI-S,5,ramp over 256 decisions,100,810.28
+W2F,DRAMA-HC,1,ramp over 256 decisions,100,637.61
+W2F,DRAMA-HC,2,ramp over 256 decisions,100,809.87
+W2F,DRAMA-HC,3,ramp over 256 decisions,100,746.85
+W2F,DRAMA-HC,4,ramp over 256 decisions,100,754.52
+W2F,DRAMA-HC,5,ramp over 256 decisions,100,532.5
+W2F,DRAMA,1,ramp over 256 decisions,100,640.68
+W2F,DRAMA,2,ramp over 256 decisions,100,668.54
+W2F,DRAMA,3,ramp over 256 decisions,100,572.8
+W2F,DRAMA,4,ramp over 256 decisions,100,651.76
+W2F,DRAMA,5,ramp over 256 decisions,100,609.89
+W2F,"cRSSM-D (oracle, given the context)",1,ramp over 256 decisions,100,945.81
+W2F,"cRSSM-D (oracle, given the context)",2,ramp over 256 decisions,100,933.07
+W2F,"cRSSM-D (oracle, given the context)",3,ramp over 256 decisions,100,917.08
+W2F,"cRSSM-D (oracle, given the context)",4,ramp over 256 decisions,100,909.15
+W2F,"cRSSM-D (oracle, given the context)",5,ramp over 256 decisions,100,889.83
+W3F,TrajD,1,ramp over 256 decisions,100,855.32
+W3F,TrajD,2,ramp over 256 decisions,100,813.58
+W3F,TrajD,3,ramp over 256 decisions,100,849.16
+W3F,TrajD,4,ramp over 256 decisions,100,806.68
+W3F,TrajD,5,ramp over 256 decisions,100,846.74
+W3F,DALI-D-χ,1,ramp over 256 decisions,100,831.37
+W3F,DALI-D-χ,2,ramp over 256 decisions,100,895.11
+W3F,DALI-D-χ,3,ramp over 256 decisions,100,818.16
+W3F,DALI-D-χ,4,ramp over 256 decisions,100,743.63
+W3F,DALI-D-χ,5,ramp over 256 decisions,100,881.06
+W3F,DALI-S,1,ramp over 256 decisions,100,782.12
+W3F,DALI-S,2,ramp over 256 decisions,100,894.59
+W3F,DALI-S,3,ramp over 256 decisions,100,714.65
+W3F,DALI-S,4,ramp over 256 decisions,100,767.75
+W3F,DALI-S,5,ramp over 256 decisions,100,834.91
+W3F,DRAMA-HC,1,ramp over 256 decisions,100,735.79
+W3F,DRAMA-HC,2,ramp over 256 decisions,100,631.54
+W3F,DRAMA-HC,3,ramp over 256 decisions,100,814.01
+W3F,DRAMA-HC,4,ramp over 256 decisions,100,740.5
+W3F,DRAMA-HC,5,ramp over 256 decisions,100,611.05
+W3F,DRAMA,1,ramp over 256 decisions,100,541.83
+W3F,DRAMA,2,ramp over 256 decisions,100,570.13
+W3F,DRAMA,3,ramp over 256 decisions,100,618.77
+W3F,DRAMA,4,ramp over 256 decisions,100,702.03
+W3F,DRAMA,5,ramp over 256 decisions,100,667.0
+W3F,"cRSSM-D (oracle, given the context)",1,ramp over 256 decisions,100,931.32
+W3F,"cRSSM-D (oracle, given the context)",2,ramp over 256 decisions,100,912.33
+W3F,"cRSSM-D (oracle, given the context)",3,ramp over 256 decisions,100,911.77
+W3F,"cRSSM-D (oracle, given the context)",4,ramp over 256 decisions,100,913.41
+W3F,"cRSSM-D (oracle, given the context)",5,ramp over 256 decisions,100,882.16
+Q2F,TrajD,1,ramp over 256 decisions,100,777.62
+Q2F,TrajD,2,ramp over 256 decisions,100,655.85
+Q2F,TrajD,3,ramp over 256 decisions,100,783.81
+Q2F,TrajD,4,ramp over 256 decisions,100,734.76
+Q2F,TrajD,5,ramp over 256 decisions,100,734.48
+Q2F,DALI-D-χ,1,ramp over 256 decisions,100,761.35
+Q2F,DALI-D-χ,2,ramp over 256 decisions,100,721.04
+Q2F,DALI-D-χ,3,ramp over 256 decisions,100,671.47
+Q2F,DALI-D-χ,4,ramp over 256 decisions,100,623.13
+Q2F,DALI-D-χ,5,ramp over 256 decisions,100,734.7
+Q2F,DALI-S,1,ramp over 256 decisions,100,699.59
+Q2F,DALI-S,2,ramp over 256 decisions,100,740.09
+Q2F,DALI-S,3,ramp over 256 decisions,100,607.09
+Q2F,DALI-S,4,ramp over 256 decisions,100,756.66
+Q2F,DALI-S,5,ramp over 256 decisions,100,780.03
+Q2F,DRAMA-HC,1,ramp over 256 decisions,100,631.23
+Q2F,DRAMA-HC,2,ramp over 256 decisions,100,607.93
+Q2F,DRAMA-HC,3,ramp over 256 decisions,100,756.2
+Q2F,DRAMA-HC,4,ramp over 256 decisions,100,649.48
+Q2F,DRAMA-HC,5,ramp over 256 decisions,100,650.87
+Q2F,DRAMA,1,ramp over 256 decisions,100,193.96
+Q2F,DRAMA,2,ramp over 256 decisions,100,178.06
+Q2F,DRAMA,3,ramp over 256 decisions,100,148.79
+Q2F,DRAMA,4,ramp over 256 decisions,100,380.31
+Q2F,DRAMA,5,ramp over 256 decisions,100,136.98
+Q2F,"cRSSM-D (oracle, given the context)",1,ramp over 256 decisions,100,670.48
+Q2F,"cRSSM-D (oracle, given the context)",2,ramp over 256 decisions,100,652.72
+Q2F,"cRSSM-D (oracle, given the context)",3,ramp over 256 decisions,100,658.95
+Q2F,"cRSSM-D (oracle, given the context)",4,ramp over 256 decisions,100,674.35
+Q2F,"cRSSM-D (oracle, given the context)",5,ramp over 256 decisions,100,687.74
+WMix,TrajD,1,ramp over 256 decisions,100,671.36
+WMix,TrajD,2,ramp over 256 decisions,100,806.12
+WMix,TrajD,3,ramp over 256 decisions,100,785.85
+WMix,TrajD,4,ramp over 256 decisions,100,711.82
+WMix,TrajD,5,ramp over 256 decisions,100,724.03
+WMix,DALI-D-χ,1,ramp over 256 decisions,100,355.52
+WMix,DALI-D-χ,2,ramp over 256 decisions,100,392.39
+WMix,DALI-D-χ,3,ramp over 256 decisions,100,286.92
+WMix,DALI-D-χ,4,ramp over 256 decisions,100,345.79
+WMix,DALI-D-χ,5,ramp over 256 decisions,100,335.36
+WMix,DALI-S,1,ramp over 256 decisions,100,420.64
+WMix,DALI-S,2,ramp over 256 decisions,100,300.97
+WMix,DALI-S,3,ramp over 256 decisions,100,375.33
+WMix,DALI-S,4,ramp over 256 decisions,100,372.73
+WMix,DALI-S,5,ramp over 256 decisions,100,331.65
+WMix,DRAMA-HC,1,ramp over 256 decisions,100,259.12
+WMix,DRAMA-HC,2,ramp over 256 decisions,100,317.41
+WMix,DRAMA-HC,3,ramp over 256 decisions,100,282.63
+WMix,DRAMA-HC,4,ramp over 256 decisions,100,378.17
+WMix,DRAMA-HC,5,ramp over 256 decisions,100,261.82
+WMix,DRAMA,1,ramp over 256 decisions,100,303.29
+WMix,DRAMA,2,ramp over 256 decisions,100,303.6
+WMix,DRAMA,3,ramp over 256 decisions,100,289.28
+WMix,DRAMA,4,ramp over 256 decisions,100,348.71
+WMix,DRAMA,5,ramp over 256 decisions,100,320.69
+WMix,"cRSSM-D (oracle, given the context)",1,ramp over 256 decisions,100,867.15
+WMix,"cRSSM-D (oracle, given the context)",2,ramp over 256 decisions,100,840.35
+WMix,"cRSSM-D (oracle, given the context)",3,ramp over 256 decisions,100,773.68
+WMix,"cRSSM-D (oracle, given the context)",4,ramp over 256 decisions,100,827.92
+WMix,"cRSSM-D (oracle, given the context)",5,ramp over 256 decisions,100,776.26
+QMix,TrajD,1,ramp over 256 decisions,100,550.41
+QMix,TrajD,2,ramp over 256 decisions,100,690.47
+QMix,TrajD,3,ramp over 256 decisions,100,566.92
+QMix,TrajD,4,ramp over 256 decisions,100,454.28
+QMix,TrajD,5,ramp over 256 decisions,100,634.47
+QMix,DALI-D-χ,1,ramp over 256 decisions,100,460.38
+QMix,DALI-D-χ,2,ramp over 256 decisions,100,462.77
+QMix,DALI-D-χ,3,ramp over 256 decisions,100,464.29
+QMix,DALI-D-χ,4,ramp over 256 decisions,100,468.69
+QMix,DALI-D-χ,5,ramp over 256 decisions,100,459.17
+QMix,DALI-S,1,ramp over 256 decisions,100,458.43
+QMix,DALI-S,2,ramp over 256 decisions,100,463.32
+QMix,DALI-S,3,ramp over 256 decisions,100,463.27
+QMix,DALI-S,4,ramp over 256 decisions,100,461.74
+QMix,DALI-S,5,ramp over 256 decisions,100,472.4
+QMix,DRAMA-HC,1,ramp over 256 decisions,100,427.06
+QMix,DRAMA-HC,2,ramp over 256 decisions,100,403.66
+QMix,DRAMA-HC,3,ramp over 256 decisions,100,374.53
+QMix,DRAMA-HC,4,ramp over 256 decisions,100,471.85
+QMix,DRAMA-HC,5,ramp over 256 decisions,100,451.16
+QMix,DRAMA,1,ramp over 256 decisions,100,136.57
+QMix,DRAMA,2,ramp over 256 decisions,100,162.08
+QMix,DRAMA,3,ramp over 256 decisions,100,300.07
+QMix,DRAMA,4,ramp over 256 decisions,100,171.71
+QMix,DRAMA,5,ramp over 256 decisions,100,152.99
+QMix,"cRSSM-D (oracle, given the context)",1,ramp over 256 decisions,100,799.85
+QMix,"cRSSM-D (oracle, given the context)",2,ramp over 256 decisions,100,756.53
+QMix,"cRSSM-D (oracle, given the context)",3,ramp over 256 decisions,100,705.09
+QMix,"cRSSM-D (oracle, given the context)",4,ramp over 256 decisions,100,746.16
+QMix,"cRSSM-D (oracle, given the context)",5,ramp over 256 decisions,100,700.81
+W2F,TrajD,1,redraw probability 0.001,100,637.7
+W2F,TrajD,2,redraw probability 0.001,100,655.56
+W2F,TrajD,3,redraw probability 0.001,100,679.63
+W2F,TrajD,4,redraw probability 0.001,100,617.1
+W2F,TrajD,5,redraw probability 0.001,100,641.23
+W2F,DALI-D-χ,1,redraw probability 0.001,100,583.78
+W2F,DALI-D-χ,2,redraw probability 0.001,100,556.87
+W2F,DALI-D-χ,3,redraw probability 0.001,100,602.38
+W2F,DALI-D-χ,4,redraw probability 0.001,100,631.88
+W2F,DALI-D-χ,5,redraw probability 0.001,100,703.78
+W2F,DALI-S,1,redraw probability 0.001,100,680.26
+W2F,DALI-S,2,redraw probability 0.001,100,652.46
+W2F,DALI-S,3,redraw probability 0.001,100,695.3
+W2F,DALI-S,4,redraw probability 0.001,100,596.21
+W2F,DALI-S,5,redraw probability 0.001,100,637.05
+W2F,DRAMA-HC,1,redraw probability 0.001,100,460.09
+W2F,DRAMA-HC,2,redraw probability 0.001,100,590.52
+W2F,DRAMA-HC,3,redraw probability 0.001,100,538.04
+W2F,DRAMA-HC,4,redraw probability 0.001,100,549.52
+W2F,DRAMA-HC,5,redraw probability 0.001,100,417.56
+W2F,DRAMA,1,redraw probability 0.001,100,501.68
+W2F,DRAMA,2,redraw probability 0.001,100,458.12
+W2F,DRAMA,3,redraw probability 0.001,100,416.55
+W2F,DRAMA,4,redraw probability 0.001,100,442.38
+W2F,DRAMA,5,redraw probability 0.001,100,483.22
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,100,793.85
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,100,756.57
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,100,767.59
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,100,826.08
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,100,752.35
+W3F,TrajD,1,redraw probability 0.001,100,608.08
+W3F,TrajD,2,redraw probability 0.001,100,544.83
+W3F,TrajD,3,redraw probability 0.001,100,549.54
+W3F,TrajD,4,redraw probability 0.001,100,508.55
+W3F,TrajD,5,redraw probability 0.001,100,563.26
+W3F,DALI-D-χ,1,redraw probability 0.001,100,567.86
+W3F,DALI-D-χ,2,redraw probability 0.001,100,564.41
+W3F,DALI-D-χ,3,redraw probability 0.001,100,568.11
+W3F,DALI-D-χ,4,redraw probability 0.001,100,539.03
+W3F,DALI-D-χ,5,redraw probability 0.001,100,668.86
+W3F,DALI-S,1,redraw probability 0.001,100,473.76
+W3F,DALI-S,2,redraw probability 0.001,100,593.0
+W3F,DALI-S,3,redraw probability 0.001,100,528.61
+W3F,DALI-S,4,redraw probability 0.001,100,575.64
+W3F,DALI-S,5,redraw probability 0.001,100,651.61
+W3F,DRAMA-HC,1,redraw probability 0.001,100,467.51
+W3F,DRAMA-HC,2,redraw probability 0.001,100,392.03
+W3F,DRAMA-HC,3,redraw probability 0.001,100,508.87
+W3F,DRAMA-HC,4,redraw probability 0.001,100,435.8
+W3F,DRAMA-HC,5,redraw probability 0.001,100,381.34
+W3F,DRAMA,1,redraw probability 0.001,100,328.96
+W3F,DRAMA,2,redraw probability 0.001,100,274.03
+W3F,DRAMA,3,redraw probability 0.001,100,381.8
+W3F,DRAMA,4,redraw probability 0.001,100,394.58
+W3F,DRAMA,5,redraw probability 0.001,100,407.56
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,100,758.46
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,100,762.24
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,100,771.77
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,100,805.1
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,100,753.57
+Q2F,TrajD,1,redraw probability 0.001,100,755.23
+Q2F,TrajD,2,redraw probability 0.001,100,735.97
+Q2F,TrajD,3,redraw probability 0.001,100,706.29
+Q2F,TrajD,4,redraw probability 0.001,100,745.23
+Q2F,TrajD,5,redraw probability 0.001,100,699.91
+Q2F,DALI-D-χ,1,redraw probability 0.001,100,767.82
+Q2F,DALI-D-χ,2,redraw probability 0.001,100,716.78
+Q2F,DALI-D-χ,3,redraw probability 0.001,100,685.7
+Q2F,DALI-D-χ,4,redraw probability 0.001,100,606.99
+Q2F,DALI-D-χ,5,redraw probability 0.001,100,743.43
+Q2F,DALI-S,1,redraw probability 0.001,100,633.17
+Q2F,DALI-S,2,redraw probability 0.001,100,734.34
+Q2F,DALI-S,3,redraw probability 0.001,100,590.53
+Q2F,DALI-S,4,redraw probability 0.001,100,765.69
+Q2F,DALI-S,5,redraw probability 0.001,100,770.2
+Q2F,DRAMA-HC,1,redraw probability 0.001,100,673.07
+Q2F,DRAMA-HC,2,redraw probability 0.001,100,615.54
+Q2F,DRAMA-HC,3,redraw probability 0.001,100,713.26
+Q2F,DRAMA-HC,4,redraw probability 0.001,100,691.04
+Q2F,DRAMA-HC,5,redraw probability 0.001,100,647.22
+Q2F,DRAMA,1,redraw probability 0.001,100,231.98
+Q2F,DRAMA,2,redraw probability 0.001,100,242.53
+Q2F,DRAMA,3,redraw probability 0.001,100,144.92
+Q2F,DRAMA,4,redraw probability 0.001,100,388.72
+Q2F,DRAMA,5,redraw probability 0.001,100,183.95
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,100,660.0
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,100,677.66
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,100,666.4
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,100,717.88
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,100,694.54
+WMix,TrajD,1,redraw probability 0.001,100,713.2
+WMix,TrajD,2,redraw probability 0.001,100,828.36
+WMix,TrajD,3,redraw probability 0.001,100,784.48
+WMix,TrajD,4,redraw probability 0.001,100,732.76
+WMix,TrajD,5,redraw probability 0.001,100,735.88
+WMix,DALI-D-χ,1,redraw probability 0.001,100,412.42
+WMix,DALI-D-χ,2,redraw probability 0.001,100,503.72
+WMix,DALI-D-χ,3,redraw probability 0.001,100,378.88
+WMix,DALI-D-χ,4,redraw probability 0.001,100,511.46
+WMix,DALI-D-χ,5,redraw probability 0.001,100,390.8
+WMix,DALI-S,1,redraw probability 0.001,100,428.0
+WMix,DALI-S,2,redraw probability 0.001,100,407.1
+WMix,DALI-S,3,redraw probability 0.001,100,379.3
+WMix,DALI-S,4,redraw probability 0.001,100,394.98
+WMix,DALI-S,5,redraw probability 0.001,100,393.29
+WMix,DRAMA-HC,1,redraw probability 0.001,100,317.96
+WMix,DRAMA-HC,2,redraw probability 0.001,100,301.3
+WMix,DRAMA-HC,3,redraw probability 0.001,100,327.31
+WMix,DRAMA-HC,4,redraw probability 0.001,100,459.37
+WMix,DRAMA-HC,5,redraw probability 0.001,100,275.07
+WMix,DRAMA,1,redraw probability 0.001,100,293.52
+WMix,DRAMA,2,redraw probability 0.001,100,409.97
+WMix,DRAMA,3,redraw probability 0.001,100,317.35
+WMix,DRAMA,4,redraw probability 0.001,100,411.18
+WMix,DRAMA,5,redraw probability 0.001,100,380.56
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,100,901.76
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,100,880.82
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,100,858.0
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,100,864.11
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,100,824.74
+QMix,TrajD,1,redraw probability 0.001,100,524.54
+QMix,TrajD,2,redraw probability 0.001,100,598.36
+QMix,TrajD,3,redraw probability 0.001,100,485.57
+QMix,TrajD,4,redraw probability 0.001,100,415.1
+QMix,TrajD,5,redraw probability 0.001,100,582.07
+QMix,DALI-D-χ,1,redraw probability 0.001,100,451.11
+QMix,DALI-D-χ,2,redraw probability 0.001,100,465.96
+QMix,DALI-D-χ,3,redraw probability 0.001,100,454.0
+QMix,DALI-D-χ,4,redraw probability 0.001,100,469.1
+QMix,DALI-D-χ,5,redraw probability 0.001,100,463.09
+QMix,DALI-S,1,redraw probability 0.001,100,466.22
+QMix,DALI-S,2,redraw probability 0.001,100,456.3
+QMix,DALI-S,3,redraw probability 0.001,100,453.23
+QMix,DALI-S,4,redraw probability 0.001,100,458.1
+QMix,DALI-S,5,redraw probability 0.001,100,458.66
+QMix,DRAMA-HC,1,redraw probability 0.001,100,429.46
+QMix,DRAMA-HC,2,redraw probability 0.001,100,419.17
+QMix,DRAMA-HC,3,redraw probability 0.001,100,386.39
+QMix,DRAMA-HC,4,redraw probability 0.001,100,451.42
+QMix,DRAMA-HC,5,redraw probability 0.001,100,441.06
+QMix,DRAMA,1,redraw probability 0.001,100,159.76
+QMix,DRAMA,2,redraw probability 0.001,100,197.91
+QMix,DRAMA,3,redraw probability 0.001,100,282.98
+QMix,DRAMA,4,redraw probability 0.001,100,196.54
+QMix,DRAMA,5,redraw probability 0.001,100,226.85
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.001,100,809.63
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.001,100,786.37
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.001,100,702.12
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.001,100,761.8
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.001,100,730.18
+W2F,TrajD,1,redraw probability 0.005,100,650.84
+W2F,TrajD,2,redraw probability 0.005,100,635.61
+W2F,TrajD,3,redraw probability 0.005,100,699.04
+W2F,TrajD,4,redraw probability 0.005,100,602.14
+W2F,TrajD,5,redraw probability 0.005,100,638.36
+W2F,DALI-D-χ,1,redraw probability 0.005,100,561.16
+W2F,DALI-D-χ,2,redraw probability 0.005,100,578.7
+W2F,DALI-D-χ,3,redraw probability 0.005,100,606.01
+W2F,DALI-D-χ,4,redraw probability 0.005,100,668.86
+W2F,DALI-D-χ,5,redraw probability 0.005,100,701.07
+W2F,DALI-S,1,redraw probability 0.005,100,618.11
+W2F,DALI-S,2,redraw probability 0.005,100,668.99
+W2F,DALI-S,3,redraw probability 0.005,100,692.8
+W2F,DALI-S,4,redraw probability 0.005,100,622.02
+W2F,DALI-S,5,redraw probability 0.005,100,624.24
+W2F,DRAMA-HC,1,redraw probability 0.005,100,480.42
+W2F,DRAMA-HC,2,redraw probability 0.005,100,569.97
+W2F,DRAMA-HC,3,redraw probability 0.005,100,563.9
+W2F,DRAMA-HC,4,redraw probability 0.005,100,528.9
+W2F,DRAMA-HC,5,redraw probability 0.005,100,416.83
+W2F,DRAMA,1,redraw probability 0.005,100,506.05
+W2F,DRAMA,2,redraw probability 0.005,100,442.87
+W2F,DRAMA,3,redraw probability 0.005,100,429.53
+W2F,DRAMA,4,redraw probability 0.005,100,432.86
+W2F,DRAMA,5,redraw probability 0.005,100,479.93
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,100,812.41
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,100,823.71
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,100,789.86
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,100,805.06
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,100,756.67
+W3F,TrajD,1,redraw probability 0.005,100,587.34
+W3F,TrajD,2,redraw probability 0.005,100,555.31
+W3F,TrajD,3,redraw probability 0.005,100,536.63
+W3F,TrajD,4,redraw probability 0.005,100,513.2
+W3F,TrajD,5,redraw probability 0.005,100,547.97
+W3F,DALI-D-χ,1,redraw probability 0.005,100,552.77
+W3F,DALI-D-χ,2,redraw probability 0.005,100,575.69
+W3F,DALI-D-χ,3,redraw probability 0.005,100,629.56
+W3F,DALI-D-χ,4,redraw probability 0.005,100,519.54
+W3F,DALI-D-χ,5,redraw probability 0.005,100,657.21
+W3F,DALI-S,1,redraw probability 0.005,100,539.04
+W3F,DALI-S,2,redraw probability 0.005,100,588.35
+W3F,DALI-S,3,redraw probability 0.005,100,481.05
+W3F,DALI-S,4,redraw probability 0.005,100,546.4
+W3F,DALI-S,5,redraw probability 0.005,100,606.35
+W3F,DRAMA-HC,1,redraw probability 0.005,100,465.92
+W3F,DRAMA-HC,2,redraw probability 0.005,100,398.3
+W3F,DRAMA-HC,3,redraw probability 0.005,100,501.11
+W3F,DRAMA-HC,4,redraw probability 0.005,100,429.12
+W3F,DRAMA-HC,5,redraw probability 0.005,100,357.55
+W3F,DRAMA,1,redraw probability 0.005,100,334.59
+W3F,DRAMA,2,redraw probability 0.005,100,299.51
+W3F,DRAMA,3,redraw probability 0.005,100,365.96
+W3F,DRAMA,4,redraw probability 0.005,100,399.03
+W3F,DRAMA,5,redraw probability 0.005,100,384.9
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,100,739.83
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,100,773.12
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,100,735.08
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,100,737.07
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,100,748.42
+Q2F,TrajD,1,redraw probability 0.005,100,766.67
+Q2F,TrajD,2,redraw probability 0.005,100,727.62
+Q2F,TrajD,3,redraw probability 0.005,100,699.4
+Q2F,TrajD,4,redraw probability 0.005,100,674.13
+Q2F,TrajD,5,redraw probability 0.005,100,670.51
+Q2F,DALI-D-χ,1,redraw probability 0.005,100,762.08
+Q2F,DALI-D-χ,2,redraw probability 0.005,100,719.78
+Q2F,DALI-D-χ,3,redraw probability 0.005,100,700.96
+Q2F,DALI-D-χ,4,redraw probability 0.005,100,605.16
+Q2F,DALI-D-χ,5,redraw probability 0.005,100,714.28
+Q2F,DALI-S,1,redraw probability 0.005,100,633.62
+Q2F,DALI-S,2,redraw probability 0.005,100,717.67
+Q2F,DALI-S,3,redraw probability 0.005,100,590.07
+Q2F,DALI-S,4,redraw probability 0.005,100,761.09
+Q2F,DALI-S,5,redraw probability 0.005,100,765.26
+Q2F,DRAMA-HC,1,redraw probability 0.005,100,698.24
+Q2F,DRAMA-HC,2,redraw probability 0.005,100,644.03
+Q2F,DRAMA-HC,3,redraw probability 0.005,100,754.02
+Q2F,DRAMA-HC,4,redraw probability 0.005,100,716.04
+Q2F,DRAMA-HC,5,redraw probability 0.005,100,703.44
+Q2F,DRAMA,1,redraw probability 0.005,100,246.28
+Q2F,DRAMA,2,redraw probability 0.005,100,239.4
+Q2F,DRAMA,3,redraw probability 0.005,100,149.13
+Q2F,DRAMA,4,redraw probability 0.005,100,442.88
+Q2F,DRAMA,5,redraw probability 0.005,100,184.48
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,100,660.72
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,100,696.42
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,100,674.64
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,100,715.0
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,100,706.78
+WMix,TrajD,1,redraw probability 0.005,100,666.81
+WMix,TrajD,2,redraw probability 0.005,100,783.1
+WMix,TrajD,3,redraw probability 0.005,100,763.63
+WMix,TrajD,4,redraw probability 0.005,100,691.24
+WMix,TrajD,5,redraw probability 0.005,100,696.68
+WMix,DALI-D-χ,1,redraw probability 0.005,100,401.58
+WMix,DALI-D-χ,2,redraw probability 0.005,100,455.6
+WMix,DALI-D-χ,3,redraw probability 0.005,100,386.02
+WMix,DALI-D-χ,4,redraw probability 0.005,100,443.14
+WMix,DALI-D-χ,5,redraw probability 0.005,100,431.39
+WMix,DALI-S,1,redraw probability 0.005,100,489.63
+WMix,DALI-S,2,redraw probability 0.005,100,438.04
+WMix,DALI-S,3,redraw probability 0.005,100,484.45
+WMix,DALI-S,4,redraw probability 0.005,100,380.0
+WMix,DALI-S,5,redraw probability 0.005,100,391.8
+WMix,DRAMA-HC,1,redraw probability 0.005,100,273.07
+WMix,DRAMA-HC,2,redraw probability 0.005,100,347.8
+WMix,DRAMA-HC,3,redraw probability 0.005,100,312.18
+WMix,DRAMA-HC,4,redraw probability 0.005,100,434.6
+WMix,DRAMA-HC,5,redraw probability 0.005,100,299.58
+WMix,DRAMA,1,redraw probability 0.005,100,323.8
+WMix,DRAMA,2,redraw probability 0.005,100,374.91
+WMix,DRAMA,3,redraw probability 0.005,100,303.52
+WMix,DRAMA,4,redraw probability 0.005,100,404.03
+WMix,DRAMA,5,redraw probability 0.005,100,352.74
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,100,860.34
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,100,864.39
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,100,844.1
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,100,845.61
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,100,798.93
+QMix,TrajD,1,redraw probability 0.005,100,497.41
+QMix,TrajD,2,redraw probability 0.005,100,587.99
+QMix,TrajD,3,redraw probability 0.005,100,484.02
+QMix,TrajD,4,redraw probability 0.005,100,416.08
+QMix,TrajD,5,redraw probability 0.005,100,559.56
+QMix,DALI-D-χ,1,redraw probability 0.005,100,452.79
+QMix,DALI-D-χ,2,redraw probability 0.005,100,457.42
+QMix,DALI-D-χ,3,redraw probability 0.005,100,468.41
+QMix,DALI-D-χ,4,redraw probability 0.005,100,458.78
+QMix,DALI-D-χ,5,redraw probability 0.005,100,462.14
+QMix,DALI-S,1,redraw probability 0.005,100,456.02
+QMix,DALI-S,2,redraw probability 0.005,100,467.29
+QMix,DALI-S,3,redraw probability 0.005,100,453.91
+QMix,DALI-S,4,redraw probability 0.005,100,456.1
+QMix,DALI-S,5,redraw probability 0.005,100,474.22
+QMix,DRAMA-HC,1,redraw probability 0.005,100,419.99
+QMix,DRAMA-HC,2,redraw probability 0.005,100,400.16
+QMix,DRAMA-HC,3,redraw probability 0.005,100,363.37
+QMix,DRAMA-HC,4,redraw probability 0.005,100,448.34
+QMix,DRAMA-HC,5,redraw probability 0.005,100,425.97
+QMix,DRAMA,1,redraw probability 0.005,100,167.24
+QMix,DRAMA,2,redraw probability 0.005,100,206.67
+QMix,DRAMA,3,redraw probability 0.005,100,289.39
+QMix,DRAMA,4,redraw probability 0.005,100,233.29
+QMix,DRAMA,5,redraw probability 0.005,100,231.89
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.005,100,834.36
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.005,100,809.03
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.005,100,703.1
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.005,100,770.92
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.005,100,773.01
+W2F,TrajD,1,redraw probability 0.012,100,638.87
+W2F,TrajD,2,redraw probability 0.012,100,632.65
+W2F,TrajD,3,redraw probability 0.012,100,654.08
+W2F,TrajD,4,redraw probability 0.012,100,592.55
+W2F,TrajD,5,redraw probability 0.012,100,626.04
+W2F,DALI-D-χ,1,redraw probability 0.012,100,538.09
+W2F,DALI-D-χ,2,redraw probability 0.012,100,593.59
+W2F,DALI-D-χ,3,redraw probability 0.012,100,583.59
+W2F,DALI-D-χ,4,redraw probability 0.012,100,646.49
+W2F,DALI-D-χ,5,redraw probability 0.012,100,673.68
+W2F,DALI-S,1,redraw probability 0.012,100,621.25
+W2F,DALI-S,2,redraw probability 0.012,100,648.08
+W2F,DALI-S,3,redraw probability 0.012,100,709.01
+W2F,DALI-S,4,redraw probability 0.012,100,582.82
+W2F,DALI-S,5,redraw probability 0.012,100,643.31
+W2F,DRAMA-HC,1,redraw probability 0.012,100,469.77
+W2F,DRAMA-HC,2,redraw probability 0.012,100,565.68
+W2F,DRAMA-HC,3,redraw probability 0.012,100,504.89
+W2F,DRAMA-HC,4,redraw probability 0.012,100,518.28
+W2F,DRAMA-HC,5,redraw probability 0.012,100,408.01
+W2F,DRAMA,1,redraw probability 0.012,100,505.89
+W2F,DRAMA,2,redraw probability 0.012,100,454.09
+W2F,DRAMA,3,redraw probability 0.012,100,401.17
+W2F,DRAMA,4,redraw probability 0.012,100,409.85
+W2F,DRAMA,5,redraw probability 0.012,100,454.22
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012,100,776.83
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012,100,800.23
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012,100,802.82
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012,100,781.12
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012,100,758.93
+W3F,TrajD,1,redraw probability 0.012,100,595.36
+W3F,TrajD,2,redraw probability 0.012,100,540.75
+W3F,TrajD,3,redraw probability 0.012,100,525.9
+W3F,TrajD,4,redraw probability 0.012,100,537.67
+W3F,TrajD,5,redraw probability 0.012,100,557.78
+W3F,DALI-D-χ,1,redraw probability 0.012,100,554.98
+W3F,DALI-D-χ,2,redraw probability 0.012,100,582.61
+W3F,DALI-D-χ,3,redraw probability 0.012,100,557.2
+W3F,DALI-D-χ,4,redraw probability 0.012,100,508.51
+W3F,DALI-D-χ,5,redraw probability 0.012,100,619.22
+W3F,DALI-S,1,redraw probability 0.012,100,487.96
+W3F,DALI-S,2,redraw probability 0.012,100,579.9
+W3F,DALI-S,3,redraw probability 0.012,100,434.62
+W3F,DALI-S,4,redraw probability 0.012,100,543.87
+W3F,DALI-S,5,redraw probability 0.012,100,597.42
+W3F,DRAMA-HC,1,redraw probability 0.012,100,465.87
+W3F,DRAMA-HC,2,redraw probability 0.012,100,391.77
+W3F,DRAMA-HC,3,redraw probability 0.012,100,477.78
+W3F,DRAMA-HC,4,redraw probability 0.012,100,458.93
+W3F,DRAMA-HC,5,redraw probability 0.012,100,363.94
+W3F,DRAMA,1,redraw probability 0.012,100,337.93
+W3F,DRAMA,2,redraw probability 0.012,100,286.43
+W3F,DRAMA,3,redraw probability 0.012,100,351.56
+W3F,DRAMA,4,redraw probability 0.012,100,405.5
+W3F,DRAMA,5,redraw probability 0.012,100,397.99
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012,100,773.21
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012,100,750.53
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012,100,751.67
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012,100,728.35
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012,100,762.49
+Q2F,TrajD,1,redraw probability 0.012,100,762.85
+Q2F,TrajD,2,redraw probability 0.012,100,674.54
+Q2F,TrajD,3,redraw probability 0.012,100,675.74
+Q2F,TrajD,4,redraw probability 0.012,100,699.86
+Q2F,TrajD,5,redraw probability 0.012,100,647.18
+Q2F,DALI-D-χ,1,redraw probability 0.012,100,767.84
+Q2F,DALI-D-χ,2,redraw probability 0.012,100,711.5
+Q2F,DALI-D-χ,3,redraw probability 0.012,100,692.79
+Q2F,DALI-D-χ,4,redraw probability 0.012,100,603.19
+Q2F,DALI-D-χ,5,redraw probability 0.012,100,723.26
+Q2F,DALI-S,1,redraw probability 0.012,100,643.08
+Q2F,DALI-S,2,redraw probability 0.012,100,737.31
+Q2F,DALI-S,3,redraw probability 0.012,100,614.87
+Q2F,DALI-S,4,redraw probability 0.012,100,761.81
+Q2F,DALI-S,5,redraw probability 0.012,100,758.47
+Q2F,DRAMA-HC,1,redraw probability 0.012,100,728.31
+Q2F,DRAMA-HC,2,redraw probability 0.012,100,678.51
+Q2F,DRAMA-HC,3,redraw probability 0.012,100,768.96
+Q2F,DRAMA-HC,4,redraw probability 0.012,100,748.44
+Q2F,DRAMA-HC,5,redraw probability 0.012,100,770.45
+Q2F,DRAMA,1,redraw probability 0.012,100,256.42
+Q2F,DRAMA,2,redraw probability 0.012,100,234.86
+Q2F,DRAMA,3,redraw probability 0.012,100,145.22
+Q2F,DRAMA,4,redraw probability 0.012,100,455.52
+Q2F,DRAMA,5,redraw probability 0.012,100,206.4
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012,100,669.75
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012,100,690.31
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012,100,666.64
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012,100,710.93
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012,100,700.15
+WMix,TrajD,1,redraw probability 0.012,100,630.77
+WMix,TrajD,2,redraw probability 0.012,100,740.57
+WMix,TrajD,3,redraw probability 0.012,100,710.48
+WMix,TrajD,4,redraw probability 0.012,100,657.95
+WMix,TrajD,5,redraw probability 0.012,100,662.24
+WMix,DALI-D-χ,1,redraw probability 0.012,100,429.32
+WMix,DALI-D-χ,2,redraw probability 0.012,100,458.45
+WMix,DALI-D-χ,3,redraw probability 0.012,100,386.36
+WMix,DALI-D-χ,4,redraw probability 0.012,100,402.41
+WMix,DALI-D-χ,5,redraw probability 0.012,100,418.93
+WMix,DALI-S,1,redraw probability 0.012,100,495.05
+WMix,DALI-S,2,redraw probability 0.012,100,372.23
+WMix,DALI-S,3,redraw probability 0.012,100,482.26
+WMix,DALI-S,4,redraw probability 0.012,100,439.0
+WMix,DALI-S,5,redraw probability 0.012,100,404.25
+WMix,DRAMA-HC,1,redraw probability 0.012,100,295.36
+WMix,DRAMA-HC,2,redraw probability 0.012,100,348.58
+WMix,DRAMA-HC,3,redraw probability 0.012,100,315.01
+WMix,DRAMA-HC,4,redraw probability 0.012,100,424.13
+WMix,DRAMA-HC,5,redraw probability 0.012,100,278.84
+WMix,DRAMA,1,redraw probability 0.012,100,324.67
+WMix,DRAMA,2,redraw probability 0.012,100,353.89
+WMix,DRAMA,3,redraw probability 0.012,100,314.43
+WMix,DRAMA,4,redraw probability 0.012,100,393.98
+WMix,DRAMA,5,redraw probability 0.012,100,367.2
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012,100,818.1
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012,100,817.48
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012,100,799.65
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012,100,791.87
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012,100,760.99
+QMix,TrajD,1,redraw probability 0.012,100,511.89
+QMix,TrajD,2,redraw probability 0.012,100,580.58
+QMix,TrajD,3,redraw probability 0.012,100,487.87
+QMix,TrajD,4,redraw probability 0.012,100,418.93
+QMix,TrajD,5,redraw probability 0.012,100,548.33
+QMix,DALI-D-χ,1,redraw probability 0.012,100,461.22
+QMix,DALI-D-χ,2,redraw probability 0.012,100,459.9
+QMix,DALI-D-χ,3,redraw probability 0.012,100,458.94
+QMix,DALI-D-χ,4,redraw probability 0.012,100,465.82
+QMix,DALI-D-χ,5,redraw probability 0.012,100,458.19
+QMix,DALI-S,1,redraw probability 0.012,100,459.23
+QMix,DALI-S,2,redraw probability 0.012,100,457.85
+QMix,DALI-S,3,redraw probability 0.012,100,461.47
+QMix,DALI-S,4,redraw probability 0.012,100,464.57
+QMix,DALI-S,5,redraw probability 0.012,100,467.39
+QMix,DRAMA-HC,1,redraw probability 0.012,100,433.35
+QMix,DRAMA-HC,2,redraw probability 0.012,100,415.76
+QMix,DRAMA-HC,3,redraw probability 0.012,100,370.17
+QMix,DRAMA-HC,4,redraw probability 0.012,100,444.21
+QMix,DRAMA-HC,5,redraw probability 0.012,100,447.87
+QMix,DRAMA,1,redraw probability 0.012,100,159.69
+QMix,DRAMA,2,redraw probability 0.012,100,218.99
+QMix,DRAMA,3,redraw probability 0.012,100,284.54
+QMix,DRAMA,4,redraw probability 0.012,100,225.61
+QMix,DRAMA,5,redraw probability 0.012,100,206.32
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.012,100,834.83
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.012,100,799.12
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.012,100,727.87
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.012,100,789.66
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.012,100,799.54
+W2F,TrajD,1,redraw probability 0.02,100,649.73
+W2F,TrajD,2,redraw probability 0.02,100,613.88
+W2F,TrajD,3,redraw probability 0.02,100,685.22
+W2F,TrajD,4,redraw probability 0.02,100,629.18
+W2F,TrajD,5,redraw probability 0.02,100,654.12
+W2F,DALI-D-χ,1,redraw probability 0.02,100,535.64
+W2F,DALI-D-χ,2,redraw probability 0.02,100,575.16
+W2F,DALI-D-χ,3,redraw probability 0.02,100,599.46
+W2F,DALI-D-χ,4,redraw probability 0.02,100,623.16
+W2F,DALI-D-χ,5,redraw probability 0.02,100,660.89
+W2F,DALI-S,1,redraw probability 0.02,100,610.54
+W2F,DALI-S,2,redraw probability 0.02,100,637.41
+W2F,DALI-S,3,redraw probability 0.02,100,681.62
+W2F,DALI-S,4,redraw probability 0.02,100,587.51
+W2F,DALI-S,5,redraw probability 0.02,100,623.73
+W2F,DRAMA-HC,1,redraw probability 0.02,100,482.04
+W2F,DRAMA-HC,2,redraw probability 0.02,100,530.78
+W2F,DRAMA-HC,3,redraw probability 0.02,100,522.53
+W2F,DRAMA-HC,4,redraw probability 0.02,100,538.75
+W2F,DRAMA-HC,5,redraw probability 0.02,100,433.54
+W2F,DRAMA,1,redraw probability 0.02,100,511.32
+W2F,DRAMA,2,redraw probability 0.02,100,411.56
+W2F,DRAMA,3,redraw probability 0.02,100,429.58
+W2F,DRAMA,4,redraw probability 0.02,100,437.0
+W2F,DRAMA,5,redraw probability 0.02,100,486.84
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.02,100,779.86
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.02,100,793.68
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.02,100,793.7
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.02,100,785.23
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.02,100,749.55
+W3F,TrajD,1,redraw probability 0.02,100,572.41
+W3F,TrajD,2,redraw probability 0.02,100,528.84
+W3F,TrajD,3,redraw probability 0.02,100,546.0
+W3F,TrajD,4,redraw probability 0.02,100,525.8
+W3F,TrajD,5,redraw probability 0.02,100,569.26
+W3F,DALI-D-χ,1,redraw probability 0.02,100,549.07
+W3F,DALI-D-χ,2,redraw probability 0.02,100,580.16
+W3F,DALI-D-χ,3,redraw probability 0.02,100,563.42
+W3F,DALI-D-χ,4,redraw probability 0.02,100,484.31
+W3F,DALI-D-χ,5,redraw probability 0.02,100,622.5
+W3F,DALI-S,1,redraw probability 0.02,100,500.4
+W3F,DALI-S,2,redraw probability 0.02,100,575.02
+W3F,DALI-S,3,redraw probability 0.02,100,439.78
+W3F,DALI-S,4,redraw probability 0.02,100,482.0
+W3F,DALI-S,5,redraw probability 0.02,100,591.14
+W3F,DRAMA-HC,1,redraw probability 0.02,100,441.35
+W3F,DRAMA-HC,2,redraw probability 0.02,100,384.56
+W3F,DRAMA-HC,3,redraw probability 0.02,100,481.67
+W3F,DRAMA-HC,4,redraw probability 0.02,100,450.29
+W3F,DRAMA-HC,5,redraw probability 0.02,100,384.11
+W3F,DRAMA,1,redraw probability 0.02,100,339.97
+W3F,DRAMA,2,redraw probability 0.02,100,280.62
+W3F,DRAMA,3,redraw probability 0.02,100,370.56
+W3F,DRAMA,4,redraw probability 0.02,100,403.84
+W3F,DRAMA,5,redraw probability 0.02,100,389.98
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.02,100,760.95
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.02,100,735.63
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.02,100,753.22
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.02,100,750.1
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.02,100,747.19
+Q2F,TrajD,1,redraw probability 0.02,100,747.39
+Q2F,TrajD,2,redraw probability 0.02,100,710.65
+Q2F,TrajD,3,redraw probability 0.02,100,712.53
+Q2F,TrajD,4,redraw probability 0.02,100,686.18
+Q2F,TrajD,5,redraw probability 0.02,100,631.37
+Q2F,DALI-D-χ,1,redraw probability 0.02,100,757.0
+Q2F,DALI-D-χ,2,redraw probability 0.02,100,712.85
+Q2F,DALI-D-χ,3,redraw probability 0.02,100,694.08
+Q2F,DALI-D-χ,4,redraw probability 0.02,100,605.48
+Q2F,DALI-D-χ,5,redraw probability 0.02,100,707.96
+Q2F,DALI-S,1,redraw probability 0.02,100,634.69
+Q2F,DALI-S,2,redraw probability 0.02,100,736.52
+Q2F,DALI-S,3,redraw probability 0.02,100,573.02
+Q2F,DALI-S,4,redraw probability 0.02,100,780.55
+Q2F,DALI-S,5,redraw probability 0.02,100,767.31
+Q2F,DRAMA-HC,1,redraw probability 0.02,100,718.6
+Q2F,DRAMA-HC,2,redraw probability 0.02,100,726.82
+Q2F,DRAMA-HC,3,redraw probability 0.02,100,764.63
+Q2F,DRAMA-HC,4,redraw probability 0.02,100,717.53
+Q2F,DRAMA-HC,5,redraw probability 0.02,100,752.75
+Q2F,DRAMA,1,redraw probability 0.02,100,263.95
+Q2F,DRAMA,2,redraw probability 0.02,100,240.97
+Q2F,DRAMA,3,redraw probability 0.02,100,150.15
+Q2F,DRAMA,4,redraw probability 0.02,100,410.01
+Q2F,DRAMA,5,redraw probability 0.02,100,217.67
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.02,100,666.15
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.02,100,695.25
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.02,100,660.3
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.02,100,707.07
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.02,100,704.46
+WMix,TrajD,1,redraw probability 0.02,100,595.03
+WMix,TrajD,2,redraw probability 0.02,100,680.76
+WMix,TrajD,3,redraw probability 0.02,100,668.06
+WMix,TrajD,4,redraw probability 0.02,100,604.58
+WMix,TrajD,5,redraw probability 0.02,100,619.95
+WMix,DALI-D-χ,1,redraw probability 0.02,100,431.6
+WMix,DALI-D-χ,2,redraw probability 0.02,100,457.07
+WMix,DALI-D-χ,3,redraw probability 0.02,100,385.55
+WMix,DALI-D-χ,4,redraw probability 0.02,100,417.2
+WMix,DALI-D-χ,5,redraw probability 0.02,100,415.71
+WMix,DALI-S,1,redraw probability 0.02,100,468.47
+WMix,DALI-S,2,redraw probability 0.02,100,380.19
+WMix,DALI-S,3,redraw probability 0.02,100,473.82
+WMix,DALI-S,4,redraw probability 0.02,100,445.11
+WMix,DALI-S,5,redraw probability 0.02,100,402.98
+WMix,DRAMA-HC,1,redraw probability 0.02,100,292.6
+WMix,DRAMA-HC,2,redraw probability 0.02,100,329.28
+WMix,DRAMA-HC,3,redraw probability 0.02,100,312.61
+WMix,DRAMA-HC,4,redraw probability 0.02,100,417.3
+WMix,DRAMA-HC,5,redraw probability 0.02,100,282.25
+WMix,DRAMA,1,redraw probability 0.02,100,321.88
+WMix,DRAMA,2,redraw probability 0.02,100,368.49
+WMix,DRAMA,3,redraw probability 0.02,100,317.66
+WMix,DRAMA,4,redraw probability 0.02,100,392.31
+WMix,DRAMA,5,redraw probability 0.02,100,364.11
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.02,100,770.42
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.02,100,773.01
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.02,100,766.26
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.02,100,748.57
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.02,100,731.06
+QMix,TrajD,1,redraw probability 0.02,100,495.85
+QMix,TrajD,2,redraw probability 0.02,100,571.65
+QMix,TrajD,3,redraw probability 0.02,100,471.86
+QMix,TrajD,4,redraw probability 0.02,100,428.72
+QMix,TrajD,5,redraw probability 0.02,100,542.38
+QMix,DALI-D-χ,1,redraw probability 0.02,100,442.79
+QMix,DALI-D-χ,2,redraw probability 0.02,100,459.01
+QMix,DALI-D-χ,3,redraw probability 0.02,100,458.11
+QMix,DALI-D-χ,4,redraw probability 0.02,100,468.81
+QMix,DALI-D-χ,5,redraw probability 0.02,100,449.39
+QMix,DALI-S,1,redraw probability 0.02,100,455.98
+QMix,DALI-S,2,redraw probability 0.02,100,459.48
+QMix,DALI-S,3,redraw probability 0.02,100,461.29
+QMix,DALI-S,4,redraw probability 0.02,100,463.72
+QMix,DALI-S,5,redraw probability 0.02,100,471.44
+QMix,DRAMA-HC,1,redraw probability 0.02,100,422.78
+QMix,DRAMA-HC,2,redraw probability 0.02,100,437.41
+QMix,DRAMA-HC,3,redraw probability 0.02,100,386.35
+QMix,DRAMA-HC,4,redraw probability 0.02,100,435.42
+QMix,DRAMA-HC,5,redraw probability 0.02,100,436.83
+QMix,DRAMA,1,redraw probability 0.02,100,185.38
+QMix,DRAMA,2,redraw probability 0.02,100,234.07
+QMix,DRAMA,3,redraw probability 0.02,100,292.41
+QMix,DRAMA,4,redraw probability 0.02,100,228.57
+QMix,DRAMA,5,redraw probability 0.02,100,238.2
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.02,100,833.21
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.02,100,798.48
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.02,100,733.5
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.02,100,770.94
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.02,100,785.2
+W2F,TrajD,1,redraw probability 0.03,100,604.6
+W2F,TrajD,2,redraw probability 0.03,100,610.62
+W2F,TrajD,3,redraw probability 0.03,100,667.34
+W2F,TrajD,4,redraw probability 0.03,100,596.35
+W2F,TrajD,5,redraw probability 0.03,100,614.54
+W2F,DALI-D-χ,1,redraw probability 0.03,100,559.52
+W2F,DALI-D-χ,2,redraw probability 0.03,100,573.45
+W2F,DALI-D-χ,3,redraw probability 0.03,100,579.93
+W2F,DALI-D-χ,4,redraw probability 0.03,100,602.13
+W2F,DALI-D-χ,5,redraw probability 0.03,100,662.59
+W2F,DALI-S,1,redraw probability 0.03,100,606.03
+W2F,DALI-S,2,redraw probability 0.03,100,635.9
+W2F,DALI-S,3,redraw probability 0.03,100,659.05
+W2F,DALI-S,4,redraw probability 0.03,100,576.7
+W2F,DALI-S,5,redraw probability 0.03,100,617.87
+W2F,DRAMA-HC,1,redraw probability 0.03,100,447.61
+W2F,DRAMA-HC,2,redraw probability 0.03,100,511.49
+W2F,DRAMA-HC,3,redraw probability 0.03,100,503.04
+W2F,DRAMA-HC,4,redraw probability 0.03,100,513.69
+W2F,DRAMA-HC,5,redraw probability 0.03,100,410.17
+W2F,DRAMA,1,redraw probability 0.03,100,455.16
+W2F,DRAMA,2,redraw probability 0.03,100,392.25
+W2F,DRAMA,3,redraw probability 0.03,100,409.29
+W2F,DRAMA,4,redraw probability 0.03,100,405.25
+W2F,DRAMA,5,redraw probability 0.03,100,444.18
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.03,100,802.21
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.03,100,781.89
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.03,100,782.94
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.03,100,782.69
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.03,100,736.61
+Q2F,TrajD,1,redraw probability 0.03,100,741.07
+Q2F,TrajD,2,redraw probability 0.03,100,700.81
+Q2F,TrajD,3,redraw probability 0.03,100,662.18
+Q2F,TrajD,4,redraw probability 0.03,100,667.43
+Q2F,TrajD,5,redraw probability 0.03,100,633.19
+Q2F,DALI-D-χ,1,redraw probability 0.03,100,775.77
+Q2F,DALI-D-χ,2,redraw probability 0.03,100,717.06
+Q2F,DALI-D-χ,3,redraw probability 0.03,100,675.37
+Q2F,DALI-D-χ,4,redraw probability 0.03,100,599.69
+Q2F,DALI-D-χ,5,redraw probability 0.03,100,722.14
+Q2F,DALI-S,1,redraw probability 0.03,100,642.95
+Q2F,DALI-S,2,redraw probability 0.03,100,718.03
+Q2F,DALI-S,3,redraw probability 0.03,100,599.43
+Q2F,DALI-S,4,redraw probability 0.03,100,762.73
+Q2F,DALI-S,5,redraw probability 0.03,100,761.64
+Q2F,DRAMA-HC,1,redraw probability 0.03,100,707.94
+Q2F,DRAMA-HC,2,redraw probability 0.03,100,724.38
+Q2F,DRAMA-HC,3,redraw probability 0.03,100,770.84
+Q2F,DRAMA-HC,4,redraw probability 0.03,100,768.57
+Q2F,DRAMA-HC,5,redraw probability 0.03,100,767.37
+Q2F,DRAMA,1,redraw probability 0.03,100,246.76
+Q2F,DRAMA,2,redraw probability 0.03,100,253.57
+Q2F,DRAMA,3,redraw probability 0.03,100,145.86
+Q2F,DRAMA,4,redraw probability 0.03,100,458.89
+Q2F,DRAMA,5,redraw probability 0.03,100,192.38
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.03,100,661.74
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.03,100,683.63
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.03,100,659.4
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.03,100,710.17
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.03,100,708.34
+WMix,TrajD,1,redraw probability 0.03,100,574.35
+WMix,TrajD,2,redraw probability 0.03,100,652.09
+WMix,TrajD,3,redraw probability 0.03,100,642.21
+WMix,TrajD,4,redraw probability 0.03,100,594.11
+WMix,TrajD,5,redraw probability 0.03,100,580.0
+WMix,DALI-D-χ,1,redraw probability 0.03,100,426.02
+WMix,DALI-D-χ,2,redraw probability 0.03,100,446.65
+WMix,DALI-D-χ,3,redraw probability 0.03,100,380.4
+WMix,DALI-D-χ,4,redraw probability 0.03,100,413.68
+WMix,DALI-D-χ,5,redraw probability 0.03,100,425.11
+WMix,DALI-S,1,redraw probability 0.03,100,481.8
+WMix,DALI-S,2,redraw probability 0.03,100,399.66
+WMix,DALI-S,3,redraw probability 0.03,100,440.77
+WMix,DALI-S,4,redraw probability 0.03,100,457.17
+WMix,DALI-S,5,redraw probability 0.03,100,397.81
+WMix,DRAMA-HC,1,redraw probability 0.03,100,284.95
+WMix,DRAMA-HC,2,redraw probability 0.03,100,337.2
+WMix,DRAMA-HC,3,redraw probability 0.03,100,294.79
+WMix,DRAMA-HC,4,redraw probability 0.03,100,391.84
+WMix,DRAMA-HC,5,redraw probability 0.03,100,279.82
+WMix,DRAMA,1,redraw probability 0.03,100,323.16
+WMix,DRAMA,2,redraw probability 0.03,100,361.73
+WMix,DRAMA,3,redraw probability 0.03,100,304.46
+WMix,DRAMA,4,redraw probability 0.03,100,371.64
+WMix,DRAMA,5,redraw probability 0.03,100,367.5
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.03,100,728.0
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.03,100,721.31
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.03,100,738.33
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.03,100,709.69
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.03,100,671.26
+QMix,TrajD,1,redraw probability 0.03,100,503.62
+QMix,TrajD,2,redraw probability 0.03,100,564.55
+QMix,TrajD,3,redraw probability 0.03,100,477.17
+QMix,TrajD,4,redraw probability 0.03,100,429.27
+QMix,TrajD,5,redraw probability 0.03,100,527.64
+QMix,DALI-D-χ,1,redraw probability 0.03,100,459.01
+QMix,DALI-D-χ,2,redraw probability 0.03,100,460.05
+QMix,DALI-D-χ,3,redraw probability 0.03,100,462.89
+QMix,DALI-D-χ,4,redraw probability 0.03,100,458.05
+QMix,DALI-D-χ,5,redraw probability 0.03,100,461.0
+QMix,DALI-S,1,redraw probability 0.03,100,455.75
+QMix,DALI-S,2,redraw probability 0.03,100,456.51
+QMix,DALI-S,3,redraw probability 0.03,100,462.91
+QMix,DALI-S,4,redraw probability 0.03,100,463.1
+QMix,DALI-S,5,redraw probability 0.03,100,467.36
+QMix,DRAMA-HC,1,redraw probability 0.03,100,423.59
+QMix,DRAMA-HC,2,redraw probability 0.03,100,421.06
+QMix,DRAMA-HC,3,redraw probability 0.03,100,387.24
+QMix,DRAMA-HC,4,redraw probability 0.03,100,430.98
+QMix,DRAMA-HC,5,redraw probability 0.03,100,446.4
+QMix,DRAMA,1,redraw probability 0.03,100,160.91
+QMix,DRAMA,2,redraw probability 0.03,100,212.89
+QMix,DRAMA,3,redraw probability 0.03,100,287.7
+QMix,DRAMA,4,redraw probability 0.03,100,226.38
+QMix,DRAMA,5,redraw probability 0.03,100,220.95
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.03,100,816.47
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.03,100,787.7
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.03,100,723.45
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.03,100,760.84
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.03,100,774.51
+W2F,TrajD,1,redraw probability 0.05,100,601.54
+W2F,TrajD,2,redraw probability 0.05,100,612.48
+W2F,TrajD,3,redraw probability 0.05,100,655.27
+W2F,TrajD,4,redraw probability 0.05,100,591.9
+W2F,TrajD,5,redraw probability 0.05,100,614.78
+W2F,DALI-D-χ,1,redraw probability 0.05,100,503.26
+W2F,DALI-D-χ,2,redraw probability 0.05,100,554.09
+W2F,DALI-D-χ,3,redraw probability 0.05,100,540.6
+W2F,DALI-D-χ,4,redraw probability 0.05,100,564.37
+W2F,DALI-D-χ,5,redraw probability 0.05,100,642.96
+W2F,DALI-S,1,redraw probability 0.05,100,603.01
+W2F,DALI-S,2,redraw probability 0.05,100,583.73
+W2F,DALI-S,3,redraw probability 0.05,100,651.3
+W2F,DALI-S,4,redraw probability 0.05,100,554.79
+W2F,DALI-S,5,redraw probability 0.05,100,585.85
+W2F,DRAMA-HC,1,redraw probability 0.05,100,453.42
+W2F,DRAMA-HC,2,redraw probability 0.05,100,522.77
+W2F,DRAMA-HC,3,redraw probability 0.05,100,481.07
+W2F,DRAMA-HC,4,redraw probability 0.05,100,502.06
+W2F,DRAMA-HC,5,redraw probability 0.05,100,418.76
+W2F,DRAMA,1,redraw probability 0.05,100,454.09
+W2F,DRAMA,2,redraw probability 0.05,100,407.85
+W2F,DRAMA,3,redraw probability 0.05,100,384.13
+W2F,DRAMA,4,redraw probability 0.05,100,386.98
+W2F,DRAMA,5,redraw probability 0.05,100,444.23
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.05,100,770.23
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.05,100,775.78
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.05,100,764.72
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.05,100,760.0
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.05,100,727.48
+W3F,TrajD,1,redraw probability 0.05,100,555.6
+W3F,TrajD,2,redraw probability 0.05,100,534.95
+W3F,TrajD,3,redraw probability 0.05,100,511.67
+W3F,TrajD,4,redraw probability 0.05,100,499.52
+W3F,TrajD,5,redraw probability 0.05,100,511.13
+W3F,DALI-D-χ,1,redraw probability 0.05,100,521.72
+W3F,DALI-D-χ,2,redraw probability 0.05,100,533.33
+W3F,DALI-D-χ,3,redraw probability 0.05,100,526.62
+W3F,DALI-D-χ,4,redraw probability 0.05,100,487.99
+W3F,DALI-D-χ,5,redraw probability 0.05,100,574.03
+W3F,DALI-S,1,redraw probability 0.05,100,480.21
+W3F,DALI-S,2,redraw probability 0.05,100,548.77
+W3F,DALI-S,3,redraw probability 0.05,100,420.53
+W3F,DALI-S,4,redraw probability 0.05,100,477.15
+W3F,DALI-S,5,redraw probability 0.05,100,536.47
+W3F,DRAMA-HC,1,redraw probability 0.05,100,409.93
+W3F,DRAMA-HC,2,redraw probability 0.05,100,380.33
+W3F,DRAMA-HC,3,redraw probability 0.05,100,460.12
+W3F,DRAMA-HC,4,redraw probability 0.05,100,410.28
+W3F,DRAMA-HC,5,redraw probability 0.05,100,378.52
+W3F,DRAMA,1,redraw probability 0.05,100,304.04
+W3F,DRAMA,2,redraw probability 0.05,100,292.43
+W3F,DRAMA,3,redraw probability 0.05,100,334.12
+W3F,DRAMA,4,redraw probability 0.05,100,378.44
+W3F,DRAMA,5,redraw probability 0.05,100,382.38
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.05,100,738.25
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.05,100,724.12
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.05,100,722.03
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.05,100,713.63
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.05,100,714.61
+Q2F,TrajD,1,redraw probability 0.05,100,720.06
+Q2F,TrajD,2,redraw probability 0.05,100,680.14
+Q2F,TrajD,3,redraw probability 0.05,100,644.56
+Q2F,TrajD,4,redraw probability 0.05,100,675.34
+Q2F,TrajD,5,redraw probability 0.05,100,640.89
+Q2F,DALI-D-χ,1,redraw probability 0.05,100,758.0
+Q2F,DALI-D-χ,2,redraw probability 0.05,100,717.79
+Q2F,DALI-D-χ,3,redraw probability 0.05,100,683.35
+Q2F,DALI-D-χ,4,redraw probability 0.05,100,595.96
+Q2F,DALI-D-χ,5,redraw probability 0.05,100,714.09
+Q2F,DALI-S,1,redraw probability 0.05,100,605.13
+Q2F,DALI-S,2,redraw probability 0.05,100,726.57
+Q2F,DALI-S,3,redraw probability 0.05,100,590.6
+Q2F,DALI-S,4,redraw probability 0.05,100,768.48
+Q2F,DALI-S,5,redraw probability 0.05,100,752.21
+Q2F,DRAMA-HC,1,redraw probability 0.05,100,733.59
+Q2F,DRAMA-HC,2,redraw probability 0.05,100,691.7
+Q2F,DRAMA-HC,3,redraw probability 0.05,100,804.72
+Q2F,DRAMA-HC,4,redraw probability 0.05,100,773.62
+Q2F,DRAMA-HC,5,redraw probability 0.05,100,755.42
+Q2F,DRAMA,1,redraw probability 0.05,100,266.88
+Q2F,DRAMA,2,redraw probability 0.05,100,259.84
+Q2F,DRAMA,3,redraw probability 0.05,100,147.95
+Q2F,DRAMA,4,redraw probability 0.05,100,455.29
+Q2F,DRAMA,5,redraw probability 0.05,100,245.19
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.05,100,656.08
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.05,100,663.81
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.05,100,657.57
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.05,100,716.03
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.05,100,706.14
+WMix,TrajD,1,redraw probability 0.05,100,519.07
+WMix,TrajD,2,redraw probability 0.05,100,569.72
+WMix,TrajD,3,redraw probability 0.05,100,591.47
+WMix,TrajD,4,redraw probability 0.05,100,547.96
+WMix,TrajD,5,redraw probability 0.05,100,537.59
+WMix,DALI-D-χ,1,redraw probability 0.05,100,416.12
+WMix,DALI-D-χ,2,redraw probability 0.05,100,450.88
+WMix,DALI-D-χ,3,redraw probability 0.05,100,396.57
+WMix,DALI-D-χ,4,redraw probability 0.05,100,407.62
+WMix,DALI-D-χ,5,redraw probability 0.05,100,419.35
+WMix,DALI-S,1,redraw probability 0.05,100,470.46
+WMix,DALI-S,2,redraw probability 0.05,100,390.81
+WMix,DALI-S,3,redraw probability 0.05,100,455.59
+WMix,DALI-S,4,redraw probability 0.05,100,433.06
+WMix,DALI-S,5,redraw probability 0.05,100,382.39
+WMix,DRAMA-HC,1,redraw probability 0.05,100,278.42
+WMix,DRAMA-HC,2,redraw probability 0.05,100,347.37
+WMix,DRAMA-HC,3,redraw probability 0.05,100,290.91
+WMix,DRAMA-HC,4,redraw probability 0.05,100,408.66
+WMix,DRAMA-HC,5,redraw probability 0.05,100,277.16
+WMix,DRAMA,1,redraw probability 0.05,100,313.74
+WMix,DRAMA,2,redraw probability 0.05,100,366.42
+WMix,DRAMA,3,redraw probability 0.05,100,297.83
+WMix,DRAMA,4,redraw probability 0.05,100,375.83
+WMix,DRAMA,5,redraw probability 0.05,100,366.88
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.05,100,665.15
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.05,100,660.13
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.05,100,662.61
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.05,100,634.08
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.05,100,626.71
+QMix,TrajD,1,redraw probability 0.05,100,499.97
+QMix,TrajD,2,redraw probability 0.05,100,531.13
+QMix,TrajD,3,redraw probability 0.05,100,453.12
+QMix,TrajD,4,redraw probability 0.05,100,415.64
+QMix,TrajD,5,redraw probability 0.05,100,510.76
+QMix,DALI-D-χ,1,redraw probability 0.05,100,450.53
+QMix,DALI-D-χ,2,redraw probability 0.05,100,456.6
+QMix,DALI-D-χ,3,redraw probability 0.05,100,451.59
+QMix,DALI-D-χ,4,redraw probability 0.05,100,462.72
+QMix,DALI-D-χ,5,redraw probability 0.05,100,456.99
+QMix,DALI-S,1,redraw probability 0.05,100,462.38
+QMix,DALI-S,2,redraw probability 0.05,100,462.99
+QMix,DALI-S,3,redraw probability 0.05,100,453.78
+QMix,DALI-S,4,redraw probability 0.05,100,466.37
+QMix,DALI-S,5,redraw probability 0.05,100,461.42
+QMix,DRAMA-HC,1,redraw probability 0.05,100,422.59
+QMix,DRAMA-HC,2,redraw probability 0.05,100,407.44
+QMix,DRAMA-HC,3,redraw probability 0.05,100,404.41
+QMix,DRAMA-HC,4,redraw probability 0.05,100,445.29
+QMix,DRAMA-HC,5,redraw probability 0.05,100,453.37
+QMix,DRAMA,1,redraw probability 0.05,100,177.22
+QMix,DRAMA,2,redraw probability 0.05,100,214.25
+QMix,DRAMA,3,redraw probability 0.05,100,293.83
+QMix,DRAMA,4,redraw probability 0.05,100,235.7
+QMix,DRAMA,5,redraw probability 0.05,100,245.21
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.05,100,790.48
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.05,100,747.05
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.05,100,698.79
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.05,100,727.7
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.05,100,716.58
+W2F,TrajD,1,redraw probability 0.1,100,570.21
+W2F,TrajD,2,redraw probability 0.1,100,585.58
+W2F,TrajD,3,redraw probability 0.1,100,639.94
+W2F,TrajD,4,redraw probability 0.1,100,578.38
+W2F,TrajD,5,redraw probability 0.1,100,583.63
+W2F,DALI-D-χ,1,redraw probability 0.1,100,486.03
+W2F,DALI-D-χ,2,redraw probability 0.1,100,507.49
+W2F,DALI-D-χ,3,redraw probability 0.1,100,517.03
+W2F,DALI-D-χ,4,redraw probability 0.1,100,552.01
+W2F,DALI-D-χ,5,redraw probability 0.1,100,619.97
+W2F,DALI-S,1,redraw probability 0.1,100,572.81
+W2F,DALI-S,2,redraw probability 0.1,100,563.26
+W2F,DALI-S,3,redraw probability 0.1,100,625.34
+W2F,DALI-S,4,redraw probability 0.1,100,535.06
+W2F,DALI-S,5,redraw probability 0.1,100,570.4
+W2F,DRAMA-HC,1,redraw probability 0.1,100,440.03
+W2F,DRAMA-HC,2,redraw probability 0.1,100,487.72
+W2F,DRAMA-HC,3,redraw probability 0.1,100,448.87
+W2F,DRAMA-HC,4,redraw probability 0.1,100,475.75
+W2F,DRAMA-HC,5,redraw probability 0.1,100,393.76
+W2F,DRAMA,1,redraw probability 0.1,100,437.52
+W2F,DRAMA,2,redraw probability 0.1,100,378.87
+W2F,DRAMA,3,redraw probability 0.1,100,382.28
+W2F,DRAMA,4,redraw probability 0.1,100,375.64
+W2F,DRAMA,5,redraw probability 0.1,100,404.96
+W2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.1,100,757.05
+W2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.1,100,782.55
+W2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.1,100,757.27
+W2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.1,100,743.28
+W2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.1,100,719.54
+W3F,TrajD,1,redraw probability 0.1,100,541.98
+W3F,TrajD,2,redraw probability 0.1,100,541.95
+W3F,TrajD,3,redraw probability 0.1,100,492.27
+W3F,TrajD,4,redraw probability 0.1,100,514.57
+W3F,TrajD,5,redraw probability 0.1,100,496.15
+W3F,DALI-D-χ,1,redraw probability 0.1,100,489.19
+W3F,DALI-D-χ,2,redraw probability 0.1,100,552.61
+W3F,DALI-D-χ,3,redraw probability 0.1,100,551.62
+W3F,DALI-D-χ,4,redraw probability 0.1,100,448.43
+W3F,DALI-D-χ,5,redraw probability 0.1,100,554.0
+W3F,DALI-S,1,redraw probability 0.1,100,461.1
+W3F,DALI-S,2,redraw probability 0.1,100,525.86
+W3F,DALI-S,3,redraw probability 0.1,100,395.55
+W3F,DALI-S,4,redraw probability 0.1,100,468.67
+W3F,DALI-S,5,redraw probability 0.1,100,521.86
+W3F,DRAMA-HC,1,redraw probability 0.1,100,421.91
+W3F,DRAMA-HC,2,redraw probability 0.1,100,375.29
+W3F,DRAMA-HC,3,redraw probability 0.1,100,429.26
+W3F,DRAMA-HC,4,redraw probability 0.1,100,417.74
+W3F,DRAMA-HC,5,redraw probability 0.1,100,368.58
+W3F,DRAMA,1,redraw probability 0.1,100,313.23
+W3F,DRAMA,2,redraw probability 0.1,100,302.26
+W3F,DRAMA,3,redraw probability 0.1,100,328.9
+W3F,DRAMA,4,redraw probability 0.1,100,390.46
+W3F,DRAMA,5,redraw probability 0.1,100,363.67
+W3F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.1,100,718.86
+W3F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.1,100,706.49
+W3F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.1,100,713.41
+W3F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.1,100,703.36
+W3F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.1,100,691.27
+Q2F,TrajD,1,redraw probability 0.1,100,720.84
+Q2F,TrajD,2,redraw probability 0.1,100,669.1
+Q2F,TrajD,3,redraw probability 0.1,100,632.05
+Q2F,TrajD,4,redraw probability 0.1,100,661.05
+Q2F,TrajD,5,redraw probability 0.1,100,626.52
+Q2F,DALI-D-χ,1,redraw probability 0.1,100,756.17
+Q2F,DALI-D-χ,2,redraw probability 0.1,100,706.82
+Q2F,DALI-D-χ,3,redraw probability 0.1,100,683.61
+Q2F,DALI-D-χ,4,redraw probability 0.1,100,588.77
+Q2F,DALI-D-χ,5,redraw probability 0.1,100,715.47
+Q2F,DALI-S,1,redraw probability 0.1,100,603.69
+Q2F,DALI-S,2,redraw probability 0.1,100,715.2
+Q2F,DALI-S,3,redraw probability 0.1,100,588.72
+Q2F,DALI-S,4,redraw probability 0.1,100,753.73
+Q2F,DALI-S,5,redraw probability 0.1,100,753.57
+Q2F,DRAMA-HC,1,redraw probability 0.1,100,724.86
+Q2F,DRAMA-HC,2,redraw probability 0.1,100,737.6
+Q2F,DRAMA-HC,3,redraw probability 0.1,100,792.42
+Q2F,DRAMA-HC,4,redraw probability 0.1,100,752.53
+Q2F,DRAMA-HC,5,redraw probability 0.1,100,759.86
+Q2F,DRAMA,1,redraw probability 0.1,100,295.36
+Q2F,DRAMA,2,redraw probability 0.1,100,259.71
+Q2F,DRAMA,3,redraw probability 0.1,100,145.5
+Q2F,DRAMA,4,redraw probability 0.1,100,458.84
+Q2F,DRAMA,5,redraw probability 0.1,100,241.23
+Q2F,"cRSSM-D (oracle, given the context)",1,redraw probability 0.1,100,650.35
+Q2F,"cRSSM-D (oracle, given the context)",2,redraw probability 0.1,100,690.98
+Q2F,"cRSSM-D (oracle, given the context)",3,redraw probability 0.1,100,667.65
+Q2F,"cRSSM-D (oracle, given the context)",4,redraw probability 0.1,100,713.76
+Q2F,"cRSSM-D (oracle, given the context)",5,redraw probability 0.1,100,709.77
+WMix,TrajD,1,redraw probability 0.1,100,454.14
+WMix,TrajD,2,redraw probability 0.1,100,514.41
+WMix,TrajD,3,redraw probability 0.1,100,495.31
+WMix,TrajD,4,redraw probability 0.1,100,481.68
+WMix,TrajD,5,redraw probability 0.1,100,474.88
+WMix,DALI-D-χ,1,redraw probability 0.1,100,410.6
+WMix,DALI-D-χ,2,redraw probability 0.1,100,457.07
+WMix,DALI-D-χ,3,redraw probability 0.1,100,368.23
+WMix,DALI-D-χ,4,redraw probability 0.1,100,395.73
+WMix,DALI-D-χ,5,redraw probability 0.1,100,405.05
+WMix,DALI-S,1,redraw probability 0.1,100,463.97
+WMix,DALI-S,2,redraw probability 0.1,100,400.15
+WMix,DALI-S,3,redraw probability 0.1,100,443.72
+WMix,DALI-S,4,redraw probability 0.1,100,431.75
+WMix,DALI-S,5,redraw probability 0.1,100,370.0
+WMix,DRAMA-HC,1,redraw probability 0.1,100,288.52
+WMix,DRAMA-HC,2,redraw probability 0.1,100,329.35
+WMix,DRAMA-HC,3,redraw probability 0.1,100,298.61
+WMix,DRAMA-HC,4,redraw probability 0.1,100,400.98
+WMix,DRAMA-HC,5,redraw probability 0.1,100,270.99
+WMix,DRAMA,1,redraw probability 0.1,100,313.83
+WMix,DRAMA,2,redraw probability 0.1,100,350.88
+WMix,DRAMA,3,redraw probability 0.1,100,299.67
+WMix,DRAMA,4,redraw probability 0.1,100,378.96
+WMix,DRAMA,5,redraw probability 0.1,100,360.8
+WMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.1,100,556.75
+WMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.1,100,553.34
+WMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.1,100,562.82
+WMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.1,100,539.37
+WMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.1,100,545.57
+QMix,TrajD,1,redraw probability 0.1,100,476.94
+QMix,TrajD,2,redraw probability 0.1,100,496.49
+QMix,TrajD,3,redraw probability 0.1,100,437.54
+QMix,TrajD,4,redraw probability 0.1,100,399.8
+QMix,TrajD,5,redraw probability 0.1,100,453.35
+QMix,DALI-D-χ,1,redraw probability 0.1,100,452.29
+QMix,DALI-D-χ,2,redraw probability 0.1,100,462.88
+QMix,DALI-D-χ,3,redraw probability 0.1,100,456.76
+QMix,DALI-D-χ,4,redraw probability 0.1,100,467.48
+QMix,DALI-D-χ,5,redraw probability 0.1,100,443.94
+QMix,DALI-S,1,redraw probability 0.1,100,458.51
+QMix,DALI-S,2,redraw probability 0.1,100,470.49
+QMix,DALI-S,3,redraw probability 0.1,100,451.08
+QMix,DALI-S,4,redraw probability 0.1,100,465.43
+QMix,DALI-S,5,redraw probability 0.1,100,466.25
+QMix,DRAMA-HC,1,redraw probability 0.1,100,419.43
+QMix,DRAMA-HC,2,redraw probability 0.1,100,419.16
+QMix,DRAMA-HC,3,redraw probability 0.1,100,397.56
+QMix,DRAMA-HC,4,redraw probability 0.1,100,434.57
+QMix,DRAMA-HC,5,redraw probability 0.1,100,444.24
+QMix,DRAMA,1,redraw probability 0.1,100,169.05
+QMix,DRAMA,2,redraw probability 0.1,100,203.77
+QMix,DRAMA,3,redraw probability 0.1,100,308.81
+QMix,DRAMA,4,redraw probability 0.1,100,228.77
+QMix,DRAMA,5,redraw probability 0.1,100,247.09
+QMix,"cRSSM-D (oracle, given the context)",1,redraw probability 0.1,100,727.6
+QMix,"cRSSM-D (oracle, given the context)",2,redraw probability 0.1,100,689.88
+QMix,"cRSSM-D (oracle, given the context)",3,redraw probability 0.1,100,664.45
+QMix,"cRSSM-D (oracle, given the context)",4,redraw probability 0.1,100,655.2
+QMix,"cRSSM-D (oracle, given the context)",5,redraw probability 0.1,100,651.13
+W2F,TrajD,1,training values,100,607.6
+W2F,TrajD,2,training values,100,611.87
+W2F,TrajD,3,training values,100,611.9
+W2F,TrajD,4,training values,100,592.24
+W2F,TrajD,5,training values,100,606.83
+W2F,DALI-D-χ,1,training values,100,516.38
+W2F,DALI-D-χ,2,training values,100,531.13
+W2F,DALI-D-χ,3,training values,100,579.6
+W2F,DALI-D-χ,4,training values,100,614.2
+W2F,DALI-D-χ,5,training values,100,647.69
+W2F,DALI-S,1,training values,100,608.49
+W2F,DALI-S,2,training values,100,629.76
+W2F,DALI-S,3,training values,100,680.96
+W2F,DALI-S,4,training values,100,573.23
+W2F,DALI-S,5,training values,100,626.7
+W2F,DRAMA-HC,1,training values,100,458.93
+W2F,DRAMA-HC,2,training values,100,547.2
+W2F,DRAMA-HC,3,training values,100,472.75
+W2F,DRAMA-HC,4,training values,100,513.37
+W2F,DRAMA-HC,5,training values,100,409.59
+W2F,DRAMA,1,training values,100,475.08
+W2F,DRAMA,2,training values,100,404.31
+W2F,DRAMA,3,training values,100,377.76
+W2F,DRAMA,4,training values,100,425.08
+W2F,DRAMA,5,training values,100,441.13
+W2F,"cRSSM-D (oracle, given the context)",1,training values,100,757.84
+W2F,"cRSSM-D (oracle, given the context)",2,training values,100,748.08
+W2F,"cRSSM-D (oracle, given the context)",3,training values,100,729.86
+W2F,"cRSSM-D (oracle, given the context)",4,training values,100,720.42
+W2F,"cRSSM-D (oracle, given the context)",5,training values,100,713.73
+W3F,TrajD,1,training values,100,502.37
+W3F,TrajD,2,training values,100,456.38
+W3F,TrajD,3,training values,100,476.6
+W3F,TrajD,4,training values,100,475.45
+W3F,TrajD,5,training values,100,473.98
+W3F,DALI-D-χ,1,training values,100,477.95
+W3F,DALI-D-χ,2,training values,100,542.72
+W3F,DALI-D-χ,3,training values,100,556.09
+W3F,DALI-D-χ,4,training values,100,460.78
+W3F,DALI-D-χ,5,training values,100,517.5
+W3F,DALI-S,1,training values,100,419.54
+W3F,DALI-S,2,training values,100,501.9
+W3F,DALI-S,3,training values,100,399.95
+W3F,DALI-S,4,training values,100,473.38
+W3F,DALI-S,5,training values,100,542.26
+W3F,DRAMA-HC,1,training values,100,393.05
+W3F,DRAMA-HC,2,training values,100,348.74
+W3F,DRAMA-HC,3,training values,100,420.65
+W3F,DRAMA-HC,4,training values,100,396.32
+W3F,DRAMA-HC,5,training values,100,321.98
+W3F,DRAMA,1,training values,100,285.19
+W3F,DRAMA,2,training values,100,266.6
+W3F,DRAMA,3,training values,100,334.83
+W3F,DRAMA,4,training values,100,354.46
+W3F,DRAMA,5,training values,100,331.26
+W3F,"cRSSM-D (oracle, given the context)",1,training values,100,725.3
+W3F,"cRSSM-D (oracle, given the context)",2,training values,100,681.33
+W3F,"cRSSM-D (oracle, given the context)",3,training values,100,645.64
+W3F,"cRSSM-D (oracle, given the context)",4,training values,100,692.86
+W3F,"cRSSM-D (oracle, given the context)",5,training values,100,695.92
+Q2F,TrajD,1,training values,100,708.68
+Q2F,TrajD,2,training values,100,674.84
+Q2F,TrajD,3,training values,100,668.57
+Q2F,TrajD,4,training values,100,663.0
+Q2F,TrajD,5,training values,100,603.99
+Q2F,DALI-D-χ,1,training values,100,742.28
+Q2F,DALI-D-χ,2,training values,100,689.14
+Q2F,DALI-D-χ,3,training values,100,683.03
+Q2F,DALI-D-χ,4,training values,100,561.15
+Q2F,DALI-D-χ,5,training values,100,668.01
+Q2F,DALI-S,1,training values,100,615.46
+Q2F,DALI-S,2,training values,100,699.49
+Q2F,DALI-S,3,training values,100,532.55
+Q2F,DALI-S,4,training values,100,741.52
+Q2F,DALI-S,5,training values,100,726.69
+Q2F,DRAMA-HC,1,training values,100,662.31
+Q2F,DRAMA-HC,2,training values,100,689.35
+Q2F,DRAMA-HC,3,training values,100,731.06
+Q2F,DRAMA-HC,4,training values,100,685.94
+Q2F,DRAMA-HC,5,training values,100,680.73
+Q2F,DRAMA,1,training values,100,254.58
+Q2F,DRAMA,2,training values,100,261.36
+Q2F,DRAMA,3,training values,100,145.61
+Q2F,DRAMA,4,training values,100,385.95
+Q2F,DRAMA,5,training values,100,199.3
+Q2F,"cRSSM-D (oracle, given the context)",1,training values,100,627.76
+Q2F,"cRSSM-D (oracle, given the context)",2,training values,100,663.99
+Q2F,"cRSSM-D (oracle, given the context)",3,training values,100,669.11
+Q2F,"cRSSM-D (oracle, given the context)",4,training values,100,706.06
+Q2F,"cRSSM-D (oracle, given the context)",5,training values,100,694.37
+WMix,TrajD,1,training values,100,634.93
+WMix,TrajD,2,training values,100,756.45
+WMix,TrajD,3,training values,100,700.55
+WMix,TrajD,4,training values,100,659.17
+WMix,TrajD,5,training values,100,672.79
+WMix,DALI-D-χ,1,training values,100,412.09
+WMix,DALI-D-χ,2,training values,100,447.1
+WMix,DALI-D-χ,3,training values,100,363.04
+WMix,DALI-D-χ,4,training values,100,371.09
+WMix,DALI-D-χ,5,training values,100,434.71
+WMix,DALI-S,1,training values,100,486.57
+WMix,DALI-S,2,training values,100,332.98
+WMix,DALI-S,3,training values,100,395.35
+WMix,DALI-S,4,training values,100,417.15
+WMix,DALI-S,5,training values,100,402.64
+WMix,DRAMA-HC,1,training values,100,271.84
+WMix,DRAMA-HC,2,training values,100,313.3
+WMix,DRAMA-HC,3,training values,100,295.76
+WMix,DRAMA-HC,4,training values,100,451.47
+WMix,DRAMA-HC,5,training values,100,271.84
+WMix,DRAMA,1,training values,100,316.25
+WMix,DRAMA,2,training values,100,374.05
+WMix,DRAMA,3,training values,100,299.56
+WMix,DRAMA,4,training values,100,403.65
+WMix,DRAMA,5,training values,100,360.42
+WMix,"cRSSM-D (oracle, given the context)",1,training values,100,833.91
+WMix,"cRSSM-D (oracle, given the context)",2,training values,100,833.96
+WMix,"cRSSM-D (oracle, given the context)",3,training values,100,796.99
+WMix,"cRSSM-D (oracle, given the context)",4,training values,100,798.2
+WMix,"cRSSM-D (oracle, given the context)",5,training values,100,762.2
+QMix,TrajD,1,training values,100,478.12
+QMix,TrajD,2,training values,100,567.78
+QMix,TrajD,3,training values,100,492.24
+QMix,TrajD,4,training values,100,408.44
+QMix,TrajD,5,training values,100,514.42
+QMix,DALI-D-χ,1,training values,100,455.34
+QMix,DALI-D-χ,2,training values,100,454.58
+QMix,DALI-D-χ,3,training values,100,458.05
+QMix,DALI-D-χ,4,training values,100,461.77
+QMix,DALI-D-χ,5,training values,100,450.71
+QMix,DALI-S,1,training values,100,459.91
+QMix,DALI-S,2,training values,100,454.33
+QMix,DALI-S,3,training values,100,449.9
+QMix,DALI-S,4,training values,100,462.2
+QMix,DALI-S,5,training values,100,469.98
+QMix,DRAMA-HC,1,training values,100,430.0
+QMix,DRAMA-HC,2,training values,100,423.3
+QMix,DRAMA-HC,3,training values,100,369.76
+QMix,DRAMA-HC,4,training values,100,445.55
+QMix,DRAMA-HC,5,training values,100,432.11
+QMix,DRAMA,1,training values,100,163.29
+QMix,DRAMA,2,training values,100,204.65
+QMix,DRAMA,3,training values,100,277.7
+QMix,DRAMA,4,training values,100,242.92
+QMix,DRAMA,5,training values,100,231.63
+QMix,"cRSSM-D (oracle, given the context)",1,training values,100,838.14
+QMix,"cRSSM-D (oracle, given the context)",2,training values,100,783.86
+QMix,"cRSSM-D (oracle, given the context)",3,training values,100,702.52
+QMix,"cRSSM-D (oracle, given the context)",4,training values,100,774.61
+QMix,"cRSSM-D (oracle, given the context)",5,training values,100,759.65

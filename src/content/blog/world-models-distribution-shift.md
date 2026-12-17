@@ -95,6 +95,36 @@ When only the dynamics shift (W2F, W3F and Q2F), TrajD matches the two DALI agen
 
 Every agent achieves a lower return at the hard values than at the training values (Figure 4). TrajD achieves a higher return than both DALI agents on WMix, from the training values to the hard values. When only the dynamics shift, the return of TrajD is near the returns of the two DALI agents from the training values to the hard values. TrajD and the two DALI agents achieve a higher return than the oracle when every factor is at a hard value (W2F, W3F and Q2F), although the oracle is given the context.
 
+## Out to hard values and back
+
+<p class="takeaway">When the factor values go far outside the training range and come back, TrajD achieves a higher return than the oracle on W2F and W3F, and matches it on WMix.</p>
+
+A factor can leave the training range and return. On a long bridge, the wind on the vehicle can grow far stronger than in training and die down.
+
+Our schedule out to hard values and back moves the factors in this way (Figure 5). Every dynamics factor starts inside the training range and moves far outside it by the middle of the episode. It moves smoothly or in a few steps and is back at its start by the end. Gravity rises to about five times its normal value, beyond its hard values.
+
+<figure>
+  <img src="/images/blog/world-models-distribution-shift/fig-out-and-back.svg" alt="Top: a line chart of gravity over the 500 decisions of an episode, on a log scale. Gravity starts near its normal value inside the blue training range, rises smoothly or in steps to about five times this value in the hard zone, and is back at its start by decision 500. Two ticks mark the hard values of gravity, 3.5 and 4, below the peak. Bottom: the return of each of the six agents on this schedule with its 95% interval, for the Walker benchmarks W2F, W3F and WMix and the Quadruped benchmarks Q2F and QMix. On W2F and W3F, the marker of TrajD lies furthest right. On WMix, the markers of TrajD and the oracle lie close together, and a shaded band marks the lead of TrajD over the better DALI agent. On each benchmark, a small hollow circle joined by a dotted line shows the higher return of the oracle at the training values." />
+  <figcaption><strong>Figure 5.</strong> Top: gravity on the schedule out to hard values and back over the 500 decisions of an episode, smooth (dark line) or in steps (grey line), with the zones of Figure 2. The two ticks mark the hard values of gravity. Every dynamics factor follows such a course, the same in every episode, as described in the <a href="/data/blog/world-models-distribution-shift/notes.txt">data notes</a>. On WMix and QMix, only gravity follows the course and each episode keeps one training task. Bottom: return of each agent on this schedule as the IQM over five seeds of the mean over the smooth version and the version in steps, with 95% bootstrap intervals. The shaded band marks the lead of TrajD over the better DALI agent on WMix. The small hollow circles, joined by dotted lines, mark the return of the oracle at the training values. Figure 4 shows this return for every agent.</figcaption>
+</figure>
+
+On this schedule, TrajD achieves a higher return than the five other agents on W2F and W3F. On W3F, TrajD achieves 646 return points and the oracle 468, although the oracle is given the context. No agent saw values this far out in training. The return of the oracle on this schedule is well below its return at the training values on all five benchmarks.
+
+On WMix, TrajD matches the oracle and achieves more than twice the return of either DALI agent. On QMix, TrajD also achieves a higher return than both DALI agents.
+
+## Sudden or gradual, rare or frequent
+
+<p class="takeaway">On WMix, TrajD achieves a higher return than both DALI agents in every evaluation setting of Figure 6.</p>
+
+The factors also change in three other ways. In a ramp, every dynamics factor moves a single time between two training values, in one decision or over up to 256 decisions. In a schedule inside the training range, every dynamics factor follows a fixed course. The factors switch at random, from less often to more often than in training. Figure 3 pools these evaluation settings, and Figure 6 shows them one at a time.
+
+<figure>
+  <img src="/images/blog/world-models-distribution-shift/fig-change.svg" alt="Line charts in three rows and three columns. The rows are W2F, W3F and Q2F together, WMix and QMix. The columns are the ramp length from 1 to 256 decisions, the schedule inside the training range, smooth or in steps, and the redraw probability from 0.001 to 0.1. On WMix, the line of TrajD lies above the lines of the two DALI agents at every point, and far above them in the ramps and the schedules inside the range. On QMix, it lies above them in the ramps and in the schedules inside the training range. On W2F, W3F and Q2F together, the lines of TrajD and the two DALI agents lie close together." />
+  <figcaption><strong>Figure 6.</strong> Return of each agent (IQM over seeds, with 95% bootstrap intervals for TrajD and the two DALI agents) in the evaluation settings that Figure 3 pools, one setting at a time. Left: ramps, in which every dynamics factor moves a single time between two training values over 1 to 256 decisions. Middle: schedules inside the training range, smooth or in steps. Right: the factors switch at random with a fixed redraw probability from 0.001 to 0.1, and the blue band marks the redraw probabilities of training. The sketches above the columns show the course of one factor in each setting, and the two sketches for switching at random are example draws. The top row is the IQM over the 15 seeds of W2F, W3F and Q2F and has no point at 0.03, because W3F has no evaluation at this redraw probability. In the ramps and schedules on WMix and QMix, only gravity changes and each episode keeps one training task.</figcaption>
+</figure>
+
+TrajD pulls ahead on WMix, however the factors change. It leads both DALI agents in every evaluation setting, by about 400 return points in the ramps (Figure 6). On QMix, TrajD leads both DALI agents in every ramp and in both schedules inside the training range. When only the dynamics change (W2F, W3F and Q2F together), TrajD keeps up with the two DALI agents in every evaluation setting.
+
 ## What comes next
 
 <p class="takeaway">A causal world model should limit the effect of a switch to one part of the model.</p>
@@ -105,7 +135,7 @@ Our next aim is a causal world model, which represents the objects of a scene an
 
 We thank our supervisors, Ivana Dusparic and Vinny Cahill. This work was supported by Taighde Éireann – Research Ireland under Frontiers for the Future grant number 21/FFP-A/8957.
 
-The returns of Figures 3 and 4 can be downloaded with [notes on how they were computed](/data/blog/world-models-distribution-shift/notes.txt). The files contain the [values of Figure 3](/data/blog/world-models-distribution-shift/figure3_values.csv) with the [returns of each seed](/data/blog/world-models-distribution-shift/per_seed_figure3.csv), and the [values of Figure 4](/data/blog/world-models-distribution-shift/figure4_values.csv) with the [returns of each seed](/data/blog/world-models-distribution-shift/per_seed_severity.csv). Full details will follow in a later publication.
+The returns of Figures 3 to 6 can be downloaded with [notes on how they were computed](/data/blog/world-models-distribution-shift/notes.txt). The files contain the [values of Figure 3](/data/blog/world-models-distribution-shift/figure3_values.csv) with the [returns of each seed](/data/blog/world-models-distribution-shift/per_seed_figure3.csv), the [values of Figure 4](/data/blog/world-models-distribution-shift/figure4_values.csv) with the [returns of each seed](/data/blog/world-models-distribution-shift/per_seed_severity.csv), and the values of [Figure 5](/data/blog/world-models-distribution-shift/figure5_values.csv) and [Figure 6](/data/blog/world-models-distribution-shift/figure6_values.csv) with the [returns of each seed](/data/blog/world-models-distribution-shift/per_seed_switching.csv). Full details will follow in a later publication.
 
 ## How to cite
 

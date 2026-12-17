@@ -1,0 +1,36 @@
+bench,method,setting,iqm,ci_low,ci_high
+W2F,TrajD,out to hard values and back,598.7,575.8,630.9
+W2F,DALI-D-χ,out to hard values and back,524.2,372.2,622.3
+W2F,DALI-S,out to hard values and back,541.2,507.6,577.4
+W2F,DRAMA-HC,out to hard values and back,495.2,393.3,573.0
+W2F,DRAMA,out to hard values and back,434.1,409.2,456.4
+W2F,"cRSSM-D (oracle, given the context)",out to hard values and back,458.8,427.5,474.4
+W3F,TrajD,out to hard values and back,645.9,601.2,665.9
+W3F,DALI-D-χ,out to hard values and back,572.8,483.6,656.3
+W3F,DALI-S,out to hard values and back,561.9,404.9,667.6
+W3F,DRAMA-HC,out to hard values and back,533.5,471.9,635.6
+W3F,DRAMA,out to hard values and back,479.8,409.2,534.5
+W3F,"cRSSM-D (oracle, given the context)",out to hard values and back,467.8,427.8,491.1
+Q2F,TrajD,out to hard values and back,479.5,446.5,557.4
+Q2F,DALI-D-χ,out to hard values and back,529.0,390.4,599.8
+Q2F,DALI-S,out to hard values and back,570.9,395.1,663.8
+Q2F,DRAMA-HC,out to hard values and back,298.2,282.6,319.5
+Q2F,DRAMA,out to hard values and back,151.2,127.2,200.0
+Q2F,"cRSSM-D (oracle, given the context)",out to hard values and back,460.4,354.8,525.3
+WMix,TrajD,out to hard values and back,315.2,273.9,337.8
+WMix,DALI-D-χ,out to hard values and back,115.5,106.8,137.8
+WMix,DALI-S,out to hard values and back,122.0,98.0,159.3
+WMix,DRAMA-HC,out to hard values and back,128.8,113.9,139.7
+WMix,DRAMA,out to hard values and back,137.0,127.8,147.3
+WMix,"cRSSM-D (oracle, given the context)",out to hard values and back,295.2,278.9,339.0
+QMix,TrajD,out to hard values and back,484.9,422.2,543.4
+QMix,DALI-D-χ,out to hard values and back,439.5,426.6,457.9
+QMix,DALI-S,out to hard values and back,442.9,430.4,460.9
+QMix,DRAMA-HC,out to hard values and back,344.7,266.7,389.4
+QMix,DRAMA,out to hard values and back,131.6,112.1,183.2
+QMix,"cRSSM-D (oracle, given the context)",out to hard values and back,559.7,499.4,630.7
+W2F,"cRSSM-D (oracle, given the context)",training values,732.8,713.8,757.0
+W3F,"cRSSM-D (oracle, given the context)",training values,690.0,653.9,718.7
+Q2F,"cRSSM-D (oracle, given the context)",training values,675.8,636.0,705.7
+WMix,"cRSSM-D (oracle, given the context)",training values,809.7,770.1,837.4
+QMix,"cRSSM-D (oracle, given the context)",training values,772.7,715.6,825.7

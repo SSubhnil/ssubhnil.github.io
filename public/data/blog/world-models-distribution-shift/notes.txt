@@ -15,3 +15,24 @@ How the numbers were computed
 - 95% interval of Figure 4: percentile interval of a bootstrap over seeds, 20,000 resamples. Each benchmark's seed values are spread about their mean by sqrt(5/4) before resampling, which corrects the bootstrap for five seeds. The intervals of Figure 3 are 95% bootstrap intervals over seeds, without this spread.
 - Every agent: 5 seeds per benchmark, 10^6 decisions of training, evaluated zero-shot.
 - TrajD and the two DRAMA agents act by their most probable action. The two DALI agents and the oracle sample their action.
+
+Returns behind Figures 5 and 6
+
+Files
+- figure5_values.csv: the points and 95% intervals of Figure 5 (return on the schedule out to hard values and back, and the return of the oracle at the training values).
+- figure6_values.csv: the points and 95% intervals of Figure 6, for each benchmark and for W2F, W3F and Q2F together.
+- per_seed_switching.csv: the per-seed values behind Figures 5 and 6 (benchmark, agent, seed, evaluation setting, episodes per setting, mean return).
+
+The evaluation settings of Figures 5 and 6
+- Every episode lasts 500 decisions. In the schedules and the ramps, every episode follows the same course.
+- Schedule out to hard values and back: each dynamics factor starts inside the training range, at or near its normal value, leaves the training range and comes back to its start. The smooth version reaches its largest value at decision 250 and is back at its starting value at decision 500. At its largest value, gravity is about 5 times its normal value, the actuator strength and the joint damping are 10 times their normal values, and the wind is 95 N. The version in steps moves out in three steps (at decisions 41, 84 and 135), stays at its largest level, and moves back in three steps (at decisions 366, 417 and 460). It starts and ends close to the normal value.
+- Schedules inside the training range: each factor follows a course that stays inside the training range, smoothly (one wave) or in steps (four levels). Over an episode, the factor changes as much in total as it does on average in training.
+- Ramps: every factor moves once, from its normal value to its largest training value (gravity 2 times, actuator strength and joint damping 3 times, wind 50 N). The move starts at decision 101 and takes 1, 8, 16, 64 or 256 decisions.
+- Redraw probability: the redraw probability is fixed for the whole episode, and each factor is redrawn at each step with this probability. In training, the redraw probability is drawn from 0.003 to 0.008. The redraw probability 0.03 is not evaluated on W3F, so W2F, W3F and Q2F together have no point at 0.03.
+- On WMix and QMix, gravity follows the schedules and the ramps, and each episode keeps one training task. The training tasks are used in equal numbers of episodes.
+
+How the numbers of Figures 5 and 6 were computed
+- The value of a seed in a setting is the mean return over 100 episodes. In Figure 5, the value of a seed is the mean over the smooth version and the version in steps. In Figure 6, each point is one setting.
+- The IQM is the mean of the middle 3 of the 5 seeds. For W2F, W3F and Q2F together, it is the mean of the middle 9 of the 15 seed values (5 seeds on each of the three benchmarks).
+- 95% intervals: as in Figure 4, a percentile interval of a bootstrap over seeds, 20,000 resamples, with each benchmark's seed values spread about their mean by sqrt(5/4) before resampling. For W2F, W3F and Q2F together, the five seeds of each benchmark are resampled separately.
+- In Figure 5, the small hollow circle on the row of the oracle is its return at the training values, as in Figure 4.
