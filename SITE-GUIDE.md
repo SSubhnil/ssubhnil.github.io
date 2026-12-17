@@ -97,7 +97,7 @@ Teal and amber carry meaning from the rollout plots in the probes paper. Keep am
 
 **Rules that keep it neat.**
 - No all-caps labels, no badges, no stat cards, no gradients. Icons appear only beside resource links (code, data, paper, post, demo, discuss), from `src/components/Icon.astro`.
-- Motion is limited to the hero drawing in, post figures drawing in once and the figure zoom. All of it is off for people who set reduced motion.
+- Motion is limited to the hero drawing in, post figures drawing in once, live figures (below) and the figure zoom. All of it is off for people who set reduced motion.
 - Links are plain text with an underline.
 - No em dashes in copy.
 - Every page must work at 375 px wide and in both themes. Check before pushing.
@@ -113,6 +113,7 @@ Every post renders through `src/layouts/Post.astro`, so a change there changes a
 - **Citations.** Write author-year citations in square brackets, `[Kwa et al., 2025; Xu et al., 2026]`, and list the references under a `## References` heading as `- Authors, 2025. Title. Venue or link.` A build step (`src/lib/rehype-citations.mjs`) styles citations smaller, in the sans face and muted, and links each entry to its reference by first author and year (use 2026a, 2026b to tell same-year papers apart). `src/components/Citations.astro` shows the full reference in a small card on hover, focus or tap, with the reference's own links, a Google Scholar search and a jump to the list. Citations inside links and code are left alone.
 - **Width.** Post pages use a 68rem page so the rail fits; the text column is 42rem.
 - **Figures.** `src/components/FigureEnhance.astro` draws SVG figures in once on first view: it fetches the SVG, lays it over the image, animates its marks (lines draw, long paths wipe in, bars grow, small marks fade in; text and axes stay still), then removes the overlay so the original image is back. Any figure opens in a zoom view on click or Enter, with its caption; Escape closes it. No-JS readers see plain images.
+- **Live figures.** Give a figure's `<img>` a `data-live="/images/blog/<post>/figure-live.svg"` attribute to show an animated SVG (CSS keyframes inside the file, no script) in place of the draw-in. It runs in a loop while the figure is on screen, pauses off screen and behind the zoom view, and has no controls. The `src` image stays the static drawing for readers without JS or with reduced motion, feeds and crawlers. Prefix the file's keyframe names, since they become global once the file is inlined. Figure 1 of the world-models post is the example.
 - **Google Scholar.** The layout writes `citation_title`, `citation_author` and `citation_publication_date` tags. Scholar may still choose not to index a blog post; an arXiv version is the reliable route.
 
 ## Pages

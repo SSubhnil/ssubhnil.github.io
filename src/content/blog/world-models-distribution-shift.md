@@ -34,7 +34,7 @@ The first design also inferred the step of each switch, although the transitions
 TrajD, our current design, has a context model that computes an inferred context anew at every step from the recent transitions. Each recent transition consists of an image, an action, the reward for that action and the next image. The world model and the policy are conditioned on the inferred context (Figure 1). The predictions and the actions can therefore change once the recent transitions show the effect of a switch, even when these transitions do not determine the step of the switch.
 
 <figure>
-  <img src="/images/blog/world-models-distribution-shift/fig-trajd.svg" alt="Block diagram of TrajD and its environment. The context model computes the inferred context from the recent transitions, and the inferred context conditions the world model and the policy. The policy is learnt from imagined rollouts of the world model and sends its actions to the environment." />
+  <img src="/images/blog/world-models-distribution-shift/fig-trajd.svg" data-live="/images/blog/world-models-distribution-shift/fig-trajd-live.svg" alt="Block diagram of TrajD and its environment. The context model computes the inferred context from the recent transitions, and the inferred context conditions the world model and the policy. The policy is learnt from imagined rollouts of the world model and sends its actions to the environment." />
   <figcaption><strong>Figure 1.</strong> TrajD and its environment. The rewarded speed, the grip of the tyres and the wind are the hidden environment factors of the example, and each can switch while the vehicle drives. The agent receives images and rewards and is not given the context.</figcaption>
 </figure>
 

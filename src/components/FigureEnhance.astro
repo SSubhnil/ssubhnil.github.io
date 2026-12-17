@@ -11,7 +11,13 @@
 // 2. Lightbox. Click a figure, or Tab to its "Enlarge" button, to open it as
 //    large as the window allows, with its caption. Escape, Close or a click
 //    outside closes it.
-// prefers-reduced-motion: no draw-in, and the lightbox opens without motion.
+// 3. Live figures. A figure whose <img> has data-live="other.svg" shows that
+//    animated SVG inline over the image instead of drawing in. Its motion runs
+//    while the figure is on screen and pauses off screen and behind the
+//    lightbox; the lightbox shows the animated file too. The <img> keeps the
+//    static drawing and the alt text for readers without JS, feeds and crawlers.
+// prefers-reduced-motion: no draw-in, no live figures (the static image stays),
+// and the lightbox opens without motion.
 ---
 
 <script>
@@ -214,12 +220,11 @@
     }
   }
 
-  // Lay the inline svg exactly over the image's content box, hide the image's
-  // own drawing (its white backing stays), animate, then put everything back.
-  function draw(fig, svg) {
+  // Put an inline svg exactly over the content box of the figure's image.
+  function place(fig, svg) {
     const img = fig.querySelector('img');
     const fr = fig.getBoundingClientRect(), ir = img.getBoundingClientRect(), cs = getComputedStyle(img);
-    if (ir.width < 2) return; // image not laid out yet
+    if (ir.width < 2) return false;
     const px = (p) => parseFloat(cs[p]) || 0;
     const left = px('borderLeftWidth') + px('paddingLeft'), top = px('borderTopWidth') + px('paddingTop');
     Object.assign(svg.style, {
@@ -228,6 +233,14 @@
       width: `${ir.width - left - px('borderRightWidth') - px('paddingRight')}px`,
       height: `${ir.height - top - px('borderBottomWidth') - px('paddingBottom')}px`,
     });
+    return true;
+  }
+
+  // Lay the inline svg exactly over the image's content box, hide the image's
+  // own drawing (its white backing stays), animate, then put everything back.
+  function draw(fig, svg) {
+    const img = fig.querySelector('img');
+    if (!place(fig, svg)) return; // image not laid out yet
 
     const width = innerWidth;
     const done = () => {
@@ -272,6 +285,52 @@
     }
   }
 
+  // ---------- Live figures ----------
+
+  const lives = new Map(); // figure -> its inline animated svg
+
+  // Run the motion only while some of the figure is on screen.
+  const onScreen = new IntersectionObserver((entries) => {
+    for (const e of entries) lives.get(e.target)?.classList.toggle('fe-paused', !e.isIntersecting);
+  });
+
+  // Fetch a viewport ahead and put the animated svg in place (paused until on screen).
+  const nearLive = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const fig = e.target;
+        nearLive.unobserve(fig);
+        fetch(fig.querySelector('img').dataset.live)
+          .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+          .then(prepare)
+          .then((svg) => {
+            if (reduce.matches) return;
+            svg.classList.add('fe-paused');
+            fig.querySelector('img').after(svg);
+            if (!place(fig, svg)) return svg.remove();
+            lives.set(fig, svg);
+            fig.classList.add('fe-live');
+            onScreen.observe(fig);
+          })
+          .catch(() => {});
+      }
+    },
+    { rootMargin: '0px 0px 100% 0px' },
+  );
+
+  // Reduced motion switched on while reading: back to the static images.
+  reduce.addEventListener('change', () => {
+    if (!reduce.matches) return;
+    for (const [fig, svg] of lives) {
+      onScreen.unobserve(fig);
+      svg.remove();
+      fig.classList.remove('fe-live');
+    }
+    lives.clear();
+    if (lb.open && source) big.src = source.currentSrc || source.src;
+  });
+
   // ---------- Lightbox ----------
 
   const lb = document.createElement('dialog');
@@ -289,7 +348,7 @@
     if (lb.open) return;
     source = fig.querySelector('img');
     back = document.activeElement;
-    big.src = source.currentSrc || source.src;
+    big.src = lives.has(fig) ? new URL(source.dataset.live, location.href).href : source.currentSrc || source.src;
     big.alt = source.alt;
     const fc = fig.querySelector('figcaption');
     cap.innerHTML = fc ? fc.innerHTML : '';
@@ -389,7 +448,13 @@
     fig.style.setProperty('--fe-top', `${img.offsetTop}px`);
     fig.style.setProperty('--fe-right', `${fig.clientWidth - img.offsetLeft - img.offsetWidth}px`);
   };
-  const ro = new ResizeObserver((entries) => entries.forEach((e) => pin(e.target.closest('figure'))));
+  const ro = new ResizeObserver((entries) =>
+    entries.forEach((e) => {
+      const fig = e.target.closest('figure');
+      pin(fig);
+      if (lives.has(fig)) place(fig, lives.get(fig));
+    }),
+  );
 
   for (const fig of figures) {
     const img = fig.querySelector('img');
@@ -411,7 +476,9 @@
 
     const src = new URL(img.currentSrc || img.src, location.href);
     const canDraw = !reduce.matches && 'animate' in Element.prototype && 'replaceSync' in CSSStyleSheet.prototype;
-    if (canDraw && src.origin === location.origin && src.pathname.endsWith('.svg')) near.observe(fig);
+    const live = img.dataset.live && new URL(img.dataset.live, location.href);
+    if (canDraw && live && live.origin === location.origin && live.pathname.endsWith('.svg')) nearLive.observe(fig);
+    else if (canDraw && src.origin === location.origin && src.pathname.endsWith('.svg')) near.observe(fig);
   }
 </script>
 
@@ -431,8 +498,10 @@
     outline: 2px solid var(--teal);
     outline-offset: 3px;
   }
-  /* While drawing: hide the image's own drawing but keep its white backing. */
-  .fe-drawing .fe-src {
+  /* While drawing, and under a live figure: hide the image's own drawing but
+     keep its white backing. */
+  .fe-drawing .fe-src,
+  .fe-live .fe-src {
     object-position: -99999px 0;
   }
   .fe-svg {
@@ -445,6 +514,24 @@
     letter-spacing: normal;
     word-spacing: normal;
     color: #000;
+  }
+
+  /* A live figure off screen, or behind the lightbox, holds still. */
+  .fe-paused,
+  .fe-paused *,
+  .fe-lock .fe-live .fe-svg,
+  .fe-lock .fe-live .fe-svg * {
+    animation-play-state: paused !important;
+  }
+
+  /* Print the static drawing, not a frame of the motion. */
+  @media print {
+    .fe-live .fe-svg {
+      display: none;
+    }
+    .fe-live .fe-src {
+      object-position: 50% 50%;
+    }
   }
 
   /* "Enlarge" hint. It sits on the white figure backing in both themes, so it
