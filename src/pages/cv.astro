@@ -29,7 +29,7 @@ const experience: Role[] = [
       'Created five benchmarks that measure a model\'s robustness to domain shift, on simulated Walker and Quadruped robots, with factor values and tasks held out from training.',
       'Showed that at the hardest OOD values on the dynamics benchmarks, agents that infer the context, TrajD included, score above an oracle that is given the true context.',
       'Improved on DRAMA, the Mamba world model that TrajD extends, on all five benchmarks.',
-      'Made full rollouts about 4x faster, and nearly halved RL training time with CUDA graphs.',
+      'Reduced RL training time by 46% with CUDA graphs, and made full rollouts about 4x faster.',
       'Wrote Triton GPU kernels with AI coding assistants and reworked them myself.',
       'Designed a Claude Code research workflow that I steer: agents run my experiments in parallel, separate agents try to disprove each result, and my feedback improves them.',
       'Wrote Claude Code skills for routine research tasks, such as launching Kubernetes jobs, and a hook that blocks coding agents from reading credentials.',
@@ -43,7 +43,7 @@ const experience: Role[] = [
     before: { title: 'Research Scientist Intern', dates: 'Jun 2025 – Sep 2025' },
     bullets: [
       'Replaced a fragile LangChain generator with a structured-output tool that my IBM Research team now uses for LLM calls. The tool checks every response against a schema and retries failures.',
-      "Tested AI coding agents on a reverse-engineering task that runs in under three hours and recreates a failure from FrontierSWE's 20-hour task, with public code and data.",
+      'Built a 3-hour version of a 20-hour FrontierSWE task to evaluate coding agents, with public code and data. Only Claude Sonnet 5.6 passed without help, in half of its trials (<a href="/blog/long-horizon-failure-coding-agents/">blog post</a>).',
       "Proposed and lead a new interpretability method for tracing what drives an AI agent's behaviour on long coding tasks.",
       'Released an open dataset of 288k LLM reasoning traces (1,000+ downloads in its first month) and a public MCP server that AI agents can use to search it.',
       "Built a pipeline that turns an open LLM's wrong answers into training data: larger LLMs write corrections, several LLM judges vote on which to keep, and Qwen3 models are fine-tuned on them.",
