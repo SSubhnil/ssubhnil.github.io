@@ -39,10 +39,10 @@ export const sections: Section[] = [
       },
       {
         id: 'kolmo-audio-small',
-        title: 'A long-horizon failure of coding agents, made small enough to study',
-        meta: 'Blog post and open-source release, December 2026',
+        title: 'Reverse engineering with coding agents',
+        meta: 'Blog post and open-source release, December 2026 (updated 23 December)',
         summary:
-          "Finding why a coding agent fails a long task needs the same task repeated with one thing changed. I rebuilt one failure from FrontierSWE's 20-hour audio compression task as a task of under three hours. The agent gets a synthesiser's source code and its audio files, and must recover each file's parameters exactly. Unaided, Claude Sonnet 5.5 reproduced nearly every file in which each note sounds alone and no full mix, where many parts play together. Given each file's few presets, the settings shared by every note of one part, it reproduced most full mixes. Advice on how to search changed almost nothing.",
+          "This evaluation measures how well coding agents reverse engineer. Each agent receives a small synthesiser and 39 audio files made with it, and must recover the exact settings of every file. Of the eleven models compared, only Claude Sonnet 5.6 reproduced the hardest files, which contain five or six instruments, and half of its trials reproduced all 39 files. When it also received the settings that define the sound of each instrument, every trial did. The post compares accuracy, time, tokens and cost, and examines how the agents worked and why trials failed.",
         links: [
           { label: 'Blog post', url: '/blog/long-horizon-failure-coding-agents/' },
           { label: 'Code', url: 'https://github.com/SSubhnil/kolmo-audio-small' },

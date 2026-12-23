@@ -18,6 +18,7 @@ const { posts } = Astro.props;
         <p class="desc">{p.data.description}</p>
         <time datetime={p.data.date.toISOString()}>
           {formatDate(p.data.date)}
+          {p.data.updated && `, updated ${formatDate(p.data.updated)}`}
           {p.data.draft && ' (draft)'}
         </time>
       </li>

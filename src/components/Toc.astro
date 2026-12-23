@@ -229,6 +229,13 @@ for (const h of headings) {
   .toc-bar[open] .toc-bar-chevron {
     transform: rotate(180deg);
   }
+  /* The page padding is 1.1rem on phones, so the bar must not reach past it. */
+  @media (max-width: 640px) {
+    .toc-bar {
+      margin: 0 -1.1rem 2rem;
+      padding: 0 1.1rem;
+    }
+  }
   .toc-bar nav {
     max-height: 62vh;
     overflow-y: auto;

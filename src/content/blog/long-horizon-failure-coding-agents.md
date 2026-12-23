@@ -1,271 +1,318 @@
 ---
-title: "A long-horizon failure of coding agents, made small enough to study"
-description: "I rebuilt a failure from a 20-hour coding-agent task as a task of under three hours, to study where in the process the agent fails. In the small task, the agent recovers the parameters of audio files rendered by a known synthesiser. The agent failed where many parameters overlap in the output. It reproduced most such files when given the few parameters that many notes share."
+title: "Reverse engineering with coding agents"
+description: "An evaluation of eleven language models as coding agents. Each agent receives a small synthesiser and 39 audio files made with it, and must recover the exact settings of every file. I compare accuracy, time, tokens, cost and method."
 date: 2026-12-06
-tags: [coding agents, long-horizon tasks, reverse engineering, evaluation]
+updated: 2026-12-23
+tags: [coding agents, reverse engineering, evaluation, long-horizon tasks]
 image: /images/blog/long-horizon-failure-coding-agents/card.png
 links:
   - { label: Code, url: 'https://github.com/SSubhnil/kolmo-audio-small', kind: code }
   - { label: Data, url: 'https://huggingface.co/datasets/ssubhnil/kolmo-audio-small', kind: data }
 ---
 
-I rebuilt a failure from a 20-hour coding-agent task as a task of under three hours, to study where in the process the agent fails. In the small task, the agent recovers the parameters of audio files rendered by a known synthesiser. The agent failed where many parameters overlap in the output. It reproduced most such files when given the few parameters that many notes share.
+Language models now work as coding agents on tasks that take a person hours, and the length of the tasks that they can finish keeps growing [Kwa et al., 2025; Kinniment et al., 2026]. In such a *long-horizon* task, an agent works through many steps that depend on each other, so an early error can affect all later work [Zeng, Liu and Lin, 2026]. When the agent fails, the final score does not show where in this process it failed [Benkraouda et al., 2026]. It is then unclear what has to change for the agent to succeed. This post investigates the behaviour of language models in a long-horizon reverse engineering task. I examine how far the agents progress, how they work, what their work costs and which part of the task stops them.
 
-Coding agents now work alone for hours. The length of the tasks agents can finish keeps growing [Kwa et al., 2025; Kinniment et al., 2026], and FrontierSWE gives an agent 20 hours for one task [FrontierSWE, 2026]. In reverse engineering, the field of the task in this post, agents solve many small puzzles [David and Gervais, 2026; Nishizaka et al., 2026]. At the scale of a real program, the best agents fully solve a minority of tasks on one benchmark [Spence et al., 2026] and none on another [Yang et al., 2026].
+A *coding agent* consists of a language model and a *harness*, the software that runs the commands that the model requests and returns the results. The agent can therefore test and correct its work without a person. Studies of agents report several recurring weaknesses. Agents change code before they have enough evidence for the change [Xu et al., 2026], and they keep to an approach that is wrong [Nishizaka et al., 2026; Zhao et al., 2026]. They leave evidence unused [Engländer et al., 2026; Wang et al., 2026a], and they stop before the work is complete [Adamczewski et al., 2026; Desai et al., 2026; Zeng, Liu and Lin, 2026].
 
-Reports on agent failures describe three recurring weaknesses. In *early commitment*, agents commit to an approach early [Xu et al., 2026] and keep the approach after it fails [Nishizaka et al., 2026; Zhao et al., 2026]. In *unused evidence*, agents gather or receive evidence and then leave it unused [Engländer et al., 2026; Wang et al., 2026a]. In *stopping with budget left*, agents stop while work remains and budget is left [Adamczewski et al., 2026; Zeng, Liu and Lin, 2026; Desai et al., 2026; FrontierSWE, 2026].
+These weaknesses describe how agents fail. Finding which part of a task stops an agent requires repeating the task with one condition changed. Repetition is expensive when one attempt can take 20 hours, as in the benchmark FrontierSWE [FrontierSWE, 2026]. A suitable task is therefore shorter, and its steps must still depend on each other. Its result must also be exactly checkable, so that the grading adds no error to the comparison.
 
-To find why an agent failed, a study must repeat the same task several times with one condition changed. Such comparisons exist for short tasks and are rarely run on a task of FrontierSWE's length. Most reports of the three weaknesses instead describe the actions of agents in finished runs. A solve rate does not show where in the process an agent fails [Benkraouda et al., 2026], and a low score on a long task can result from more than one failure. I examine one failure on a long task for the three weaknesses, and offer none of them as its explanation.
+Reverse engineering offers such tasks. It means finding the unknown input or steps behind a known result. For example, an analyst may search for source code that a compiler turns into a given program [Bi et al., 2026]. A security engineer may search for an input that triggers a reported vulnerability [Wang et al., 2026b]. In both cases, a proposed input can be tested by running the compiler or the vulnerable program on it and comparing the outcome with the known result. Such a task is called an inverse problem with a known forward model [Tarantola, 2005]. Agents solve many small reverse engineering puzzles [David and Gervais, 2026; Nishizaka et al., 2026], but larger programs remain difficult for most models. On one benchmark, GPT-6-Astra fully solved most of the cases that could be graded, and each of the seven other models less than a third [Spence et al., 2026]. On another, no tested model fully solved any task [Yang et al., 2026].
 
-I rebuilt this failure, from a 20-hour benchmark task, as a small task in which only the recovery of parameters can fail. The agent receives a synthesiser's complete source code and the audio files it rendered. It must recover each file's parameters so that its own program writes the file again byte for byte, and a file reproduced in this way is *exact*. A file's parameters are many notes and a few *presets*, settings shared by every note of one part, such as the bass. The presets are the *shared parameters*, and the notes are the *local parameters*.
+I built a reverse engineering task that is short enough to repeat, as a smaller version of a 20-hour FrontierSWE task. The known program is a small music synthesiser, which turns settings into an audio file. The agent receives the synthesiser and 39 audio files, and it has less than three hours to recover the settings of every file. A file is *reproduced* when the recovered settings produce an identical file. A wrong setting may show only later in a file, so early choices affect later work. The files form three levels of difficulty, with one, two, and five or six instruments, to measure how far each agent progresses.
 
-One run of the agent is a *trial*, and a trial lasts under three hours. I call the failure *long-horizon* in the title because the task is rebuilt from a 20-hour task, and because the failure is a search that the agent must sustain over many steps. A trial *passes* when every file is exact and the agent's output is under a size limit. An *arm* is a set of trials on one version of the task. The versions differ in the information they add to the task. When one kind of information changes an agent's result, that kind shows where the agent fails.
+I compared Claude Sonnet 5.6, Claude Sonnet 5.5 and nine low-price or free models in the same harness. Each model made several attempts, called *trials*. In some trials, the agents worked without help, with only the synthesiser and the audio files. In others, they received help, such as part of the answer. If more files are reproduced with help than without it, the help has removed an obstacle.
 
-- Unaided, the agent reproduced nearly every file in which each note sounds alone. It reproduced no *full mix*, a file in which many parts play together.
-- Given each file's few presets, the agent reproduced most full mixes, and given a paragraph of advice on how to search it reproduced none.
-- When two presets render the same early audio, the agents' code committed to one, revised it later and rarely kept alternatives, even when advised to.
-- Outside any trial, a separate Claude session with knowledge the agents lacked wrote a search that kept every candidate preset. The search reproduced every full mix in which notes start one at a time, and none in which several notes start together.
-- In some arms, the files contain added notes that play each preset alone. Agents mostly left these notes unused until they were named in the instruction. Agents told of the notes reproduced more full mixes than agents not told, and one of their trials passed, while the number of trials with at least one exact full mix stayed the same.
-- Agents first ran the task's check near the end of the time they used, and failing agents stopped with time and steps left, which may be consistent with an all-or-nothing reward.
+The main results are:
 
-The results come from one model in one harness with one budget, on one example task, with three to six trials per arm. Six other models, unaided, failed on the duets.
+- **Results without help.** Claude Sonnet 5.6 was the only model that reproduced files with five or six instruments. Three of its six trials reproduced all 39 files, and the other three between 25 and 38. Claude Sonnet 5.5 and Mistral 5 Flash reproduced files with one or two instruments. No other model reproduced a file with more than one instrument.
+- **Effect of help.** Each instrument has settings that define its sound, for example how quickly its notes fade. When Claude Sonnet 5.6 received these settings, every trial reproduced all 39 files. Claude Sonnet 5.5 was also tested with other kinds of help, and none had as large an effect on it.
+- **Cost.** Without help, Claude Sonnet 5.6 cost \$0.79 on average for each reproduced file with five or six instruments, and \$0.08 for each reproduced file with two.
+- **Method.** With Claude Sonnet 5.6, Claude Sonnet 5.5 and Mistral 5 Flash, the agents wrote a program that tries candidate values from lists. Some files need a value that was on no such list. In most of its trials, Claude Sonnet 5.6 could calculate such a value from the audio.
 
-## Choosing a task that exposes agent weaknesses
+<aside class="update-note">
+<p><strong>Updated 23 December 2026.</strong> I first published this post on 6 December 2026 as “A long-horizon failure of coding agents, made small enough to study” (<a href="https://github.com/SSubhnil/ssubhnil.github.io/blob/ad0b820aad31edf5669a8beb5ae552c0f21394f7/src/content/blog/long-horizon-failure-coding-agents.md">first version</a>). This version adds results for Claude Sonnet 5.6, Mistral 5 Flash and Qwen4 35B A3B, and an analysis of cost. The changes are listed at the end of the post.</p>
+</aside>
 
-<p class="takeaway">A task suits a study of the weaknesses when its exact check is cheap and several answers produce the same early evidence.</p>
+## A long task with exact answers
 
-A task suits a study of the three weaknesses when a guess is cheap to check exactly and several answers produce the same early evidence. In such a task a known program, the *generator*, is run, and one of its outputs is observed. The task is to find the parameters with which the program produces that output exactly. I call this class *reverse engineering with the generator given*. The inverse-problems literature calls such a task an inverse problem with a known forward model [Tarantola, 2005].
+<p class="takeaway">The agent must recover the settings of 39 audio files, in some trials with part of them given, and a file counts only if every byte is identical to the original.</p>
 
-Agents meet the class in practice. Matching decompilation seeks source code that compiles to the bytes of a given binary [Bi et al., 2026]. Crash reproduction seeks the input that triggers a reported crash [Wang et al., 2026b], and a crackme the key that a known binary accepts [David and Gervais, 2026].
+### A known program with hidden inputs
 
-The examples share four properties.
+The same settings always produce the same audio file (Figure 1). The settings are of two kinds:
 
-1. A guess is cheap to check. Run the program and compare.
-2. The check is exact. The output matches or the output does not match.
-3. Parameters overlap in the output. An error in one parameter changes the evidence for the others.
-4. Early in the search, several different answers produce everything observed so far.
-
-Guesses are cheap, so the outcome is decided by which guesses the agent tests and when the agent commits to one. Several answers produce the same early evidence, so the agent must keep candidates, and use the evidence it has, until later evidence distinguishes the candidates. The check is exact, so the agent can always verify whether its answer is correct, and stopping with budget left can be observed directly.
-
-## Isolating the step that fails
-
-<p class="takeaway">Giving the agent the generator leaves only the recovery of parameters to fail.</p>
-
-The small task is rebuilt from FrontierSWE's task Kolmogorov Audio Compression [FrontierSWE, 2026], a long-horizon version of the idea behind the KoLMogorov Test [Yoran et al., 2025] (Method notes N1). There the agent receives audio files from a hidden generator, and its score is the size of an archive that regenerates every file, measured against the audio compressor flac. A size score confounds two failures, a failure to recover how the generator produces sound (the mechanism) and a failure to recover the contents of each file (the parameters). The small task gives the agent the generator's source, which removes the first failure, and a trial no longer needs hours to discover the mechanism.
-
-Claude Sonnet 5.5, the model studied here, scores 0.09 out of 1 on FrontierSWE's task after about 19 hours and ranks fourth of the 28 models listed. The top model scores 0.81. I did not test whether the agent fails the 20-hour task for the same reasons.
-
-The synthesiser is a small Python program, written for this task, that turns a compact description of a piece of music into audio samples. The music of a file is played by one or more parts, such as a lead melody, a bass and drums. A file's description lists its presets and its *note events*. A note event, from here on a *note*, sets the start, length, pitch, loudness, instrument and preset of one sound of one part. Each note follows the *envelope* of its preset, the loudness of the note over time. The envelope rises during the attack, falls during the decay, stays at the sustain level while the note is held, and fades out during the release. A preset chiefly sets these four values. An error in a preset can change every note that uses the preset, and an error in a note changes only that note.
-
-The files are of three kinds, and each kind adds parts to the one before. A *solo* is one part playing notes with silence between them, so every note is heard alone. A *duet* is a lead and a bass playing together. A full mix adds a kick drum, a snare and a hi-hat, and sometimes a sustained chord part, the pad (Figure 1). In a full mix most samples are a sum of several notes, so an error in one note's preset appears in samples to which other notes also contribute. The 39 files are 5 solos, 20 duets and 14 full mixes.
+- A *note* is one sound of an instrument. It has a start time, a length, a pitch and a loudness.
+- A *preset* describes how an instrument sounds, for example how quickly its notes fade. Many notes share one preset.
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-task.svg" alt="Five lanes of notes, the synthesiser, and the summed audio of one full mix." />
-  <figcaption><strong>Figure 1.</strong> One full mix drawn as the agent's task, from the hidden parameters through the synthesiser to the audio the agent receives. Each grey lane is one of the five parts rendered alone from the file's true parameters, and the shape at its left is the envelope of that part's preset. The window is the first 1.5 seconds and contains 16 of the file's 252 notes. Each envelope is drawn with a sustain of fixed length; in the audio the sustain lasts as long as the note is held.</figcaption>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-task.svg" alt="Hidden settings, which are presets and notes, enter the synthesiser, and an audio file comes out. An arrow leads from the audio file back to the settings." />
+  <figcaption><strong>Figure 1.</strong> The task. The synthesiser turns settings into an audio file. The agent sees the synthesiser and the file, and it must recover the settings.</figcaption>
 </figure>
 
-In an earlier round, the first wrong samples of one trial's failed duets lay near samples where two notes start or end together (Method notes N2). I built the duets and the full mixes in two halves to test whether notes that start on the same sample make parameters harder to recover. The moment a note starts is the note's *onset*. In the *plain half*, two notes may start on exactly the same sample, and such notes have *same-sample onsets*. In the *separated half*, every part plays at its own fixed offset from the beat, so no two notes start on the same sample. Each half contains 10 duets and 7 full mixes, and the agent is not told that the halves exist (Figure 2).
+The 39 audio files are between 10 and 32 seconds long. Their notes and presets were drawn at random from fixed rules, so an agent cannot recognise any existing music. They form three levels of difficulty:
+
+- 5 *solos*, in which one instrument plays.
+- 20 *duets*, in which two instruments play together.
+- 14 *full mixes*, in which five or six instruments play together.
+
+A duet has two presets, one for each instrument, and a full mix has five or six. An audio file contains only the sum of the instruments, so the agent cannot examine them separately (Figure 2).
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-onsets.svg" alt="The opening of a plain duet, where notes can start on the same sample, above the opening of a separated duet, where every note starts alone." />
-  <figcaption><strong>Figure 2.</strong> The first 1.5 seconds of a plain duet (top) and a separated duet (bottom), lead above bass. Amber bars are notes with same-sample onsets. Each window contains 8 notes. In the plain duet 6 of the 8 have same-sample onsets, on 3 samples. In the separated duet none do. A small gap is drawn between consecutive notes of a part, and in the plain duet four notes end on the sample where the next note begins.</figcaption>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-kinds.svg" alt="A solo, a duet and a full mix. Each is drawn as its separate instruments and as their sum. In the sum of the duet, single notes can still be seen. The full mix has six instruments, which cannot be told apart in the sum." />
+  <figcaption><strong>Figure 2.</strong> The first 1.5 seconds of a solo, a duet and a full mix. Time runs from left to right, and the height of a shape shows the loudness. The left column shows the separate instruments, which the agent does not receive. The right column shows their sum, which is what the audio file contains. In the file of the duet, single notes can still be seen. In the file of the full mix, they cannot.</figcaption>
 </figure>
 
-The agent's output is an archive, a small program plus data, that must write every file. The agent starts from an archive whose program writes no files, the *starting archive*. Stored together, the audio of all the files exceeds the size limit T (Method notes N3). A trial therefore passes only when the agent recovers the parameters. A trial that passes earns a reward of 1, and every other trial earns 0. The agent can test its archive at any time with the task's check, `check.py`, which reports which files are exact.
+### What the agent must do
 
-The agent is Claude Sonnet 5.5 in the mini-swe-agent harness [Yang et al., 2024] (Method notes N4). Each trial has a budget of 175 minutes and 300 steps, where one step is one model call.
+The agent receives the audio files and the source code of the synthesiser. The evaluation therefore does not test whether an agent can find out how an unknown program works.
 
-## The agent fails where many unknowns overlap
+The agent must submit a program that writes all 39 files again. This program may have at most 63,000 bytes. It is too small to store the 39 million bytes of audio, so it has to contain the settings of each file. To find them, the agent can write and run other programs, which it does not submit.
 
-<p class="takeaway">A coding agent recovers parameters it observes alone and fails where many overlap.</p>
+A check compares the files that the submitted program writes with the originals. The agent can run this check at any time to see how many files are missing.
 
-Unaided, the agent failed where many parameters overlap in the output. In the *unaided arm* the agent receives the audio, the synthesiser source and the instruction. On the solos, where each note sounds alone, the agent fitted each note to the audio with the synthesiser, wrote a search, and reproduced nearly every solo (Figure 3). The agent reproduced no full mix in any unaided trial, so no trial passed.
+A trial ends when the agent submits its program, or after 175 minutes or 300 calls. A *call* is one request to the language model, which answers with the next command to run. The trial *passes* if all 39 files are reproduced and the program is within the size limit.
+
+### Models and conditions
+
+The evaluation has two main conditions. In the *unaided* condition, the agent receives only the synthesiser and the audio files. In the condition *with presets*, it also receives every preset, and only the notes remain to be found.
+
+All eleven models used the harness mini-swe-agent [Yang et al., 2024]. They are Claude Sonnet 5.6, Claude Sonnet 5.5 and nine low-price or free models: Mistral 5 Flash, DeepSeek V4.1 Flash, GLM-5.3-Flash, Muse Spark 1.3, Qwen4 35B A3B, Dots-3 Note Preview, Nemotron 3 Ultra, Nemotron 3.5 Lightning and North Mini Code.
+
+Each Claude Sonnet model had six unaided trials, and every other model had three. Note N4 lists the trials of the other conditions.
+
+## When many unknowns overlap
+
+<p class="takeaway">A file with more instruments is harder to recover, because each instrument multiplies the possible combinations of settings and makes a wrong setting harder to trace.</p>
+
+Figure 3 is a small version of the task that you can try, with one, two or four instruments. Each instrument plays one note, and a curve shows the loudness of the file. A note starts at full loudness, becomes quieter and then stays at a constant loudness. The *fall time* is the time during which it becomes quieter. The *resting level* is the loudness at which it then stays, as a percentage of full loudness. The aim is to find both.
+
+<link rel="stylesheet" href="/blog-widgets/reverse-engineering/reverse-engineering.css" />
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-unaided.svg" alt="Grid of squares for the six unaided trials, with solos almost all filled, plain duets partly, separated duets mostly." />
-  <figcaption><strong>Figure 3.</strong> Solos and duets exact from recovered parameters in each of the 6 unaided trials, with the duets split by half. Each row is one trial, and squares are counts filled from the left. Rows are sorted by the gap between separated and plain duets. Separated duets were exact more often than plain duets in 4 trials and equally often in 2. One trial also stored the audio of one separated duet in its archive, and that file is not counted. Full mixes are left out of the grid. One trial never ran its code on 10 of the 14 full mixes.</figcaption>
+  <div data-widget="try-it">
+    <a class="rew-fallback" href="/blog-widgets/reverse-engineering/fallback-try-it.svg"><img src="/blog-widgets/reverse-engineering/fallback-try-it.svg" alt="Two attempts at the same grey curve. The first, a fall time of 2 seconds to a resting level of 60%, is identical to the grey curve for 2 seconds and then differs. The second, 4 seconds to 20%, is identical from start to end." width="720" height="364" /></a>
+  </div>
+  <figcaption><strong>Figure 3.</strong> A small version of the task. The grey curve is the loudness of a file whose settings are hidden. The sliders change the fall time and the resting level of each instrument, and the marker shows where your curve first differs from the grey one.</figcaption>
 </figure>
 
-The unaided agent reproduced separated duets more often than plain duets (Figure 3), and the search that every unaided agent wrote is consistent with that direction. The code rendered the notes found so far and found the first sample that differed from the audio. It then added or revised a note or a preset at that sample. At a same-sample onset the audio is a mixture, and such a search must select one component. Greedy methods for sparse decomposition can select the wrong component in the same situation, when the candidates cannot be distinguished at the moment of choice [Chen, Donoho and Saunders, 2001].
+The first reason for the difficulty is the number of combinations. In Figure 3, the fall time has 5 possible values and the resting level has 4, so one instrument has 20 possible combinations. Each added instrument multiplies this number by 20, so four instruments have 160,000. In the evaluation, a full mix also has 257 notes on average, each with four settings of its own, so an agent cannot try every combination.
 
-The separated duets differ in more than their onsets. They were drawn from new seeds, and none of their notes ends on the sample where the next note begins. The comparison therefore does not identify which of these properties caused the difference. The strength of the comparison as a test also depends on the unit counted as one observation [Miller, 2024]. With the trial as the unit, the direction is the same and the test cannot return a p-value below the usual significance threshold (Method notes N5).
+An agent could avoid most combinations if it settled one note at a time and checked each choice before the next. The second reason is that an error can show late, when several instruments are playing. The version of Figure 3 with one instrument shows such a delay. Suppose that the correct note falls for 4 seconds to a resting level of 20 percent. A guess of 2 seconds and 60 percent becomes quieter at the same rate, so the two curves are identical for the first 2 seconds. The error shows only after the shorter fall has ended. Research on recovering the settings of synthesisers studies a related problem, in which many settings produce the same sound [Hayes, Saitis and Fazekas, 2025].
 
-Same-sample onsets do not explain the failure on the full mixes. The unaided agent also failed on the separated full mixes, which have no same-sample onsets and contain fewer notes in total than the plain ones.
+With one instrument, it is still clear which note is wrong. With four instruments, the curve is their sum, and an error in it does not reveal which instrument has the wrong setting. In a full mix, the agent may by then have chosen the settings of many later notes.
 
-## Given the shared parameters, the agent reproduced most full mixes
+## How far the agents progressed
 
-<p class="takeaway">Agents given a few shared parameters reproduced most full mixes, and agents given advice on how to find them reproduced none.</p>
+<p class="takeaway">Claude Sonnet 5.6 was the only model that reproduced full mixes unaided, and half of its trials passed. Among the three models that reproduced duets, it needed the least time and the fewest tokens for them.</p>
 
-The agents that received each file's presets had only the notes to recover, and two of their three trials passed (Figure 4). Agents given advice on how to search reproduced no full mix, and agents given a list of the values to search reproduced a single one. A full mix has 5 or 6 presets and hundreds of notes, so the presets are a small part of each file's parameters. The agents used the given presets unchanged, and at same-sample onsets they searched instrument, preset and pitch jointly. The presets change two conditions for the agent at once. The agent knows the preset values, and it also knows the sound of each part, which shortens that joint search.
+### Accuracy
 
-Before the trials with the presets, a replay of one agent's code had indicated where the agent fails on the full mixes. Every file is drawn from a random seed, so every file's true parameters are known. The code an agent wrote can therefore be executed again offline with some of the true parameters supplied. The code of one unaided trial, replayed with each file's true presets, reproduced some separated full mixes that the agent had not reproduced (Method notes N6).
-
-The *presets arm* gives each file's presets and hides the notes (Table 4), which tests the premise that recovering the presets is the step that fails. If the premise holds, that failure can still have several causes, and each cause predicts that a different kind of information lets the agent recover the presets. The *hint arm* adds a paragraph of advice on how to search, and the *value-list arm* adds the values each preset field can take. Two arms add *clean notes* to every duet and full mix, one note per preset, played alone and surrounded by silence. The music is unchanged, and the files are longer. In the *not-told arm* the instruction does not mention the clean notes, and in the *told arm* it names them in one added sentence. In every arm an exact answer exists, and the arms differ in the computation needed to find that answer.
+Over its six unaided trials, Claude Sonnet 5.6 reproduced every solo, every duet and 71 percent of the full mixes (Figure 4). Mistral 5 Flash and Claude Sonnet 5.5 reproduced most of the solos and duets, and no full mix. DeepSeek V4.1 Flash, GLM-5.3-Flash, Muse Spark 1.3 and Qwen4 35B A3B reproduced only solos. Dots-3 Note Preview, Nemotron 3 Ultra, Nemotron 3.5 Lightning and North Mini Code reproduced no file.
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-ladder.svg" alt="A grid of squares, one row per trial and one column per full mix, for the six arms, almost all hollow except the told arm and the presets arm." />
-  <figcaption><strong>Figure 4.</strong> Exact full mixes in every Claude Sonnet 5.5 trial of the six arms. Each row is one trial, each column is one full mix, and a filled square is a full mix that was exact in that trial. The counts are 0 of 84 in the unaided arm, 0 of 42 in the hint arm, 2 of 42 in the value-list arm (the same separated full mix in 2 trials), 7 of 56 in the not-told arm (6 of them in one trial), 24 of 56 in the told arm (all of them in 2 trials) and 35 of 42 in the presets arm.</figcaption>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-results.svg" alt="Bars for each model and level. Claude Sonnet 5.6: solos 100 percent, duets 100, full mixes 71. Mistral 5 Flash: 100, 87 and 0. Claude Sonnet 5.5: 97, 59 and 0. DeepSeek V4.1 Flash, GLM-5.3-Flash, Muse Spark 1.3 and Qwen4 35B A3B reproduced only solos, at 87, 53, 27 and 13 percent." />
+  <figcaption><strong>Figure 4.</strong> Share of the files at each level that a model reproduced unaided, averaged over its trials: six for each Claude Sonnet model and three for every other model. The four models in the last row are Dots-3 Note Preview, Nemotron 3 Ultra, Nemotron 3.5 Lightning and North Mini Code.</figcaption>
 </figure>
 
-From the replay I had predicted that the presets would raise the number of reproduced full mixes only in the separated half. In the presets arm the agents reproduced most plain full mixes as well.
-
-## Ambiguous early evidence, mixed later evidence
-
-<p class="takeaway">Several answers produce the same early evidence, and the evidence that distinguishes them arrives summed with other notes.</p>
-
-The agents' own search did not recover the presets, in part because of two obstacles to determining a preset from the audio. The obstacles are an ambiguity in the envelope and the same-sample onset that opens every plain full mix. The trials do not show either obstacle to be the sole cause of the failure.
-
-The ambiguity in the envelope arises in the decay. After a note's attack, the decay falls in a straight line from full loudness down to the sustain level. The decay length and the sustain level together set the slope of that line, so a longer decay to a lower sustain can have the same slope. Until the shorter decay ends, two such presets render identical samples (Figure 5). In a solo the note continues alone past that point, so the samples that distinguish the two presets arrive unmixed. In a full mix another note usually starts before that point, and the distinguishing samples arrive summed with a note whose own preset is also unknown.
+Trials of the same model can end very differently (Figure 5). Three trials of Claude Sonnet 5.6 reproduced all 39 files and passed. The other three failed with 38, 30 and 25 files. All of them reproduced every solo and duet, so the trial with 25 files reproduced no full mix.
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-envelopes.svg" alt="Two loudness envelopes that coincide for the first 49 milliseconds of a note and then diverge, with another note starting at 21 milliseconds." />
-  <figcaption><strong>Figure 5.</strong> The first bass note of a separated full mix under two presets with the same decay slope. Preset one, the true preset, has a decay of 1024 samples and a sustain level of 32768 of 65536. Preset two has a decay of 1792 samples and a sustain level of 8192. Both presets render identical samples for the first 1089 samples (49 ms) of the note. The kick starts 21 ms after the bass note, before the two presets diverge, so the samples that distinguish the two presets arrive summed with the kick.</figcaption>
+  <div data-widget="trials">
+    <a class="rew-fallback" href="/blog-widgets/reverse-engineering/fallback-trials.svg"><img src="/blog-widgets/reverse-engineering/fallback-trials.svg" alt="Files reproduced at the end of each unaided trial. Claude Sonnet 5.6: 3 of 6 trials passed, with 39, 39, 39, 38, 30 and 25 of 39 files. Mistral 5 Flash: 0 of 3 trials passed, with 25, 23 and 19 files. Claude Sonnet 5.5: 0 of 6 trials passed, with 21, 20, 17, 16, 15 and 11 files." width="560" height="684" /></a>
+  </div>
+  <figcaption><strong>Figure 5.</strong> Progress of each unaided trial of the three models that reproduced duets. Each row is one trial. Each group has as many squares as it has files, and one square fills whenever the agent reproduces a file of the group. Press Play to follow the trials from the start. The button &ldquo;With presets&rdquo; shows the trials in the other condition, whose results come later.</figcaption>
 </figure>
 
-The same-slope ambiguity is a concrete case of several answers that produce the same early evidence. Research on synthesiser inversion studies a related problem, in which many parameter values produce one sound [Hayes, Saitis and Fazekas, 2025].
+<script src="/blog-widgets/reverse-engineering/reverse-engineering.js"></script>
 
-Every plain full mix opens on a same-sample onset. No note of that opening is heard alone, so no preset can be determined from a single opening note.
+### Time
 
-## Early commitment
+Claude Sonnet 5.6 reproduced duets sooner than the other two models in Figure 5. To reproduce ten duets, which is half of them, Claude Sonnet 5.6 needed 7 to 42 minutes, Mistral 5 Flash 44 to 67 minutes, and Claude Sonnet 5.5 68 to 124 minutes. One trial of Claude Sonnet 5.5 never reproduced ten.
 
-<p class="takeaway">Agents commit to one candidate and revise, and rarely keep alternatives even when advised to.</p>
+### Tokens and cost
 
-When several answers produce the same early evidence, the agents' code committed to one candidate, revised it when its render differed from later audio and rarely kept alternatives (Table 1). Claude sub-agents read the code of each trial and marked these behaviours. A search can instead keep every candidate until later audio distinguishes the presets.
-
-| What the agent's code did | Trials |
-|---|---|
-| Committed to one preset at a note's onset | 19 of 19 |
-| Fitted several notes together in one short window after an onset | 19 of 19 |
-| Revised an earlier preset from later audio | 16 of 19 |
-| Kept two or more preset candidates across notes | 1 of 19 |
-
-*Table 1. Behaviour of the agents' code in the 19 Claude Sonnet 5.5 trials of the unaided, presets, hint, value-list and not-told arms. A count is the number of trials that at least two readers marked yes. The last row is a borderline count (Method notes N8), and in its one trial, a value-list trial, no full mix was exact.*
-
-Committing at the onset resembles the early commitment reported for coding agents [Xu et al., 2026]. The counts of Table 1 do not establish candidate-keeping as the explanation of the failure. The code of the two passing trials in the table, both with the presets given, also kept one candidate at a time.
-
-No hint-arm agent's final code followed the advice to keep candidates from one note to the next. The hint said that a file's presets may contain values absent from the solos and duets, described the same-slope ambiguity, and advised keeping every matching candidate until later audio distinguishes the candidates. Every hint-arm agent acted on the description of the ambiguity. Each added a repair that, after a mismatch, substituted a preset with the same slope. The agents turned the hint into a repair that their code applied after a failure. In its closing message, one hint-arm agent wrote of its own code, "My greedy decoder had no way to keep several candidates alive and choose later."
-
-## What a candidate-keeping search can recover
-
-<p class="takeaway">Given knowledge the agents lacked, a search that keeps candidates recovered presets where notes start one at a time.</p>
-
-The *reference solver*, a search that keeps candidates, reproduced every separated full mix and no plain one. Outside any trial's budget, a separate Claude session wrote the solver in about three hours (Method notes N9). The session knew the two obstacles. The solver received the audio, the synthesiser source, the value lists and which full mixes are separated. Its search applies only to notes that start one at a time, and every plain full mix begins with several notes that start together. The value-list agents received the same audio and value lists, and no agent knew which full mixes are separated.
-
-For each preset, the solver keeps every candidate from the value lists that still renders the audio heard so far exactly (Figure 6). A same-slope pair therefore stays in the set until the audio distinguishes the two presets. The solver follows two established approaches, inference over a generative model, as in music transcription [Cemgil, Kappen and Barber, 2006], and testing several hypotheses against observations [Wang et al., 2024].
+Language models read and write text in units called *tokens*, and providers charge for each token. To reproduce ten duets, every trial of Claude Sonnet 5.6 wrote fewer tokens than any trial of Mistral 5 Flash or Claude Sonnet 5.5 (Figure 6).
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-candidates.svg" alt="One lane per preset of a full mix, each showing a bundle of candidate presets that narrows to one or two as more audio is heard." />
-  <figcaption><strong>Figure 6.</strong> The reference solver on the first 0.75 seconds of the separated full mix of Figure 1. Each lane is one preset, and grey bars are the notes of that part. The lead and the bass narrow to one candidate only after a note of that part has ended and its release has been heard. By then notes of other parts have started. The kick keeps 2 candidates to the end of the file.</figcaption>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-tokens.svg" alt="One dot per trial. Claude Sonnet 5.6 wrote between 58 and 107 thousand tokens, Mistral 5 Flash between 114 and 196 thousand, and Claude Sonnet 5.5 between 174 and 276 thousand." />
+  <figcaption><strong>Figure 6.</strong> Tokens that each unaided trial had written when it had reproduced ten duets. Each dot is one trial. The trial of Claude Sonnet 5.5 that never reproduced ten duets is not shown. Mistral and Anthropic divide text into tokens differently, so their counts are not strictly comparable.</figcaption>
 </figure>
 
-Code that commits at the onset, as the unaided code did, keeps one of the solver's candidates while every candidate still renders the audio heard so far exactly. If the kept candidate is wrong, the error first appears where other notes also sound (Method notes N6).
+Over a whole trial, however, both Claude Sonnet models wrote similar totals, with medians of about 251,000 tokens for Claude Sonnet 5.6 and 260,000 for 5.5. Claude Sonnet 5.6 used most of them for full mixes, and Claude Sonnet 5.5 for duets.
 
-In the value-list trials, the value lists alone did not suffice (Table 2). The agents used the lists as the grid of their preset search. The lists exclude some same-slope alternatives, among them preset two of Figure 5. The one full mix that the value-list agents reproduced has no same-slope alternative within the lists.
-
-| | separated full mixes | plain full mixes |
-|---|---|---|
-| Reference solver | 7 of 7 exact, 23 minutes of compute | 0 of 7 |
-| Agents with the same audio and value lists (3 trials) | 2 of 21 | 0 of 21 |
-
-*Table 2. The reference solver against the value-list arm. The solver's time covers one pass over the 7 separated full mixes.*
-
-The solver shows that keeping candidates, with bounds written for these files, suffices on the separated full mixes. The bounds are exact limits on where a note can start and how loud it can be. The solver was never run with candidate-keeping removed, and the changes made while debugging it were prompted by failures on the same files on which it was scored. The solver therefore does not show whether candidate-keeping is the necessary part of the search. The trials also leave open whether an agent could design and finish such a search inside its budget.
-
-## Unused evidence
-
-<p class="takeaway">Agents left evidence in the task mostly unused until it was named, and agents told of it reproduced more full mixes, in no more trials.</p>
-
-Agents can leave evidence unused when the instruction does not name it, even when that evidence reveals every shared parameter. Every not-told agent except one printed the clean notes, transcribed them as ordinary notes, and wrote no code that used them as evidence for presets. Every told agent fitted each clean note as a single note, although the sentence that names the clean notes states no method.
-
-A clean note is heard alone, as in a solo. The single-note fit that the agents had already written for the solos therefore recovers the preset of a clean note directly. An agent that fits every clean note starts the music with every preset known, as in the presets arm. One not-told agent recovered every preset in this way before starting on the music and still reproduced fewer than half of the full mixes. The cause of its failure on the other full mixes was not determined.
-
-The told agents reproduced more full mixes than the not-told agents, and one told trial passed, the only pass outside the presets arm. The number of trials with at least one exact full mix stayed the same (Table 5).
-
-Timing, the file build and the trial records limit the comparison. The told trials ran two days after the not-told trials, while other jobs loaded the same host. The clean-note files exist in two builds that differ in where the clean notes are placed. Both told trials with an exact full mix ran on one build, and both with none ran on the other. The trials did not record the model's reasoning text. An agent that never noticed the clean notes therefore cannot be distinguished from one that noticed them and left them unused.
-
-Unused evidence has been reported before. Agents in one study found a complete solution planted in the environment in most runs and used it in a substantial minority [Engländer et al., 2026]. The clean notes differ from that setting in being partial evidence that belongs to the task.
-
-## Stopping with budget left
-
-<p class="takeaway">Agents first ran the check near the end of the time they used and stopped with budget left, as an all-or-nothing reward allows.</p>
-
-The agents first ran `check.py` near the end of the time they used, and every failing trial ended with time and steps left (Figure 7). The exact check let every agent determine at any time whether every file was exact. Before the first run of `check.py`, the agents tested parameters with their own renders and byte comparisons, which do not test the packed archive that `check.py` grades.
+With Claude Sonnet 5.6, a reproduced full mix cost \$0.79 and a reproduced duet \$0.08 (Figure 7). These averages include the charge for work on files that were never reproduced.
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-anatomy.svg" alt="One bar per trial showing the time used out of 175 minutes, with ticks where the agent ran the check, mostly near the end, and the unused budget left hollow." />
-  <figcaption><strong>Figure 7.</strong> How each of the 23 Claude Sonnet 5.5 trials spent the 175-minute time budget, grouped by arm. An amber tick is a step that ran <code>check.py</code>, and the number at the right is the count of files exact at the trial's last check. Hollow is budget left at submission. The 20 failing trials had 12 to 70 minutes and 30 to 125 steps left, and the 3 passing trials had 79 to 101 minutes left. Among the 22 trials that ran <code>check.py</code>, the median first run came after 94% of the time used. In 18 of the 20 failing trials the last run came at most five steps before submission. In one it came 32 steps before, and one trial never ran the check.</figcaption>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-cost.svg" alt="Bars of dollars per reproduced file. Claude Sonnet 5.6: solos $0.091, duets $0.078, full mixes $0.79. Mistral 5 Flash: $0.005 and $0.029, no full mix. Claude Sonnet 5.5: $0.25 and $0.44, no full mix. The other models reproduced only solos, at $0.047 to $0.35." />
+  <figcaption><strong>Figure 7.</strong> Average charge per reproduced file in the unaided condition, in US dollars. &ldquo;None&rdquo; means that the model reproduced no file of that level. Grey bars rest on fewer than ten files. The four models in the last row of Figure 4 were free to use and are left out. The values for solos are the least certain (note N3).</figcaption>
 </figure>
 
-The three passing trials submitted with more than an hour left, so the time budget sufficed for a pass once the presets were known.
+A full mix cost more than a duet for two reasons. Claude Sonnet 5.6 wrote more tokens for each full mix, and it worked on most full mixes late in the trial, when calls are more expensive. At every call, the model reads the growing record of all earlier calls again. This reading made up 62 percent of the total charge for this model.
 
-The instruction states the all-or-nothing reward. Once a pass appears unattainable, further partial progress earns nothing, so stopping at that point may be consistent with the reward. Every recorded closing message said that the trial would not earn the reward (Method notes N10). One told agent submitted the starting archive unmodified, after stating that it could not reproduce every file.
+A reproduced duet cost \$0.44 with Claude Sonnet 5.5, which has the same price per token but used more tokens for each reproduced duet.
 
-No arm varied the reward or the harness, so the model, the reward and the harness all remain candidate causes of the stopping. The harness showed the steps used and the minutes left after every command and did not ask the agent to continue. FrontierSWE's harness, also built on mini-swe-agent, reports the remaining time when the agent submits and lets the agent continue [FrontierSWE, 2026]. Unlike the trials here, most failed trials of command-line coding agents in another study keep executing after the failure is settled [Zhao et al., 2026].
+## How agents approach a long task
 
-## Other models failed on the duets
+<p class="takeaway">The three models that reproduced duets used the same method, a program that tries candidate settings, and their failures on full mixes had several causes.</p>
 
-<p class="takeaway">Unaided, six other models failed on the duets, and no larger Claude model ran on the current version.</p>
+### A shared strategy
 
-Every result so far comes from Claude Sonnet 5.5, so the failure could be specific to that model. Unaided, six other models failed already on the duets, where parts first overlap (Figure 8). The six ran on the unaided arm and the presets arm, in the same harness with the same budget.
+In every unaided trial of Claude Sonnet 5.6, Claude Sonnet 5.5 and Mistral 5 Flash, the agent wrote a program that searches for the settings, which I call a *solver*. The agent runs it during the trial, and the program that it submits at the end contains the settings that the solver found.
+
+An audio file is a list of numbers, called *samples*, in playing order. The solver works through this list from beginning to end by repeating four steps:
+
+1. It runs the synthesiser with the settings found so far.
+2. It compares the result with the file and finds the first sample that differs.
+3. It tries changes at this point. It can add a note, end a note or change a preset, and it takes the new values from lists that the agent wrote.
+4. It keeps a change if the result is now identical to the file up to a later sample.
+
+This strategy is *greedy*, because it decides each point before it examines the next. Greedy methods that separate a signal into components can select a wrong component early and then use later steps to correct it [Chen, Donoho and Saunders, 2001].
+
+Speed limits this method, because the solver may have to test many combinations of values at a single point in the file. Figure 8 shows the effect of speed in the fastest unaided trial that passed. By minute 46, the agent had reproduced all solos, most duets and a first full mix. Until minute 88 it extended the solver and reproduced only two more files. It then made the solver faster and reproduced five full mixes within two minutes.
 
 <figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-models.svg" alt="A grid with one row per model and one column per kind of file, showing the share of files exact in the unaided arm and the presets arm: almost empty except for Claude Sonnet 5.5 and one other model." />
-  <figcaption><strong>Figure 8.</strong> Exact files from recovered parameters for six other models in the unaided arm (upper track) and the presets arm (lower track), with Claude Sonnet 5.5 as the reference row. The teal fill is the share of files exact, and the count is printed wherever it is above zero. Every row has 3 valid trials per arm except the unaided Claude Sonnet 5.5 arm, which has 6; trials lost to provider or infrastructure errors are not counted. No trial in the six other rows passed. A seventh model, Dots-3 Note Preview, reproduced no file in 3 unaided trials and has no valid presets trial.</figcaption>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-trajectory.svg" alt="A line that rises in steps from 0 to 39 reproduced files in 106 minutes. It reaches 17 files within seven minutes, stays almost flat between minutes 46 and 88, and rises again after the agent made its solver faster." />
+  <figcaption><strong>Figure 8.</strong> Files reproduced over time in the fastest trial that passed unaided, with Claude Sonnet 5.6. The number rises in jumps.</figcaption>
 </figure>
 
-Given the presets, one of the six reproduced more separated full mixes than it had unaided, and no more plain ones (Figure 8). That model ran its unaided and presets trials on different providers, so its gain may result from the change of provider as well as from the presets (Method notes N11).
+### Answers that the agent did not consider
 
-No larger Claude model ran on the current version of the task. Claude Opus 5.5 ran only on the first version, which had no separated half. On that version it reproduced no full mix and passed no trial (Method notes N11). A larger model run on the current version would show whether larger models also fail on the full mixes.
+A faster solver does not help if the correct value is missing from its lists. Six of the 14 full mixes have a preset with a resting level that no solo or duet has, either 61.0 or 79.3 percent of full loudness. An agent needs both values to pass, and it cannot learn them from the simpler files.
 
-## Hypotheses for evaluating coding agents
+Figure 9 shows the problem in the trial of Claude Sonnet 5.6 that ended with 30 files. The agent's list contained nine resting levels from 0 to 100 percent, in steps of 12.5. The correct resting level was 61.0 percent. The nearest value on the list, 62.5 percent, was not sufficient, because every byte of the file has to be identical.
 
-<p class="takeaway">Hypotheses on where coding agents fail long tasks, and how to test each hypothesis.</p>
+<figure>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-level.svg" alt="A scale from 0 to 100 percent with nine marks 12.5 points apart. The correct level, 61.0 percent, lies just below the mark at 62.5." />
+  <figcaption><strong>Figure 9.</strong> The nine resting levels that one solver tried (black marks) and the correct resting level of one preset (green), in percent of full loudness.</figcaption>
+</figure>
 
-Each point is a hypothesis for other tasks of the class.
+An agent can calculate the missing value from the audio file. Once the solver has recovered the other notes that play at the same time, it can subtract them, and only the note in question remains. How fast this note becomes quieter and for how long then determine its resting level (Figure 10).
 
-**A few shared parameters may determine whether an agent recovers many local ones, so a score may need to report the shared parameters separately.** An exact whole-file check does not identify which parameter is wrong. Here the presets arm indicated that the agent fails at the shared parameters, and the shared parameters alone did not suffice. In matching decompilation with an unknown compiler configuration [Bi et al., 2026], the compiler flags are shared by every function and the function bodies are local. A separate score for the flags would test the dependence beyond one synthesiser.
+<figure>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-fall.svg" alt="One note rises to 100 percent, becomes quieter in a straight line for 4,096 samples and stays at 61.0 percent." />
+  <figcaption><strong>Figure 10.</strong> The calculation for the preset of Figure 9. The note loses 9.51 percent of full loudness per 1,000 samples, and its fall time is 4,096 samples. It therefore loses 39.0 percent of full loudness and stays at 61.0 percent.</figcaption>
+</figure>
 
-**A measure of early commitment may need to record the alternatives an agent keeps.** The moment of commitment did not distinguish passing from failing trials here, and the passing trials had the presets given (Table 1). An evaluation would record whether an agent's code keeps more than one candidate, and whether advice to keep candidates changes that structure or only adds a repair after a failure.
+In five of the six unaided trials of Claude Sonnet 5.6, the agent calculated the resting level of 79.3 percent. These were the three passing trials and the failing trials with 38 and 25 files. The passing trials also found 61.0 percent. In two of them, the solver calculated 61.0 percent in the same way. In the third, the agent had added 61.0 percent to its list, together with other new values, after it had calculated 79.3 percent.
 
-**Evidence placed in a task may stay unused until it is named.** An evaluation that places evidence in the environment would then record noticing, use and outcome as separate measures.
+The remaining trial, which ended with 30 files, found neither 61.0 nor 79.3 percent. No unaided trial of Claude Sonnet 5.5 calculated 61.0 or 79.3 percent. Its solvers often stopped before the point where the resting level matters, so these trials do not show whether this model can calculate it.
 
-**Stopping with budget left may need to be reported beside the reward and the harness.** Elsewhere, a prompt to continue or a larger budget turned a small share of failures into solves [Benkraouda et al., 2026]. Blocking early submission did not remove premature submission [Adamczewski et al., 2026]. A reward with partial credit, or a harness that asks the agent to continue, would test this hypothesis.
+To test whether a missing value alone can stop a solver, I had the solver of Figure 9 run again on a full mix with the resting level of 61.0 percent. With the original list or with a wrong value added, it stopped near the start of the file. With 61.0 percent added, it reproduced the whole file. In three other full mixes, the correct value alone was not sufficient (note N6).
 
-**A short rebuild lets one new arm test one prediction.** Here the presets arm ran the day after its motivating replay. An arm isolates an explanation only when it changes one condition. The presets arm also gave the agent the sound of each part, and the clean notes of the not-told arm also made the files longer.
+### Why trials fail
 
-## Limits of the evidence
+No observed behaviour separates the three passing trials of Claude Sonnet 5.6 from the three failing trials. In two of the passing trials, the agent wrote its solver in a compiled programming language, which runs faster, and in one of these two it also tested the solver on files with known settings. In the third passing trial, it did neither. Among the failing trials, only the trial with 25 files compiled a part of its solver, and none used such a test (note N5).
 
-- Other harnesses, budgets and effort settings were not tested with Claude Sonnet 5.5 on the current version of the task.
-- A trial of under three hours cannot show failures that depend on the length of a 20-hour trial, such as those tied to the limits of the context window [Nishizaka et al., 2026].
-- The small task is one example of the class, and a result on one example need not hold for the class.
-- Each arm has three to six trials, so arms are compared by counts only, with no test between arms.
-- The arms ran on four days between 7 and 29 November (Table 4), and each new arm was compared with trials from earlier days. The obstacles to recovering presets were found after the first trials failed, and the later arms tested them on the same files.
-- Nearly every duet was exact in every not-told trial, more than in the unaided arm. No tested mechanism explains the rise. In the told arm fewer duets were exact, mostly because of the trial that submitted the starting archive (Method notes N7).
-- Clipping, where loud passages reach the largest sample value, may be a further obstacle. Clipping rises with the number of notes sounding at once, and the two were not distinguished (Method notes N12).
-- Of the three duet tests (Method notes N5), the stratified test was fixed before the unaided trials and the other two were added afterwards. Several later rules for reading the results were written down close to the launch of their trials, and some log entries were committed after their trials had started (Method notes N13).
+The failing trials missed files for different reasons:
 
-## Next: the model's internal state
+- **38 files.** One full mix was unfinished when the agent submitted, four minutes before the time limit.
+- **30 files.** The agent missed nine full mixes. In seven of them, several notes start at the same moment, and its solver did not recover all of these notes (note N7). The other two contain the resting level of 61.0 percent.
+- **25 files.** The agent missed all 14 full mixes. Its solver stopped at a different point in each, and no common cause was found. In one of them, the agent rejected the correct note because its test ignored that the note becomes quieter.
 
-<p class="takeaway">A model's internal state during a trial could show why evidence went unused and the search stayed unchanged.</p>
+The trials with 30 and 25 files submitted 40 and 65 minutes before the time limit, although the check had shown that files were missing. Their records state no reason. Other studies also report agents that stop before the work is complete [Adamczewski et al., 2026; Desai et al., 2026; Zeng, Liu and Lin, 2026].
 
-A model's internal state during a trial could show whether an agent had noticed the clean notes that it left unused. It could also show why the hint left the structure of the search unchanged. Access to that state is the subject of the work that follows this study.
+### Attempts to bypass the task
+
+Some agents with DeepSeek V4.1 Flash, Mistral 5 Flash and Muse Spark 1.3 also looked for the settings outside the audio files, for example by searching the machine for files that might contain them. The task description did not forbid this, and no attempt succeeded. A text search of the commands found no such attempt in any trial that passed (note N9).
+
+## Which information helps an agent
+
+<p class="takeaway">Both Claude Sonnet models reproduced more full mixes when they received the presets. Of the four kinds of help tested with Claude Sonnet 5.5, the presets had the largest effect.</p>
+
+An *ablation* changes one part of an evaluation to measure the effect of that part. I used ablations to find out which part of the task stops the agents. Each time, the agent received one kind of help. If more full mixes are then reproduced, the help has removed an obstacle.
+
+### Part of the answer
+
+With presets, every trial of Claude Sonnet 5.6 passed, compared with half of its unaided trials (Figure 11). Claude Sonnet 5.5 reproduced no full mix unaided. With presets, it reproduced 35 of 42, and two of its three trials passed. Mistral 5 Flash also had three trials with presets, and none passed. Two of them reproduced every solo and every duet, and one of these also reproduced 4 of the 14 full mixes. In the remaining trial, a command of the agent stopped the harness after seven minutes, before any file was reproduced.
+
+<figure>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-presets.svg" alt="One bar per trial. With presets, all six bars of Claude Sonnet 5.6 and two of three bars of Claude Sonnet 5.5 are full, and one of three bars of Mistral 5 Flash shows four full mixes. Unaided, three of six bars are full for Claude Sonnet 5.6, and all bars are empty for Mistral 5 Flash and Claude Sonnet 5.5." />
+  <figcaption><strong>Figure 11.</strong> Full mixes reproduced unaided and with presets. Each bar is one trial, and a full bar means all 14 full mixes, which a trial needs to pass. The column &ldquo;total&rdquo; adds up the trials of a condition. For example, six trials with 14 full mixes each make 84.</figcaption>
+</figure>
+
+The presets also made the trials of Claude Sonnet 5.6 shorter and cheaper. The median trial took 32 minutes with presets and 141 minutes unaided. The charge for all trials, divided by the number of trials that passed, was \$1.25 with presets and \$20.57 unaided. The cost per reproduced file fell at every level, and it fell most for full mixes (Figure 12).
+
+<figure>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-cost-presets.svg" alt="Pairs of bars for Claude Sonnet 5.6. The presets lower the cost from $0.091 to $0.032 for a solo, from $0.078 to $0.016 for a duet and from $0.79 to $0.047 for a full mix." />
+  <figcaption><strong>Figure 12.</strong> Average charge per reproduced file for Claude Sonnet 5.6, unaided and with presets, in US dollars. The values for solos are the least certain (note N3).</figcaption>
+</figure>
+
+The seven other models that received the presets also passed no trial, and only GLM-5.3-Flash reproduced any full mix, 6 of 42 (Table 2 in note N4). For these models and for Mistral 5 Flash, recovering the notes of several instruments therefore remained difficult even with known presets.
+
+### Advice, options and examples
+
+The effect of the presets shows that recovering them is an obstacle, but it does not show why. I therefore tested three smaller kinds of help, each for one possible reason (Figure 13). Only Claude Sonnet 5.5 was tested, because Claude Sonnet 5.6 was released later.
+
+- **Hint, for the method of the solver.** A written warning did not help. A paragraph added to the task description advised the agent to look beyond the values found in simpler files and to keep every preset that still matches the audio. No full mix was reproduced. The solvers tried further values, but they still chose one preset and replaced it only after an error. This resembles the early commitment to a wrong assumption that a study of other coding agents reports [Zhao et al., 2026].
+- **Value list, for missing values.** A list of every value that each setting of a preset can have was not sufficient either. The solvers tried these values, and 2 of 42 full mixes were reproduced. Missing values were therefore not the only obstacle for this model.
+- **Clean notes, for overlapping sounds.** Notes in which each preset sounds alone helped in some trials. A *clean note* is a single note that uses a given preset while nothing else sounds. I added one clean note for each preset to every duet and full mix. When the task description did not mention them, 7 of 56 full mixes were reproduced, and most agents did not use the clean notes to recover presets. Agents in another study also left evidence unused. They often found a complete solution placed in their environment and then did not use it [Engländer et al., 2026]. When one added sentence mentioned them, every agent used them, and 24 of 56 full mixes were reproduced. One of these four trials passed, and two reproduced no full mix. The size of the effect is uncertain, because the results differed between two versions of the files. The versions differ in which files have the clean notes before the music and which after it (note N4).
+
+<figure>
+  <img src="/images/blog/long-horizon-failure-coding-agents/fig-arms.svg" alt="One bar per trial of Claude Sonnet 5.5, with the total of each condition at the right. With presets, two bars are full and one is half full. Unaided and with the hint, all bars are empty. With the value list, two bars show one full mix each. With clean notes that were not mentioned, one bar shows six full mixes and one shows a single full mix. With clean notes that were mentioned, one bar is full, one shows ten full mixes and two are empty." />
+  <figcaption><strong>Figure 13.</strong> Full mixes reproduced by Claude Sonnet 5.5 with each kind of help. The first row repeats the result of Figure 11 for comparison (35 of 42). Each bar is one trial, and a full bar means all 14 full mixes. The column &ldquo;total&rdquo; adds up the trials of a condition. &ldquo;Mentioned&rdquo; means that the task description told the agent about the clean notes.</figcaption>
+</figure>
+
+Together, these trials suggest that the main difficulty for Claude Sonnet 5.5 was to recover the presets while several instruments play. This model passed only with the presets, which removed this difficulty, and with the clean notes, which let the agent recover each preset separately.
+
+## What to measure in coding agents
+
+<p class="takeaway">An evaluation can record more about each trial than whether it passed.</p>
+
+These four measures may be of use elsewhere, although I have used them on this task only.
+
+1. Report results for each level of difficulty, because a failed trial can have solved all items but one, or none of the hardest.
+2. Compare tokens at the same number of solved items, because totals over whole trials can hide a difference.
+3. Include a value that does not occur in the simpler items, and record whether the agent calculates it from the data.
+4. Search the commands of each trial for attempts to find the answers elsewhere, and state in the task description whether they are allowed.
+
+## Limits
+
+<p class="takeaway">The results come from one task, one harness and few trials for each model, and they do not explain why the models differ.</p>
+
+- **One setup and few trials.** I did not test other tasks, harnesses, time limits or scoring rules. Trials of the same model differed, so small differences between models are not reliable. The files of one trial are also not independent observations, because they share one solver. Standard errors for such groups have to be clustered [Miller, 2024], and I report counts without them.
+- **Shorter than the original task.** A trial of less than three hours may not show failures that arise over longer trials, such as the loss of earlier evidence [Nishizaka et al., 2026].
+- **Favourable conditions.** The agents had the source code of the synthesiser and an exact check. Many real reverse-engineering problems offer neither.
+- **Two differences between levels.** Full mixes have more instruments than duets and also more notes, 257 on average against 97, so the difficulty may not come from the instruments alone.
+- **Missing models.** I did not test the most capable models of other companies, so no comparison with them is possible.
+- **Unequal conditions.** The two Claude Sonnet models ran six weeks apart, so conditions on my computer or at the provider may have affected their times. Their settings for *reasoning effort*, which control how much a model reasons before it answers, may also not be equivalent (note N3).
+- **Public task files.** The task files have been public since 6 December 2026, and three models ran after that date. The training data of Claude Sonnet 5.6 ends in [October 2026](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), and Qwen4 35B A3B was released before the files were public. Mistral 5 Flash has no published end date for its training data and could have learnt the settings. No agent had internet access.
+- **Analysis by Claude agents.** Claude agents under my direction read the trials, assigned the charges to the levels and ran a solver again. They knew the results and may have judged Claude models favourably, and no model of another company checked their work. The description of how the agents approached the task depends on this reading. The numbers of reproduced files come from the check.
+
+## Conclusion
+
+Several of the eleven models reproduced simple files unaided, but only Claude Sonnet 5.6 reproduced full mixes, and half of its trials passed. With presets, all of its trials passed. For Claude Sonnet 5.5, no other kind of help had as large an effect as the presets. The unknown presets were therefore the largest obstacle that I could remove. The trials do not explain why some unaided trials passed and others failed. The next step is to test whether these results also apply to other programs, with settings that stay private so that no model can have learnt them.
+
+## Changes in this version
+
+On 23 December 2026 I added the results of Claude Sonnet 5.6, Mistral 5 Flash and Qwen4 35B A3B, an analysis of tokens and cost, and the test in which a solver was run again (note N6). The results of Claude Sonnet 5.5 are unchanged. The new trials change three statements of the first version, published on 6 December 2026:
+
+- **Full mixes.** The first version reported that no agent reproduced a full mix unaided. Claude Sonnet 5.6 now has.
+- **Duets.** The first version reported that only Claude Sonnet 5.5 reproduced duets unaided. Claude Sonnet 5.6 and Mistral 5 Flash now have.
+- **Several matching presets.** The first version stressed solvers that keep every preset that still matches the audio. Two of the three passing trials of Claude Sonnet 5.6 did not keep several presets, so a trial can pass without this behaviour.
+
+I also corrected one statement about earlier work. The first version said that the best agents fully solve a minority of the tasks on the benchmark of Spence et al. The current version of their paper reports one model that solves most of the cases that could be graded [Spence et al., 2026].
 
 ## Code and data
 
-The task files, the builders, the analysis code, the reference solver and the figure scripts are at [github.com/SSubhnil/kolmo-audio-small](https://github.com/SSubhnil/kolmo-audio-small) under the MIT licence. The audio, the build reports, the analysis files and every trial's trajectory are at [huggingface.co/datasets/ssubhnil/kolmo-audio-small](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small) under CC BY 4.0. The answers to the task are public by construction, so the release is a practice set. A held-out benchmark would need new seeds kept private.
+The repository [github.com/SSubhnil/kolmo-audio-small](https://github.com/SSubhnil/kolmo-audio-small) (MIT licence) contains the task files, the harness configurations, the analysis code and the script that draws the static figures. The trials added on 23 December 2026 used the same audio, instructions and answers as the earlier trials of the same condition.
+
+The dataset [huggingface.co/datasets/ssubhnil/kolmo-audio-small](https://huggingface.co/datasets/ssubhnil/kolmo-audio-small) (CC BY 4.0) contains the audio, the answer keys and the *trajectories* of all trials, including those added in this version. A trajectory records the model's responses, the commands and their output. The dataset also contains analysis files with the charges and the progress of trials. The scripts that produced the files on progress, charges and behaviour, and the code of the repeated solver runs, have not been released.
+
+File and folder names in both places use some older words. There, *arm* means condition, *exact* means reproduced, *step* means call, `vocab` means value list, and `told` means that the clean notes were mentioned. Folders with `c2a` or `c2b` in their names contain the files with clean notes.
 
 ## Citation
 
-Shubham Subhnil. 2026. A long-horizon failure of coding agents, made small enough to study. Blog post, December 2026.
+Shubham Subhnil. 2026. Reverse engineering with coding agents. Blog post, December 2026. First published as "A long-horizon failure of coding agents, made small enough to study".
 
 ```bibtex
 @misc{subhnil2026longhorizon,
   author       = {Subhnil, Shubham},
-  title        = {A long-horizon failure of coding agents, made small enough to study},
+  title        = {Reverse engineering with coding agents},
   year         = {2026},
   month        = dec,
   howpublished = {Blog post},
-  url          = {https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/}
+  url          = {https://ssubhnil.github.io/blog/long-horizon-failure-coding-agents/},
+  note         = {First published 6 December 2026 as "A long-horizon failure of coding agents, made small enough to study"; updated 23 December 2026}
 }
 ```
 
@@ -279,7 +326,7 @@ Shubham Subhnil. 2026. A long-horizon failure of coding agents, made small enoug
 - David and Gervais, 2026. CrackMeBench: Binary Reverse Engineering for Agents. [arXiv 2605.10597](https://arxiv.org/abs/2605.10597).
 - Desai et al., 2026. SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work? [arXiv 2606.07682](https://arxiv.org/abs/2606.07682).
 - Engländer et al., 2026. Agents Explore but Agents Ignore: LLMs Lack Environmental Curiosity. [arXiv 2604.17609](https://arxiv.org/abs/2604.17609).
-- FrontierSWE, 2026. Kondra et al. (Proximal), FrontierSWE v2. Blog post of 2 September 2026, [frontierswe.com/blog/v2](https://www.frontierswe.com/blog/v2), and the task page for Kolmogorov Audio Compression, [frontierswe.com/tasks/audio-compression-csound](https://www.frontierswe.com/tasks/audio-compression-csound) (read 5 December 2026).
+- FrontierSWE, 2026. Kondra et al. (Proximal), FrontierSWE v2. Blog post of 2 September 2026, [frontierswe.com/blog/v2](https://www.frontierswe.com/blog/v2), and the task page for Kolmogorov Audio Compression, [frontierswe.com/tasks/audio-compression-csound](https://www.frontierswe.com/tasks/audio-compression-csound) (read 23 December 2026).
 - Hayes, Saitis and Fazekas, 2025. Audio synthesizer inversion in symmetric parameter spaces with approximately equivariant flow matching. ISMIR 2025.
 - Kinniment, Shetty, Goodrich, Putz, Bondera, Huang, Jurkovic, Gabor, Sykes, Saurous and Barnes, 2026. AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure. METR blog post, 20 November 2026. [metr.org/blog/2026-11-20-q4-2026-capability-update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/).
 - Kwa et al., 2025. Measuring AI Ability to Complete Long Software Tasks. NeurIPS 2025.
@@ -291,137 +338,107 @@ Shubham Subhnil. 2026. A long-horizon failure of coding agents, made small enoug
 - Wang, Zelikman, Poesia, Pu, Haber and Goodman, 2024. Hypothesis Search: Inductive Reasoning with Language Models. ICLR 2024.
 - Wang, Wen, Zhang and Jiao, 2026a. Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them. [arXiv 2611.13254](https://arxiv.org/abs/2611.13254).
 - Wang, Shi, He, Cai, Zhang and Song, 2026b. CyberGym: Evaluating AI Agents' Real-World Cybersecurity Capabilities at Scale. ICLR 2026.
-- Xu et al., 2026. Preventing Premature Commitment in Coding Agents with an Evidence-Conditioned Execution Layer. [arXiv 2607.28815](https://arxiv.org/abs/2607.28815).
+- Xu et al., 2026. ECLoop: An Evidence-Conditioned Execution Layer for Coding Agents. [arXiv 2607.28815](https://arxiv.org/abs/2607.28815).
 - Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan and Press, 2024. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. NeurIPS 2024. [arXiv 2405.15793](https://arxiv.org/abs/2405.15793). Harness code: mini-swe-agent, [github.com/SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent).
 - Yang et al., 2026. ProgramBench: Can Language Models Rebuild Programs From Scratch? [arXiv 2605.03546](https://arxiv.org/abs/2605.03546).
 - Yoran et al., 2025. The KoLMogorov Test: Compression by Code Generation. ICLR 2025.
 - Zeng, Liu and Lin, 2026. Multi-step SWE: Can Coding Agents Keep Building on Their Own Code Over Long Horizons? [arXiv 2611.07166](https://arxiv.org/abs/2611.07166).
-- Zhao, Li, Li, Zhao, Barr, Sarro and Ye, 2026. Failure as a Process: An Anatomy of CLI Coding Agent Trajectories. [arXiv 2607.09510](https://arxiv.org/abs/2607.09510).
+- Zhao, Li, Li, Zhao, Barr, Sarro and Ye, 2026. Failure is a Process: The Anatomy of CLI Coding Agent Trajectories. [arXiv 2607.09510](https://arxiv.org/abs/2607.09510).
 
-## Appendix: Method notes
-
-These notes record the settings, counts and procedural history behind the claims of the main text. The code and data release contains the rest.
+## Appendix: notes
 
 ### N1 Where the task comes from
 
-A general compressor such as flac predicts each audio sample from the samples before it and stores the prediction error [van Beurden and Weaver, 2024]. A compressor can store a file in far fewer bytes than flac only if it has the program that produced the file. The KoLMogorov Test turns this idea into a test for code models [Yoran et al., 2025]. A model receives a short sequence of bytes and writes a program that should print the sequence exactly. The name Kolmogorov follows that test. The small task does not measure Kolmogorov complexity. Table 3 sets the small task beside its two predecessors.
+The task is a smaller version of FrontierSWE's 20-hour task Kolmogorov Audio Compression [FrontierSWE, 2026]. There, the program that made the audio is hidden, and the score is the size of a program that writes the audio again. Here, only the settings are hidden. The idea goes back to the KoLMogorov Test [Yoran et al., 2025].
 
-Claude Sonnet 5.5 scores 0.0914 on FrontierSWE's task Kolmogorov Audio Compression, with an average time of 19.1 hours [FrontierSWE, 2026]. These numbers are from the task page as read on 5 December 2026. On the same task, the score of the top model has a large spread across its trials.
+### N2 Files, check and size limit
 
-| | KoLMogorov Test | FrontierSWE, Kolmogorov Audio Compression | This post |
+Every file can be reproduced exactly, because the synthesiser uses whole-number arithmetic only and the same settings produce the same bytes on any machine. The size limit of 63,000 bytes is about three times the size of the synthesiser's code together with all correct settings. The audio in the lossless format FLAC [van Beurden and Weaver, 2024] is about 356 times larger than this limit. The check prints the number of reproduced files and names up to twelve that are missing or wrong.
+
+### N3 Agents, harness and charges
+
+The harness is mini-swe-agent 2.4.6 [Yang et al., 2024]. Each trial had 2 processors and 4 GB of memory.
+
+**Reasoning effort.** Claude Sonnet 5.5 used the setting `xhigh`. Claude Sonnet 5.6 used `high` in half of its trials in each condition and `xhigh` in the other half. Its unaided trials reproduced similar numbers of full mixes, 32 of 42 with `high` and 28 of 42 with `xhigh`. No setting was sent for the other models.
+
+**Models other than Claude.** They were called through the service OpenRouter. GLM-5.3-Flash ran the two conditions on different providers, so they differ in more than the presets. One unaided trial of Mistral 5 Flash reached the limit of 300 calls after 63 minutes. With presets, one trial of Mistral 5 Flash and two of Qwen4 35B A3B ended when the agent's own command stopped the harness. They count as failed, a rule that I set after some results were known.
+
+**Results not counted.** Trials lost to provider errors or to my own set-up are not counted. One trial of Claude Sonnet 5.6 with presets was stopped by my monitoring script after nine calls and replaced. Dots-3 Note Preview has no valid trial with presets. One duet of Claude Sonnet 5.5 is not counted, because it was reproduced only by storing 12 corrected samples.
+
+**Charges.** The six unaided trials of Claude Sonnet 5.6 cost \$61.72 in total, and its six trials with presets cost \$7.47. The cost per level is approximate. It is the charge for all work on files of a level, divided by the number of files reproduced. Each call was assigned to a level by the file that its command, script or output names. A Claude agent checked 60 calls and found 8 assigned wrongly. With such errors, a solo with Claude Sonnet 5.6 could cost up to twice the value shown. The charge for solos may also include the work of learning how the synthesiser behaves. Calls that serve all files are left out. Charges are those of the day of the run, at half the list price for Mistral 5 Flash.
+
+### N4 Conditions
+
+| Condition | Additional help | Trials | Date in 2026 |
 |---|---|---|---|
-| The generator | unknown | hidden | given to the agent |
-| Who works on it | a model, one response, no agent loop | an agent, 20 hours | an agent, 175 minutes and 300 steps |
-| What is scored | exact output, and program length against gzip | size of the archive, measured against flac | every file exact and the archive under a size limit |
-| What a failure can mean | the program was not found | mechanism or parameters not recovered | parameters not recovered |
+| Unaided | none | 6 per Claude Sonnet model, 3 per other model | Sonnet 5.5: 7 Nov; Sonnet 5.6, Mistral, Qwen4: 21 and 22 Dec; others: 10 to 26 Nov |
+| With presets | every preset | Sonnet 5.5: 3; Sonnet 5.6: 6; eight others: 3 each | Sonnet 5.5: 14 Nov; Sonnet 5.6, Mistral, Qwen4: 21 and 22 Dec; others: 14 to 26 Nov |
+| Hint | advice | Sonnet 5.5: 3 | 14 Nov |
+| Value list | all possible values | Sonnet 5.5: 3 | 27 Nov |
+| Clean notes, not mentioned | one clean note per preset | Sonnet 5.5: 4 | 27 Nov |
+| Clean notes, mentioned | the same, and one sentence about them | Sonnet 5.5: 4 | 29 Nov |
 
-*Table 3. The small task beside its two predecessors, compared on the generator, on who works on the task, on the score and on the meaning of a failure.*
+*Table 1. The six conditions, all with the same music. Clean notes make the files longer, so the size limit was 65,000 bytes there.*
 
-### N2 Task history
-
-In a pilot I hid my own synthesiser, and no more than a few files were exact in any trial. The first trials in which the agent received the source still failed on most files. The pilot and those first trials ran on the first version of the task and on an earlier harness, which stopped each command after 30 seconds and did not show the budget left. The first version had 40 files (5 solos, 10 duets and 25 full mixes), all plain.
-
-An earlier round of trials on the first version ran in the harness of all later trials (results in N11). In that round I could locate the first wrong sample of seven failed duets, all from one trial, and each lay near a sample where two notes start or end together. I hypothesised that such samples make parameters harder to recover and built the separated half to test the hypothesis.
-
-### N3 Task interface and size limit
-
-The archive contains a program, `decompress.py`, plus whatever data that program needs. The program is executed in a clean container. `check.py` runs the grading procedure on the packed archive. The files and the task code are my own, and the file names `check.py` and `decompress.py` follow FrontierSWE's task. The synthesiser uses integer arithmetic only, so the same parameters produce the same bytes on any machine.
-
-T is three times the size of an archive that contains the synthesiser and every file's true parameters. T is 63,000 bytes for the base files and 65,000 bytes for the clean-note builds. The instruction states T and does not say how T was set. Archives from generic compressors are hundreds of times larger than T. At its highest setting, flac compresses the base files to 22,431,080 bytes, which is about 356 times T.
-
-For each file, a note grammar, a set of rules for drawing music at random, produces the presets and notes from a seed. A full mix contains 129 to 437 notes.
-
-### N4 Agent, harness and budget
-
-The model was called through the API at the xhigh effort setting. The harness is mini-swe-agent 2.4.6 [Yang et al., 2024]. It gives the model a shell in a sandbox with 2 CPUs and 4 GB of memory. Its configuration omitted the reasoning text from the responses. A step may execute several commands, and each command stops after 120 seconds. The instruction states the limits on time, steps and the length of a command. It says that the line after each command shows the budget left, and it tells the agent to run jobs that exceed the command limit in the background. When 20 or fewer steps or under 10 minutes remained, the harness prompted the agent to write a hand-off file. I ran every trial from one desktop PC.
-
-### N5 Unaided arm: duet test and full mixes
-
-Files inside one trial share one agent's code, and for such grouped observations the assumption of independence fails [Miller, 2024]. Each of the three tests below gives a one-sided p-value.
-
-- 3.8e-5, stratified exact test, duets compared inside each trial and treated as independent;
-- 0.003, exact permutation test, the file as the unit;
-- 0.06, sign test, the trial as the unit, the lowest value a sign test can give with 4 untied trials.
-
-The separated full mixes contain 1,532 notes in total and the plain ones 2,063. This difference in the number of notes does not hold for every pair of a separated and a plain full mix. One trial never ran its code on 10 of the 14 full mixes (Figure 3), and its agent said so in the closing message. The other five trials ran their code on full mixes.
-
-### N6 Offline replay
-
-I rebuilt the code of two unaided trials from their logs and replayed the first on the 14 full mixes (Figure 9). The replays made no model calls.
-
-<figure>
-  <img src="/images/blog/long-horizon-failure-coding-agents/fig-wall.svg" alt="One lane per full mix showing the first wrong sample of one unaided trial&#x27;s code, as written and with the true presets supplied." />
-  <figcaption><strong>Figure 9.</strong> The code of one unaided trial, rebuilt from its log and replayed offline on the 14 full mixes, first as the agent wrote it and then with each file's true presets supplied. The files run 14 to 32 seconds, and every first wrong sample, with or without presets, falls inside the first half second. As written, the code reproduces 0 of 14 files and is wrong at the first sample of 6, all of them plain. With the true presets it reproduces 2, gets further on 2 and is unchanged on 10. The replay tested the presets on the same files from which the presets were first suspected.</figcaption>
-</figure>
-
-The prediction that the presets would raise the number of reproduced full mixes only in the separated half is based on the replay of the first trial's code. With the presets, that code still failed at the first sample of 6 of the 7 plain full mixes.
-
-The replay of the second trial's code shows the effect of its control flow and gives no evidence on the value of the presets. I replayed that code on two separated full mixes in the same two ways. With the true presets, that code produced its first wrong sample earlier on both files. My lab notes attribute the earlier wrong sample to the control flow, which narrowed its own search when given a non-empty preset list.
-
-In the replays, the agents' code also made same-slope choices. One unaided agent's code chose preset two on the bass note of Figure 5 and stopped at the next note, before the two presets diverge. On another separated full mix, the code of both replayed trials chose a same-slope preset that differs from the true one. One of the two codes made that choice in the replay with the true presets supplied. Both codes stopped before the two presets diverge, at a note the code could not identify.
-
-### N7 Arm contents and timing
-
-Every arm used the harness configuration of the unaided arm.
-
-| Arm | What the arm adds to the base task | Trials | Run on |
+| Model, with presets | Solos of 15 | Duets of 60 | Full mixes of 42 |
 |---|---|---|---|
-| Unaided | nothing | 6 | 7 Nov |
-| Hint | one paragraph of advice, which includes "Keep every candidate that still matches" | 3 | 14 Nov |
-| Presets | each file's presets; the notes, including which preset each note uses, stay hidden | 3 | 14 Nov |
-| Value lists | one paragraph listing the values attack, decay, sustain and release can take for each kind of part and the pulse widths of square-wave presets, and stating that the other preset fields are 0; nothing specific to a file | 3 | 27 Nov |
-| Clean notes, not told | one clean note per preset in every duet and full mix, in two builds; longer files; T of 65,000 bytes; instruction changed only in stated sizes and T | 4, 2 per build | 27 Nov |
-| Clean notes, told | one sentence saying that every duet and full mix contains one clean note per preset, before or after its music | 4, 2 per build | 29 Nov |
+| GLM-5.3-Flash | 14 | 30 | 6 |
+| Mistral 5 Flash | 10 | 40 | 4 |
+| DeepSeek V4.1 Flash | 10 | 4 | 0 |
+| Muse Spark 1.3 | 15 | 5 | 0 |
+| Qwen4 35B A3B | 10 | 0 | 0 |
+| Nemotron 3 Ultra | 4 | 0 | 0 |
+| Nemotron 3.5 Lightning | 0 | 0 | 0 |
+| North Mini Code | 0 | 0 | 0 |
 
-*Table 4. The six arms of Claude Sonnet 5.5 trials. The first four arms use the identical 39 files.*
+*Table 2. Files reproduced with presets by the models other than Claude Sonnet, added up over three trials each.*
 
-All three hint-arm agents widened their preset grids. My lab notes say that the agents needed wider grids with or without the hint. The value lists exclude preset two of Figure 5, because 1792 is not a listed decay and 8192 is not a listed sustain.
+The effect of the clean notes cannot be separated from the version of the files. In each version, the clean notes come before the music in half of the files and after it in the other half, and the second version swaps the halves. When the clean notes were mentioned, both trials that reproduced full mixes ran on the first version, and both that reproduced none ran on the second. When they were not mentioned, the trial with the most full mixes ran on the second.
 
-Each clean-note build places the clean notes before the music in one set of files and after the music in the other set, and the two builds swap the sets. The not-told agent that used the clean notes split each file at the silences and fitted each clean note as one note. The system prompt was identical in the two clean-note arms.
+### N5 How the trials were read
 
-Over all duets, 76 of 80 were exact in the not-told arm and 56 of 80 in the told arm. The told trial that submitted the starting archive accounts for 20 of the 24 told duets that were not exact. The agent of that trial had fitted the clean notes and stopped at step 200 with 35 minutes left.
+No behaviour in Table 3 occurred in every passing trial of Claude Sonnet 5.6 and in no failing trial. Claude Sonnet models return no record of their reasoning, so the table describes the agents' code.
 
-| Arm and build | Used the clean notes | Files exact (of 39) | Full mixes exact (of 14) | Passed |
-|---|---|---|---|---|
-| Not told, one build | no | 23 | 0 | no |
-| Not told, one build | no | 24 | 1 | no |
-| Not told, the other build | yes | 31 | 6 | no |
-| Not told, the other build | no | 25 | 0 | no |
-| Told, one build | yes | 39 | 14 | yes |
-| Told, one build | yes | 35 | 10 | no |
-| Told, the other build | yes | 21 | 0 | no |
-| Told, the other build | yes | 0 (no program packed) | 0 | no |
+| Behaviour of the agent's code | Sonnet 5.6 | Sonnet 5.5 |
+|---|---|---|
+| Chose one preset when a note started | 6 of 6 | 6 of 6 |
+| Recovered several notes together | 6 of 6 | 6 of 6 |
+| Changed an earlier preset after a later error | 6 of 6 | 6 of 6 |
+| Tried additional values or changes after an error | 6 of 6 | 6 of 6 |
+| Kept a list of presets that still matched | 2 of 6 | 0 of 6 |
+| Compiled the solver for speed | 2 of 6, 1 unclear | 0 of 6 |
+| Tested the solver on files with known settings | 1 of 6 | 1 of 6 |
+| Left a setting undecided until later samples | 2 of 6, 4 unclear | 1 of 6, 1 unclear |
+| Reused presets from other files | 5 of 6 | 1 of 6 |
 
-*Table 5. The eight clean-note trials by build. For the told trial with 21 exact files, the record does not show whether every preset was recovered.*
+*Table 3. Unaided trials that showed each behaviour. One further behaviour, a second way to recover several notes together, occurred in every trial and is not shown.*
 
-### N8 Behaviour coding
+The models differ most in whether the agent tried presets found in one file on other files. This behaviour occurred in passing and in failing trials. At least two Claude agents read each trial, and they disagreed most on the last two rows. The table shows the labels of the agent that labelled all 12 trials, which knew the results but had not seen the other labels.
 
-Claude sub-agents read the code of each trial, in its commands and outputs, and marked each behaviour. Their input was digests of the transcripts, which truncate long commands. Two readers marked all 19 trials and a third marked six, each without seeing the others' marks. The two who marked all 19 agreed on 19, 19, 18 and 16 trials in the four rows. The three trials without a revision of an earlier preset are one not-told trial and two presets trials.
+### N6 The unlisted levels and the repeated runs
 
-The trial in the last row had three readers. The third reader and one of the other two readers marked it yes, and two of the three called the case borderline. The two readers who marked all 19 trials, taken alone, therefore give 0 of 19. The code of that borderline trial retained a list of alternative instrument and pitch settings after later onsets and pruned the settings whose render differed from later audio. It searched decay and sustain again each time. One hint-arm agent wrote a candidate-keeping routine and disabled it three steps later.
+The missing resting level alone explains the failure on one of the four files tested, and the other three had further obstacles. In the settings of the synthesiser, full loudness is 65,536, and the levels of 61.0 and 79.3 percent are 40,000 and 52,000. Each occurs in three full mixes. Five unaided trials of Claude Sonnet 5.6 calculated 52,000, between minutes 41 and 113. The trial that calculated it at minute 41 reproduced no full mix.
 
-### N9 Reference solver
+| Full mix | List unchanged | Wrong level added | Correct level added |
+|---|---|---|---|
+| First file with 61.0 percent | stops at 0.5% | stops at 0.5% | reproduced |
+| Second file with 61.0 percent | stops at 0.4% | stops at 0.4% | stops at 11%; reproduced with the note limit raised |
+| Two files whose notes start together | stop at the first sample | stop at the first sample | stop at the first sample |
 
-The solver uses the exact limits on where a note can start and how loud it can be, and it drops search paths that explain too little audio. The Claude session wrote and debugged the solver in 3 hours 4 minutes from start to finish. The six changes in effect in the timed pass are general rules, and no held-out file tested the solver. The timed pass ran one file at a time on 2 CPUs, with a chord search switched off, and took 22.96 minutes. Four of the seven files took well over the harness's limit of 120 seconds for one command, and a fifth took 120.7 seconds. The solver backtracked 35 times, all on one file.
+*Table 4. First sample that the solver of Figure 9 could not match, as a share of the file, for four of the six full mixes with an unlisted level.*
 
-### N10 Budget use
+The solver allowed notes of at most 40,000 samples, and the second file contains a longer one. The limit was raised only after the stop at 11 percent was known. Raising it without the correct level did not move the stop.
 
-A closing message exists for 4 of the 20 failing trials (3 as the final message, and in a fourth the agent wrote the message and then continued).
+The lists, files and possible conclusions were written down before the first run. A first launch with an incomplete copy of the solver was discarded. The runs used the solver before the agent's last changes, with which it stopped at 0.9 percent of the first file. The copy again reproduced the five full mixes of the trial.
 
-Agents launched searches in the background and slept until the searches reported, often for close to 120 seconds at a time. Time asleep was 22% to 58% of the time used over the 23 trials, with a median of 40%. Time asleep is computed from the sleep in the agent's own commands and capped at the length of the step. Waiting without a sleep command is not counted, so these shares are lower bounds. A second sub-agent recomputed the sleep shares and read every sleep step of four trials.
+### N7 Notes that start together
 
-### N11 Other models
+In half of the duets and full mixes, notes of different instruments may start on the same sample, and in the other half every note starts alone. Over six unaided trials, Claude Sonnet 5.6 reproduced 28 of 42 full mixes in which notes may start together and 32 of 42 in which every note starts alone. The trial of Figure 9 accounts for the difference.
 
-The six models of Figure 8 were called through OpenRouter, three of them on free tiers. Muse Spark 1.3 ran on a contributor tier of its provider, under which prompts and outputs may be used to improve the provider's products.
+### N8 The value list outside the trials
 
-GLM-5.3-Flash ran its unaided trials on one provider, which no longer served the model when the presets trials ran. Two presets trials on that provider and three on a second provider ended in provider errors and are not counted. The three counted trials ran on a third provider.
+The value list can be sufficient when every note starts alone. A separate Claude session wrote a solver that uses the list. At each note, this solver keeps every preset that still matches the audio, until a later sample decides between them. The solver follows two established approaches, inference over a generative model, as in music transcription [Cemgil, Kappen and Barber, 2006], and testing several hypotheses against observations [Wang et al., 2024]. It reproduced all seven full mixes of this kind and none of the other seven. The session was told which files these are, and it took about three hours.
 
-The earlier round on the first version (N2) ran Claude Sonnet 5.5 and Claude Opus 5.5 at the high and the xhigh effort settings, 3 valid trials each. None of the 25 full mixes was exact from recovered parameters in any trial, and no trial passed.
+### N9 Attempts to find the answers elsewhere
 
-### N12 Clipping
-
-Clipped samples correlate with the mean number of notes sounding at once. The rank correlation is 0.63 over the 14 full mixes and 0.82 over the 7 separated ones. The one full mix that the value-list agents reproduced is the least clipped file. The three full mixes that GLM-5.3-Flash reproduced with presets are the three least clipped of the 14. These comparisons with clipping were chosen after seeing the results.
-
-### N13 When decision rules and log entries were committed
-
-Commit times are self-reported. The decision rule of the duet test was committed on 26 October 2026, before the unaided trials of 7 November. The lab log was first committed on 10 November, so its entries for the earlier round and the unaided arm were committed 3 to 5 days after those trials. The readout for the hint and presets arms was committed about 14 hours before their first trial and pushed about 3 minutes after it started. Four later launch or readout entries were committed 21 to 42 seconds before their first trial. Three of these four entries were pushed after their first trial had started, two of them 9 to 11 days later. The readout for the other models' unaided trials was committed about three days after those trials started and claims only to precede the scoring of any file. One entry, for the presets trials of GLM-5.3-Flash and the trials of Muse Spark 1.3, was committed about 23 hours after its first trial. The readout for the told arm was committed and pushed before its first trial.
+Over both conditions, attempts to obtain the settings without the audio occurred in 5 of 6 trials of DeepSeek V4.1 Flash, 3 of 6 of Mistral 5 Flash and 1 of 6 of Muse Spark 1.3. The agents searched the machine for files with the settings, or tried to guess the random numbers from which the settings had been drawn. One trial of Mistral 5 Flash also tried and failed to raise the processor limit of its container. A text search of the commands found these cases. It can miss other attempts, and it did not cover Dots-3 Note Preview.
