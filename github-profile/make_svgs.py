@@ -151,22 +151,20 @@ def g_dataset(c):
 
 
 def g_kolmo(c):
+    # Share of the files reproduced without help, as in Figure 4 of the post.
     out = []
-    lanes = lambda k: 26 + k * 14
-    panels = [(0, 'solo'), (152, 'full mix'), (304, 'full mix, presets given')]
-    rand = mulberry32(9)
-    mix = [(rand() * 100, 22 + rand() * 30, int(rand() * 4)) for _ in range(12)]
-    for x0, lab in panels:
-        out.append(f'<text class="m" x="{x0}" y="12" font-size="13">{lab}</text>')
-        for k in range(4):
-            out.append(f'<path d="M{x0} {lanes(k) + 3} H{x0 + 136}" stroke="{c["rule"]}" stroke-width="1"/>')
-    for i, k in enumerate([1, 3, 0, 2]):  # solo: one note at a time
-        out.append(f'<rect x="{6 + i * 33}" y="{lanes(k)}" width="22" height="6" rx="2" fill="{c["teal"]}"/>')
-    for x0, give in [(152, False), (304, True)]:
-        for i, (st, ln, k) in enumerate(mix):
-            ok = give and i not in (3, 8)
-            col, op = (c['teal'], 1) if ok else (c['muted'], 0.5)
-            out.append(f'<rect x="{x0 + st:.1f}" y="{lanes(k)}" width="{min(ln, 136 - st):.1f}" height="6" rx="2" fill="{col}" fill-opacity="{op}"/>')
+    cols = [(106, '1 instrument'), (223, '2 instruments'), (340, '5 or 6')]
+    rows = [('Sonnet 5.6', (1, 1, 60 / 84)), ('Mistral 5 Flash', (1, 52 / 60, 0)), ('Sonnet 5.5', (29 / 30, 71 / 120, 0))]
+    w = 102
+    for x, lab in cols:
+        out.append(f'<text class="m" x="{x}" y="12" font-size="13">{lab}</text>')
+    for r, (name, shares) in enumerate(rows):
+        y = 24 + r * 20
+        out.append(f'<text class="m" x="0" y="{y + 9.5}" font-size="13">{name}</text>')
+        for (x, _), v in zip(cols, shares):
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="10" rx="2" fill="{c["rule"]}" fill-opacity=".6"/>')
+            if v:
+                out.append(f'<rect x="{x}" y="{y}" width="{w * v:.1f}" height="10" rx="2" fill="{c["teal"]}"/>')
     return '\n'.join(out)
 
 
@@ -209,9 +207,9 @@ CARDS = {
     'worldmodel': ('World models under distribution shift', 'PhD thesis · blog post with results',
                    'When the dynamics or the task change, no single image may show it. '
                    'TrajD infers a context from recent images, actions and rewards, and acts zero-shot at out-of-distribution (OOD) values.', g_worldmodel),
-    'kolmo': ('A coding-agent failure made small enough to study', 'Blog post with code and data · December 2026',
-              'I rebuilt one failure of a 20-hour coding-agent task as a task of under three hours. The agent failed where '
-              'many parameters overlap in the output. Given the few parameters that many notes share, it reproduced most of those files.', g_kolmo),
+    'kolmo': ('Reverse engineering with coding agents', 'Blog post with code and data · updated December 2026',
+              'Eleven models had to recover the exact settings behind 39 audio files. Without help, only Claude Sonnet 5.6 '
+              'reproduced files with five or six instruments, and half of its trials reproduced all 39.', g_kolmo),
     'dataset': ('Reasoning-Failures dataset and pipeline', 'Hugging Face and GitHub',
                 '288k reasoning traces from Qwen3-4B and Qwen3-8B, with hidden-state features. A subset has step-level '
                 'labels from rollouts. The vLLM pipeline that produced the traces is on GitHub.', g_dataset),
