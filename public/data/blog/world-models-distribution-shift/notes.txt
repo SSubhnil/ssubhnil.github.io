@@ -12,6 +12,7 @@ Files
 
 Names
 - Motor strength is the name used in the post for the actuator strength of the simulator.
+- Weight is the name used in the post for the factor that multiplies the gravity of the simulator. This factor multiplies the weight of the robot and leaves its mass unchanged.
 - The oracle is cRSSM-D, which is given the context.
 - A step in the post and in the figures is one decision of the agent.
 - A Walker that stands upright and does not move has a return of about 167 on WMix. A Quadruped that stands upright and does not move has a return of about 500 on QMix. Both values are derived from the reward functions of the tasks.
@@ -31,11 +32,11 @@ Figure 4: overall return
 
 Figure 5: return on WMix in each seed
 - The two training tasks are walking forward and walking backward.
-- Left panel: the evaluation settings are the two schedules inside the training range, smooth and in steps, described under Figures 7 and 8. Gravity follows the schedule, and each episode keeps one training task.
+- Left panel: the evaluation settings are the two schedules inside the training range, smooth and in steps, described under Figures 7 and 8. The weight follows the schedule, and each episode keeps one training task.
 - Each schedule has 100 episodes per seed, and the two tasks are used in equal numbers of episodes. The number of episodes in the file, 200, counts both schedules.
 - The return of a seed in a task is the mean over the two schedules.
 - "Lower" and "higher" are defined for each seed: the task with the lower return can be walking forward for one seed and walking backward for another.
-- Right panel: the values are those of per_seed_severity.csv for WMix at the grade "training values". The rewarded direction and gravity switch at random steps while the agent acts, and gravity takes its training values.
+- Right panel: the values are those of per_seed_severity.csv for WMix at the grade "training values". The rewarded direction and the weight switch at random steps while the agent acts, and the weight takes its training values.
 - The line at 583 is the highest expected return of a policy whose actions do not depend on the rewarded direction. At each step the rewards of the two directions sum to at most 7/6, and each direction is rewarded half of the time on average, so the expected return is at most 1000 x 1/2 x 7/6 = 583.
 
 Figure 6: distance from the training range
@@ -46,11 +47,11 @@ Figure 6: distance from the training range
 Figures 7 and 8: evaluation settings
 - The average gap between two draws of a factor is 1 divided by the redraw probability (1000 steps at 0.001, 10 steps at 0.1). A draw can return the value that the factor already has.
 - In the schedules and the ramps, every episode follows the same course.
-- Schedule out to hard values and back (Figure 7): each dynamics factor starts inside the training range, at or near its normal value, leaves the training range and comes back to its start. The smooth version reaches its largest value at decision 250 and is back at its starting value at decision 500. At its largest value, gravity is about 5 times its normal value, the motor strength and the joint damping are 10 times their normal values, and the wind is 95 N. The version in steps moves out in three steps (at decisions 41, 84 and 135), stays at its largest level, and moves back in three steps (at decisions 366, 417 and 460). It starts and ends close to the normal value.
+- Schedule out to hard values and back (Figure 7): each dynamics factor starts inside the training range, at or near its normal value, leaves the training range and comes back to its start. The smooth version reaches its largest value at decision 250 and is back at its starting value at decision 500. At its largest value, the weight is about 5 times its normal value, the motor strength and the joint damping are 10 times their normal values, and the wind is 95 N. The version in steps moves out in three steps (at decisions 41, 84 and 135), stays at its largest level, and moves back in three steps (at decisions 366, 417 and 460). It starts and ends close to the normal value.
 - Schedules inside the training range (Figure 8): each factor follows a course that stays inside the training range, smoothly (one wave) or in steps (four levels). Over an episode, the factor changes as much in total as it does on average in training.
-- Ramps (Figure 8): every factor moves once, from its normal value to its largest training value (gravity 2 times, motor strength and joint damping 3 times, wind 50 N). The move starts at decision 101 and takes 1, 8, 16, 64 or 256 decisions.
+- Ramps (Figure 8): every factor moves once, from its normal value to its largest training value (weight 2 times, motor strength and joint damping 3 times, wind 50 N). The move starts at decision 101 and takes 1, 8, 16, 64 or 256 decisions.
 - Redraw probability (Figure 8): the redraw probability is fixed for the whole episode, and each factor is redrawn at each step with this probability. In training, the redraw probability is drawn from 0.003 to 0.008. The redraw probability 0.03 is not evaluated on W3F, so W2F, W3F and Q2F together have no point at 0.03.
-- On WMix and QMix, gravity follows the schedules and the ramps, and each episode keeps one training task. The training tasks are used in equal numbers of episodes.
+- On WMix and QMix, the weight follows the schedules and the ramps, and each episode keeps one training task. The training tasks are used in equal numbers of episodes.
 
 Figures 7 and 8: how the numbers were computed
 - In Figure 7, the value of a seed is the mean over the smooth version and the version in steps. In Figure 8, each point is one setting.
