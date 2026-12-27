@@ -1,0 +1,31 @@
+bench,method,seed,setting,n_episodes,return_in_task_with_lower_return,return_in_task_with_higher_return
+WMix,TrajD,1,"schedules inside the training range, one training task per episode",200,727.2,763.3
+WMix,TrajD,2,"schedules inside the training range, one training task per episode",200,832.3,871.3
+WMix,TrajD,3,"schedules inside the training range, one training task per episode",200,779.4,870.8
+WMix,TrajD,4,"schedules inside the training range, one training task per episode",200,711.5,838.6
+WMix,TrajD,5,"schedules inside the training range, one training task per episode",200,768.5,789.3
+WMix,DALI-D-χ,1,"schedules inside the training range, one training task per episode",200,133.5,743.1
+WMix,DALI-D-χ,2,"schedules inside the training range, one training task per episode",200,147.0,803.0
+WMix,DALI-D-χ,3,"schedules inside the training range, one training task per episode",200,138.2,659.1
+WMix,DALI-D-χ,4,"schedules inside the training range, one training task per episode",200,133.6,723.3
+WMix,DALI-D-χ,5,"schedules inside the training range, one training task per episode",200,135.4,709.7
+WMix,DALI-S,1,"schedules inside the training range, one training task per episode",200,145.4,812.7
+WMix,DALI-S,2,"schedules inside the training range, one training task per episode",200,126.1,684.3
+WMix,DALI-S,3,"schedules inside the training range, one training task per episode",200,144.7,750.4
+WMix,DALI-S,4,"schedules inside the training range, one training task per episode",200,146.1,720.3
+WMix,DALI-S,5,"schedules inside the training range, one training task per episode",200,386.7,432.7
+WMix,DRAMA-HC,1,"schedules inside the training range, one training task per episode",200,130.8,499.7
+WMix,DRAMA-HC,2,"schedules inside the training range, one training task per episode",200,120.2,586.1
+WMix,DRAMA-HC,3,"schedules inside the training range, one training task per episode",200,115.6,499.7
+WMix,DRAMA-HC,4,"schedules inside the training range, one training task per episode",200,155.6,695.3
+WMix,DRAMA-HC,5,"schedules inside the training range, one training task per episode",200,134.9,439.8
+WMix,DRAMA,1,"schedules inside the training range, one training task per episode",200,180.7,450.0
+WMix,DRAMA,2,"schedules inside the training range, one training task per episode",200,148.7,619.1
+WMix,DRAMA,3,"schedules inside the training range, one training task per episode",200,160.9,476.8
+WMix,DRAMA,4,"schedules inside the training range, one training task per episode",200,153.4,662.8
+WMix,DRAMA,5,"schedules inside the training range, one training task per episode",200,191.7,576.3
+WMix,"cRSSM-D (oracle, given the context)",1,"schedules inside the training range, one training task per episode",200,892.4,931.3
+WMix,"cRSSM-D (oracle, given the context)",2,"schedules inside the training range, one training task per episode",200,876.7,927.5
+WMix,"cRSSM-D (oracle, given the context)",3,"schedules inside the training range, one training task per episode",200,823.7,930.6
+WMix,"cRSSM-D (oracle, given the context)",4,"schedules inside the training range, one training task per episode",200,857.5,913.8
+WMix,"cRSSM-D (oracle, given the context)",5,"schedules inside the training range, one training task per episode",200,818.9,858.4

@@ -1,38 +1,59 @@
-Returns behind Figures 3 and 4
+Data notes: the returns behind Figures 4 to 8
 
 Files
-- figure3_values.csv: the points and 95% intervals of Figure 3.
-- per_seed_figure3.csv: the per-seed values behind Figure 3 (benchmark, agent, seed, group of evaluation settings, mean return).
-- figure4_values.csv: the points and 95% intervals of Figure 4.
-- per_seed_severity.csv: the per-seed values behind Figure 4 (benchmark, agent, seed, grade, mean return).
+- values_overall.csv: the points and 95% intervals of Figure 4.
+- per_seed_overall.csv: the per-seed values behind Figure 4 (benchmark, agent, seed, group of evaluation settings, mean return).
+- per_seed_tasks.csv: the per-seed values of Figure 5, left (benchmark, agent, seed, evaluation setting, number of episodes, return in the task with the lower return, return in the task with the higher return).
+- values_severity.csv: the points and 95% intervals of Figure 6.
+- per_seed_severity.csv: the per-seed values behind Figure 6 and Figure 5, right (benchmark, agent, seed, grade, episodes per setting, mean return).
+- values_out_and_back.csv: the points and 95% intervals of Figure 7 (return on the schedule out to hard values and back, and the return of the oracle at the training values).
+- values_switching.csv: the points and 95% intervals of Figure 8, for each benchmark and for W2F, W3F and Q2F together.
+- per_seed_switching.csv: the per-seed values behind Figures 7 and 8 (benchmark, agent, seed, evaluation setting, episodes per setting, mean return).
 
-How the numbers were computed
-- A run is one seed of an agent on one benchmark. Its return in one evaluation setting is the mean over 100 episodes, in return points per episode (0 to 1000). The value of a seed in a group is the mean over the settings of the group.
-- Figure 3: the IQM is the mean of the values that remain after the lowest quarter and the highest quarter are removed (each quarter rounded down to whole values). The values are those of every seed in every group of per_seed_figure3.csv, for one benchmark or for all five together.
-- The nine groups of Figure 3 on each benchmark are: one factor mild; one factor hard; every factor hard (W2F, W3F, Q2F) or tasks outside the training set (WMix, QMix); redraw probability 0.001; redraw probability 0.005; redraw probability 0.012 to 0.1; schedules inside the training range; schedules out to hard values and back; ramps between two training values. In a schedule, each factor follows a course fixed in advance for the episode. In a ramp, every factor moves once between two training values.
-- Three of the nine groups lie inside the training range: the redraw probability 0.005, the schedules inside the training range and the ramps. The settings at the training values and at the in-range values are left out.
-- Figure 4: the IQM is the mean of the middle 3 of the 5 seeds.
-- 95% interval of Figure 4: percentile interval of a bootstrap over seeds, 20,000 resamples. Each benchmark's seed values are spread about their mean by sqrt(5/4) before resampling, which corrects the bootstrap for five seeds. The intervals of Figure 3 are 95% bootstrap intervals over seeds, without this spread.
-- Every agent: 5 seeds per benchmark, 10^6 decisions of training, evaluated zero-shot.
+Names
+- Motor strength is the name used in the post for the actuator strength of the simulator.
+- The oracle is cRSSM-D, which is given the context.
+- A step in the post and in the figures is one decision of the agent.
+- A Walker that stands upright and does not move has a return of about 167 on WMix. A Quadruped that stands upright and does not move has a return of about 500 on QMix. Both values are derived from the reward functions of the tasks.
+- The group "tasks outside the training set" in per_seed_overall.csv is called "tasks outside training" in the post.
+
+All figures
+- Every agent has 5 seeds per benchmark, is trained for 10^6 decisions and is evaluated zero-shot. An episode lasts 500 decisions.
+- A run is one seed of an agent on one benchmark. Its return in one evaluation setting is the mean over 100 episodes, in return points per episode (0 to 1000).
 - TrajD and the two DRAMA agents act by their most probable action. The two DALI agents and the oracle sample their action.
 
-Returns behind Figures 5 and 6
+Figure 4: overall return
+- The value of a seed in a group is the mean over the settings of the group.
+- The IQM is the mean of the values that remain after the lowest quarter and the highest quarter are removed (each quarter rounded down to whole values). The values are those of every seed in every group of per_seed_overall.csv, for one benchmark or for all five together.
+- The nine groups on each benchmark are: one factor mild; one factor hard; every factor hard (W2F, W3F, Q2F) or tasks outside training (WMix, QMix); redraw probability 0.001; redraw probability 0.005; redraw probability 0.012 to 0.1; schedules inside the training range; schedules out to hard values and back; ramps between two training values. In a schedule, each factor follows a course fixed in advance for the episode. In a ramp, every factor moves once between two training values.
+- Three of the nine groups lie inside the training range: the redraw probability 0.005, the schedules inside the training range and the ramps. The settings at the training values and at the in-range values are left out.
+- The intervals are 95% bootstrap intervals over seeds, without the spread described under Figure 6.
 
-Files
-- figure5_values.csv: the points and 95% intervals of Figure 5 (return on the schedule out to hard values and back, and the return of the oracle at the training values).
-- figure6_values.csv: the points and 95% intervals of Figure 6, for each benchmark and for W2F, W3F and Q2F together.
-- per_seed_switching.csv: the per-seed values behind Figures 5 and 6 (benchmark, agent, seed, evaluation setting, episodes per setting, mean return).
+Figure 5: return on WMix in each seed
+- The two training tasks are walking forward and walking backward.
+- Left panel: the evaluation settings are the two schedules inside the training range, smooth and in steps, described under Figures 7 and 8. Gravity follows the schedule, and each episode keeps one training task.
+- Each schedule has 100 episodes per seed, and the two tasks are used in equal numbers of episodes. The number of episodes in the file, 200, counts both schedules.
+- The return of a seed in a task is the mean over the two schedules.
+- "Lower" and "higher" are defined for each seed: the task with the lower return can be walking forward for one seed and walking backward for another.
+- Right panel: the values are those of per_seed_severity.csv for WMix at the grade "training values". The rewarded direction and gravity switch at random steps while the agent acts, and gravity takes its training values.
+- The line at 583 is the highest expected return of a policy whose actions do not depend on the rewarded direction. At each step the rewards of the two directions sum to at most 7/6, and each direction is rewarded half of the time on average, so the expected return is at most 1000 x 1/2 x 7/6 = 583.
 
-The evaluation settings of Figures 5 and 6
-- Every episode lasts 500 decisions. In the schedules and the ramps, every episode follows the same course.
-- Schedule out to hard values and back: each dynamics factor starts inside the training range, at or near its normal value, leaves the training range and comes back to its start. The smooth version reaches its largest value at decision 250 and is back at its starting value at decision 500. At its largest value, gravity is about 5 times its normal value, the actuator strength and the joint damping are 10 times their normal values, and the wind is 95 N. The version in steps moves out in three steps (at decisions 41, 84 and 135), stays at its largest level, and moves back in three steps (at decisions 366, 417 and 460). It starts and ends close to the normal value.
-- Schedules inside the training range: each factor follows a course that stays inside the training range, smoothly (one wave) or in steps (four levels). Over an episode, the factor changes as much in total as it does on average in training.
-- Ramps: every factor moves once, from its normal value to its largest training value (gravity 2 times, actuator strength and joint damping 3 times, wind 50 N). The move starts at decision 101 and takes 1, 8, 16, 64 or 256 decisions.
-- Redraw probability: the redraw probability is fixed for the whole episode, and each factor is redrawn at each step with this probability. In training, the redraw probability is drawn from 0.003 to 0.008. The redraw probability 0.03 is not evaluated on W3F, so W2F, W3F and Q2F together have no point at 0.03.
+Figure 6: distance from the training range
+- In the groups "mild" and "hard", one dynamics factor takes a mild or a hard value, and the other dynamics factors take their in-range values.
+- The IQM is the mean of the middle 3 of the 5 seeds.
+- The 95% interval is the percentile interval of a bootstrap over seeds, 20,000 resamples. Each benchmark's seed values are spread about their mean by sqrt(5/4) before resampling, which corrects the bootstrap for five seeds.
+
+Figures 7 and 8: evaluation settings
+- The average gap between two draws of a factor is 1 divided by the redraw probability (1000 steps at 0.001, 10 steps at 0.1). A draw can return the value that the factor already has.
+- In the schedules and the ramps, every episode follows the same course.
+- Schedule out to hard values and back (Figure 7): each dynamics factor starts inside the training range, at or near its normal value, leaves the training range and comes back to its start. The smooth version reaches its largest value at decision 250 and is back at its starting value at decision 500. At its largest value, gravity is about 5 times its normal value, the motor strength and the joint damping are 10 times their normal values, and the wind is 95 N. The version in steps moves out in three steps (at decisions 41, 84 and 135), stays at its largest level, and moves back in three steps (at decisions 366, 417 and 460). It starts and ends close to the normal value.
+- Schedules inside the training range (Figure 8): each factor follows a course that stays inside the training range, smoothly (one wave) or in steps (four levels). Over an episode, the factor changes as much in total as it does on average in training.
+- Ramps (Figure 8): every factor moves once, from its normal value to its largest training value (gravity 2 times, motor strength and joint damping 3 times, wind 50 N). The move starts at decision 101 and takes 1, 8, 16, 64 or 256 decisions.
+- Redraw probability (Figure 8): the redraw probability is fixed for the whole episode, and each factor is redrawn at each step with this probability. In training, the redraw probability is drawn from 0.003 to 0.008. The redraw probability 0.03 is not evaluated on W3F, so W2F, W3F and Q2F together have no point at 0.03.
 - On WMix and QMix, gravity follows the schedules and the ramps, and each episode keeps one training task. The training tasks are used in equal numbers of episodes.
 
-How the numbers of Figures 5 and 6 were computed
-- The value of a seed in a setting is the mean return over 100 episodes. In Figure 5, the value of a seed is the mean over the smooth version and the version in steps. In Figure 6, each point is one setting.
+Figures 7 and 8: how the numbers were computed
+- In Figure 7, the value of a seed is the mean over the smooth version and the version in steps. In Figure 8, each point is one setting.
 - The IQM is the mean of the middle 3 of the 5 seeds. For W2F, W3F and Q2F together, it is the mean of the middle 9 of the 15 seed values (5 seeds on each of the three benchmarks).
-- 95% intervals: as in Figure 4, a percentile interval of a bootstrap over seeds, 20,000 resamples, with each benchmark's seed values spread about their mean by sqrt(5/4) before resampling. For W2F, W3F and Q2F together, the five seeds of each benchmark are resampled separately.
-- In Figure 5, the small hollow circle on the row of the oracle is its return at the training values, as in Figure 4.
+- The 95% intervals are computed as in Figure 6. For W2F, W3F and Q2F together, the five seeds of each benchmark are resampled separately.
+- In Figure 7, the small hollow circle on the row of the oracle is its return at the training values, as in Figure 6.
