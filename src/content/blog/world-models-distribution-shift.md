@@ -2,7 +2,7 @@
 title: "World models for acting from video under distribution shift"
 description: "TrajD is a world-model agent that learns from images and rewards. It acts without further training while several hidden factors of its environment switch at different times and change the dynamics or the task."
 date: 2026-12-16
-updated: 2026-12-27
+updated: 2026-12-31
 tags: [world models, reinforcement learning, distribution shift, zero-shot generalization]
 image: /images/blog/world-models-distribution-shift/card.png
 links:
@@ -31,14 +31,64 @@ Dynamics factors, such as the grip of a vehicle's tyres, change the **dynamics**
 
 <p class="takeaway">TrajD chooses its actions with a context inferred from recent images, actions and rewards.</p>
 
-TrajD learns a **world model** [Ha and Schmidhuber, 2018], a neural network that predicts the reward and a representation of the next image. We add a **context model** (Figure 2), which at every step computes an **inferred context** from the recent images, actions and rewards. After one factor has switched, the recent steps are outdated for this factor and can still be evidence about the other factors. For this reason, the inferred context consists of several vectors, each computed over its own span of the recent steps. These vectors are inputs of the world model and of the **policy**, which chooses the action, and they are not estimates of the factor values. The predictions and the actions can therefore change after the recent images or rewards show the effect of a switch.
+TrajD learns a **world model** [Ha and Schmidhuber, 2018], a neural network that predicts the reward and a representation of the next image. We add a **context model** (Figure 2), which at every step computes an **inferred context** from the recent images, actions and rewards. After one factor has switched, the recent steps are outdated for this factor and can still be evidence about the other factors. For this reason, the inferred context consists of several vectors, each computed over its own span of the recent steps. The world model and the **policy**, which chooses the action, are conditioned on these vectors. The vectors are not estimates of the factor values. The predictions and the actions can therefore change after the recent images or rewards show the effect of a switch.
 
 <figure>
-  <img src="/images/blog/world-models-distribution-shift/fig-trajd.svg" data-live="/images/blog/world-models-distribution-shift/fig-trajd-live.svg" alt="Diagram of TrajD in two parts. Acting: two hidden factors of the environment switch at different times. The environment returns images and rewards. The context model computes the inferred context, drawn as several vectors, from the recent images, actions and rewards. The world model and the policy take the inferred context as an input, and the policy chooses the action, which goes to the environment. In the example, two rewards are low after each switch, and the rewards are high again after the action has changed. Training: the context model and the world model are trained together, and the policy is learnt from imagined rollouts." />
-  <figcaption><strong>Figure 2.</strong> TrajD while it acts (top) and while it is trained (bottom). The rows of recent images, actions and rewards are a schematic example, in which a green tick is a high reward and a red cross is a low reward. The two coloured lines are hidden factors that switch at different times. After each switch, two rewards are low, and the rewards are high again once the policy chooses another action. In the animated version, the arrows show the order in which the data move in each step. The world model takes the images and the actions, and the context model takes the rewards as well. No training takes place while the agent acts.</figcaption>
+  <img src="/images/blog/world-models-distribution-shift/fig-trajd.svg" data-live="/images/blog/world-models-distribution-shift/fig-trajd-live.svg" alt="Diagram of TrajD in two parts. Acting: two hidden factors of the environment switch at different times. The environment returns images and rewards. The context model, labelled cross-attention, computes the inferred context, drawn as several vectors, from the recent images, actions and rewards. The world model, labelled Mamba-2, and the policy are conditioned on the inferred context, and the policy chooses the action, which goes to the environment. In the example, two rewards are low after each switch, and the rewards are high again after the action has changed. Training: the context model and the world model are trained together, and the policy is learnt from imagined rollouts." />
+  <figcaption><strong>Figure 2.</strong> TrajD while it acts (top) and while it is trained (bottom). The rows of recent images, actions and rewards are a schematic example, in which a green tick is a high reward and a red cross is a low reward. The two coloured lines are hidden factors that switch at different times. After each switch, two rewards are low, and the rewards are high again once the policy chooses another action. In the animated version, the arrows show the order in which the data move in each step. The context model uses cross-attention with several slots, and the sequence model of the world model is Mamba-2. The world model takes the images and the actions, and the context model takes the rewards as well. No training takes place while the agent acts.</figcaption>
 </figure>
 
-The context model and the world model are trained together. The policy is learnt from imagined rollouts [Hafner et al., 2020], sequences of steps predicted by the world model. Our world model extends DRAMA [Wang et al., 2025], whose sequence model is Mamba-2 [Dao and Gu, 2024], and the inferred context scales and shifts values inside its layers [Perez et al., 2018].
+The context model and the world model are trained together. The policy is learnt from imagined rollouts [Hafner et al., 2020], sequences of steps predicted by the world model.
+
+## Inside TrajD
+
+<p class="takeaway">The inferred context changes how fast Mamba-2 replaces what it retains, and what it passes on to the predictions.</p>
+
+### Cross-attention with several slots
+
+The context model computes the inferred context by cross-attention over the recent steps. It has several slots, and each slot has its own query and computes one vector of the inferred context. In a simplified form, the vector of slot $n$ at step $t$ is
+
+$$
+\begin{aligned}
+c^{n}_t &= \sum_{i \in \mathcal{W}^{n}_t} \alpha^{n}_{i}\, v_i, \\[0.4em]
+\alpha^{n}_{i} &= \frac{\exp\!\big(q_n^{\top} k_i / \sqrt{d}\big)}{\sum_{j \in \mathcal{W}^{n}_t} \exp\!\big(q_n^{\top} k_j / \sqrt{d}\big)},
+\end{aligned}
+$$
+
+where $q_n$ is the query of the slot, and $k_i$ and $v_i$ are the key and the value of step $i$. The number $d$ is the size of a key, and $\mathcal{W}^{n}_t$ is the look-back of the slot, the recent steps that it uses.
+
+The weights $\alpha^{n}_{i}$ depend on the content of a step. A step in which a car brakes hard is evidence about the grip of its tyres, and a step of steady driving is much less so. Each slot has its own adaptive look-back. With a short look-back, a vector is computed mostly from the steps after a recent switch. With a longer one, it still depends on earlier steps, which can be the only evidence about the factors that did not switch.
+
+### Mamba-2 as the sequence model
+
+Our world model extends DRAMA [Wang et al., 2025], whose sequence model is Mamba-2 [Dao and Gu, 2024]. A layer of Mamba-2 computes many recurrences side by side. At each step, a recurrence keeps a fraction of its internal state $m_{t-1}$ and adds a new term,
+
+$$
+m_t = \underbrace{e^{-\lambda \Delta_t}}_{\text{fraction kept}} m_{t-1} + \Delta_t\, B_t u_t^{\top},
+$$
+
+where $\lambda > 0$ is a learnt decay rate. The step size $\Delta_t > 0$ and the vectors $B_t$ and $u_t$ are computed from the inputs of the recurrence. Starting from $m_0 = 0$, the output of the recurrence is a weighted sum over all steps so far,
+
+$$
+\begin{aligned}
+y_t &= m_t^{\top} C_t \\
+&= \sum_{s=1}^{t} \underbrace{\big(C_t^{\top} B_s\big)}_{\text{query} \,\cdot\, \text{key}}\; \underbrace{e^{-\lambda (\Delta_{s+1} + \cdots + \Delta_t)}}_{\text{share left of step } s}\; \Delta_s u_s .
+\end{aligned}
+$$
+
+This is attention without the softmax, with $C_t$ as the query, $B_s$ as the key and a decay that depends on the data [Dao and Gu, 2024]. The step sizes therefore set how much each past step still counts. For example, with $\lambda \Delta = 0.05$ at every step, half of the share of a step is left after 14 steps. With $\lambda \Delta = 1$, 5% is left after three steps. A second value, the output gate, multiplies the output $y_t$ and leaves the internal state unchanged.
+
+### Conditioning Mamba-2 on the inferred context
+
+After a switch, part of what the recurrences retain is outdated. Mamba-2 computes the step size and the output gate from its current input, and this input need not show the switch. A drop in the grip of a road, for example, shows in the motion of a car over several images, and the newest image alone need not show it.
+
+A common solution is to add the context to the inputs of the world model [Prasanna et al., 2024; Röder et al., 2025]. We introduce a different conditioning of the sequence model, first described in our doctoral consortium paper [Subhnil, 2026]. The inferred context scales and shifts [Perez et al., 2018] the values from which Mamba-2 computes the step size and the output gate. The policy takes the inferred context as an additional input. The conditioning of Mamba-2 has the following consequences.
+
+- **Predictions can change at once.** The output gate changes the output at the same internal state, so the predictions can change as soon as the inferred context does.
+- **Outdated information can be replaced faster.** With a larger step size, a recurrence keeps less of its internal state, and the new term has a larger weight.
+- **The world model is split into parts.** The recurrences update their internal states separately, so we divide them into parts and condition each part on its own vector. When one vector changes, the modulation of the other parts stays the same, and these parts can retain what is still accurate. The parts are not assigned to particular hidden factors.
+- **The internal state stays bounded.** The modulation is limited, so that the internal state has a bound for every inferred context, also for one that did not occur in training. The fraction kept, $e^{-\lambda \Delta_t}$, lies between 0 and 1 for every positive step size, so no inferred context can make a recurrence amplify its own internal state.
+- **The context model learns from the predictions.** The conditioning is also a path for the gradient. The errors of the predictions train the context model through it, with no labels of the hidden factors, and the gradient through the modulation of a part reaches only the vector of this part.
 
 ## The benchmarks
 
